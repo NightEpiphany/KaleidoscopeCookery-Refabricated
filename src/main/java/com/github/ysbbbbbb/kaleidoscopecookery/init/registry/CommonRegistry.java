@@ -41,7 +41,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -122,7 +121,8 @@ public final class CommonRegistry {
             PlateBlock plateBlock = new PlateBlock(data.getMaxCount(), data.getServingItems(),
                     BlockBehaviour.Properties
                             .of()
-                            .setId(PortHelper.createBlockId(resourceLocation.getPath())));
+                            .setId(PortHelper.createBlockId(resourceLocation.getPath())),
+                    data.soundType());
             VoxelShape aabb = data.getAABB();
             if (aabb != null) {
                 plateBlock.setAABB(aabb);
@@ -176,7 +176,7 @@ public final class CommonRegistry {
                 .forceSolidOn()
                 .instabreak()
                 .mapColor(MapColor.WOOD)
-                .sound(SoundType.WOOD)
+                .sound(data.soundType())
                 .pushReaction(PushReaction.POPPED)
                 .noOcclusion();
 
