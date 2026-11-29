@@ -20,6 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -53,8 +54,14 @@ public class FoodBiteBlock extends FoodBlock {
 
     protected VoxelShape aabb = FoodBlock.AABB;
 
+    // 为附属预留的兼容
+    @SuppressWarnings("unused")
     public FoodBiteBlock(FoodProperties foodProperties, int maxBites, @Nullable FoodBiteAnimateTicks.AnimateTick animateTick) {
-        super();
+        this(foodProperties, maxBites, animateTick, SoundType.WOOD);
+    }
+
+    public FoodBiteBlock(FoodProperties foodProperties, int maxBites, @Nullable FoodBiteAnimateTicks.AnimateTick animateTick, SoundType soundType) {
+        super(soundType);
         this.maxBites = maxBites;
         this.foodProperties = foodProperties;
         this.bites = IntegerProperty.create("bites", 0, maxBites);
@@ -73,7 +80,7 @@ public class FoodBiteBlock extends FoodBlock {
 
     @SuppressWarnings("unused")
     public FoodBiteBlock(FoodProperties foodProperties) {
-        this(foodProperties, 3, null);
+        this(foodProperties, 3, null, SoundType.WOOD);
     }
 
     public FoodBiteBlock setAABB(VoxelShape aabb) {

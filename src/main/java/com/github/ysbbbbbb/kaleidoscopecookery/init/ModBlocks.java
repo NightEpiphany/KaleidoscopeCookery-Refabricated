@@ -104,7 +104,7 @@ public final class ModBlocks {
     public static final Block TABLE_WARPED = new TableBlock(SoundType.NETHER_WOOD);
 
     //Feast
-    public static final Block COLD_CUT_HAM_SLICES = new FoodBiteThreeByThreeBlock(ModFoods.COLD_CUT_HAM_SLICES_BLOCK, 8, null);
+    public static final Block COLD_CUT_HAM_SLICES = new FoodBiteThreeByThreeBlock(ModFoods.COLD_CUT_HAM_SLICES_BLOCK, 8, null, SoundType.DECORATED_POT);
 
     public static final Block BAMBOO_TUBE_RICE = StackableFoodBlock.create()
             .maxCount(4)

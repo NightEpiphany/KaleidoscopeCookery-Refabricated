@@ -25,11 +25,15 @@ public class FoodBlock extends Block implements SimpleWaterloggedBlock {
     public static final VoxelShape AABB = Block.box(1, 0, 1, 15, 2, 15);
 
     public FoodBlock() {
+        this(SoundType.WOOD);
+    }
+
+    public FoodBlock(SoundType soundType) {
         super(BlockBehaviour.Properties.of()
                 .forceSolidOn()
                 .instabreak()
                 .mapColor(MapColor.WOOD)
-                .sound(SoundType.WOOD)
+                .sound(soundType)
                 .pushReaction(PushReaction.DESTROY)
                 .noOcclusion());
         this.registerDefaultState(this.stateDefinition.any().setValue(WATERLOGGED, false));

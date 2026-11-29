@@ -93,7 +93,10 @@ public class EightImmortalsTableBlock extends HorizontalDirectionalBlock impleme
         Direction facing = state.getValue(FACING);
         for (Part part : Part.values()) {
             if (part != Part.RIGHT_BOTTOM) {
-                level.setBlock(getPartPos(pos, facing, part), state.setValue(PART, part), Block.UPDATE_ALL);
+                BlockPos partPos = getPartPos(pos, facing, part);
+                BlockState partState = state.setValue(PART, part)
+                        .setValue(WATERLOGGED, level.getFluidState(partPos).getType() == Fluids.WATER);
+                level.setBlock(partPos, partState, Block.UPDATE_ALL);
             }
         }
     }
@@ -112,7 +115,7 @@ public class EightImmortalsTableBlock extends HorizontalDirectionalBlock impleme
                 if (partState.is(this)
                     && partState.getValue(FACING) == facing
                     && partState.getValue(PART) == part) {
-                    level.setBlock(partPos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),
+                    level.setBlock(partPos, partState.getFluidState().createLegacyBlock(),
                             Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
                 }
             }

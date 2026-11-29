@@ -42,19 +42,19 @@ import java.util.function.Supplier;
 public class PlateBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
     public static final VoxelShape AABB = Block.box(1, 0, 1, 15, 2, 15);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-    protected static final MapCodec<PlateBlock> PLATE_BLOCK_CODEC = simpleCodec(p -> new PlateBlock(1, List.of()));
+    protected static final MapCodec<PlateBlock> PLATE_BLOCK_CODEC = simpleCodec(p -> new PlateBlock(1, List.of(), SoundType.WOOD));
 
     protected final IntegerProperty servings;
     protected final List<Supplier<Item>> items;
     protected final int maxCount;
     protected VoxelShape aabb = AABB;
 
-    public PlateBlock(int maxCount, List<Supplier<Item>> items) {
+    public PlateBlock(int maxCount, List<Supplier<Item>> items, SoundType soundType) {
         super(Properties.of()
                 .forceSolidOn()
                 .instabreak()
                 .mapColor(MapColor.WOOD)
-                .sound(SoundType.WOOD)
+                .sound(soundType)
                 .pushReaction(PushReaction.DESTROY)
                 .noOcclusion());
 

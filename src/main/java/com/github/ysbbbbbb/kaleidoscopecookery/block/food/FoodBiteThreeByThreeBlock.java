@@ -16,9 +16,9 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -52,9 +52,16 @@ public class FoodBiteThreeByThreeBlock extends FoodBiteBlock implements EntityBl
     private static final VoxelShape DOWN = Block.box(0, 0, 0, 16, 2, 12);
     private static final VoxelShape RIGHT_DOWN = Block.box(0, 0, 0, 12, 2, 12);
 
+    // 为附属预留的兼容
+    @SuppressWarnings("unused")
     public FoodBiteThreeByThreeBlock(FoodProperties foodProperties, int maxBites,
                                      @Nullable FoodBiteAnimateTicks.AnimateTick animateTick) {
-        super(foodProperties, maxBites, animateTick);
+        this(foodProperties, maxBites, animateTick, SoundType.WOOD);
+    }
+
+    public FoodBiteThreeByThreeBlock(FoodProperties foodProperties, int maxBites,
+                                     @Nullable FoodBiteAnimateTicks.AnimateTick animateTick, SoundType soundType) {
+        super(foodProperties, maxBites, animateTick, soundType);
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(bites, 0)
                 .setValue(FACING, Direction.SOUTH)
@@ -73,14 +80,15 @@ public class FoodBiteThreeByThreeBlock extends FoodBiteBlock implements EntityBl
         if (!(te instanceof FoodBiteThreeByThreeBlockEntity)) {
             return;
         }
-        for (int i = -1; i < 2; i++) {
-            for (int j = -1; j < 2; j++) {
-                BlockPos offsetPos = centerPos.offset(i, 0, j);
-                if (i == 0 && j == 0) {
-                    world.destroyBlock(offsetPos, true, player);
-                } else {
-                    world.setBlock(offsetPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_SUPPRESS_DROPS | Block.UPDATE_ALL);
-                }
+        for (NinePart offsetPart : NinePart.values()) {
+            BlockPos offsetPos = centerPos.offset(offsetPart.getPosX(), 0, offsetPart.getPosY());
+            if (offsetPart.isCenter()) {
+                world.destroyBlock(offsetPos, true, player);
+                continue;
+            }
+            BlockState partState = world.getBlockState(offsetPos);
+            if (partState.is(state.getBlock()) && partState.getValue(PART) == offsetPart) {
+                world.setBlock(offsetPos, partState.getFluidState().createLegacyBlock(), Block.UPDATE_SUPPRESS_DROPS | Block.UPDATE_ALL);
             }
         }
     }
@@ -150,7 +158,9 @@ public class FoodBiteThreeByThreeBlock extends FoodBiteBlock implements EntityBl
                 BlockPos searchPos = pos.offset(i, 0, j);
                 NinePart part = NinePart.getPartByPos(i, j);
                 if (part != null && !part.isCenter()) {
-                    worldIn.setBlock(searchPos, state.setValue(PART, part), Block.UPDATE_ALL);
+                    BlockState partState = state.setValue(PART, part)
+                            .setValue(WATERLOGGED, worldIn.getFluidState(searchPos).getType() == Fluids.WATER);
+                    worldIn.setBlock(searchPos, partState, Block.UPDATE_ALL);
                 }
             }
         }
