@@ -103,7 +103,8 @@ public final class ModBlocks {
     public static final Block RED_LANTERN = new RedLanternBlock();
 
     // Feast
-    public static final Block COLD_CUT_HAM_SLICES = new FoodBiteThreeByThreeBlock(ModFoods.COLD_CUT_HAM_SLICES_BLOCK, 8, null);
+    public static final Block COLD_CUT_HAM_SLICES = new FoodBiteThreeByThreeBlock(
+            ModFoods.COLD_CUT_HAM_SLICES_BLOCK, 8, null, SoundType.DECORATED_POT);
 
     // Candied skewers
     public static final Block CANDIED_GLOW_BERRY_SKEWER_UPRIGHT = new CandiedSkewerBlock(12, () -> ModItems.CANDIED_GLOW_BERRY_SKEWER, 8, true);

@@ -13,6 +13,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LevelEvent;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -30,9 +31,16 @@ public class FoodBiteOneByTwoBlock extends FoodBiteBlock {
     public static final int LEFT = 0;
     public static final int RIGHT = 1;
 
+    // 为附属模组保留原构造器。
+    @SuppressWarnings("unused")
     public FoodBiteOneByTwoBlock(FoodProperties foodProperties, int maxBites,
                                  @Nullable FoodBiteAnimateTicks.AnimateTick animateTick) {
-        super(foodProperties, maxBites, animateTick);
+        this(foodProperties, maxBites, animateTick, SoundType.WOOD);
+    }
+
+    public FoodBiteOneByTwoBlock(FoodProperties foodProperties, int maxBites,
+                                 @Nullable FoodBiteAnimateTicks.AnimateTick animateTick, SoundType soundType) {
+        super(foodProperties, maxBites, animateTick, soundType);
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(bites, 0)
                 .setValue(FACING, Direction.SOUTH)

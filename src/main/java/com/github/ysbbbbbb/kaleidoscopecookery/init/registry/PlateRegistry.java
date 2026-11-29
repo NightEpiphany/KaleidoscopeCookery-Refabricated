@@ -10,6 +10,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -70,30 +71,35 @@ public final class PlateRegistry {
         BERRY_PLATTER = registry.registerPlateData("berry_platter", PlateData.create(4)
                 .addServingItems(() -> Items.SWEET_BERRIES, () -> Items.GLOW_BERRIES)
                 .setLootItem(Items.BOWL)
+                .setSoundType(SoundType.BAMBOO_WOOD)
                 .platterAABB()
         );
 
         APPLE_PLATTER = registry.registerPlateData("apple_platter", PlateData.create(4)
                 .setServingItems(() -> Items.APPLE)
                 .setLootItem(Items.BOWL)
+                .setSoundType(SoundType.BAMBOO_WOOD)
                 .platterAABB()
         );
 
         TOMATO_PLATTER = registry.registerPlateData("tomato_platter", PlateData.create(5)
                 .setServingItems(() -> ModItems.TOMATO)
                 .setLootItem(Items.BOWL)
+                .setSoundType(SoundType.BAMBOO_WOOD)
                 .platterAABB()
         );
 
         WATERMELON_PLATTER = registry.registerPlateData("watermelon_platter", PlateData.create(3)
                 .setServingItems(() -> Items.MELON_SLICE)
                 .setLootItem(Items.BOWL)
+                .setSoundType(SoundType.BAMBOO_WOOD)
                 .platterAABB()
         );
 
         CHORUS_FRUIT_PLATTER = registry.registerPlateData("chorus_fruit_platter", PlateData.create(5)
                 .setServingItems(() -> Items.CHORUS_FRUIT)
                 .setLootItem(Items.BOWL)
+                .setSoundType(SoundType.BAMBOO_WOOD)
                 .platterAABB()
         );
     }
@@ -120,6 +126,7 @@ public final class PlateRegistry {
         private final List<Supplier<Item>> servingItems = Lists.newArrayList();
         private final List<ItemLike> lootItems = Lists.newArrayList();
         private @Nullable VoxelShape aabb = null;
+        private SoundType soundType = SoundType.WOOD;
 
         public PlateData(int maxCount) {
             this.maxCount = maxCount;
@@ -150,6 +157,11 @@ public final class PlateRegistry {
             return this;
         }
 
+        public PlateData setSoundType(SoundType soundType) {
+            this.soundType = soundType;
+            return this;
+        }
+
         public PlateData setAABB(VoxelShape aabb) {
             this.aabb = aabb;
             return this;
@@ -177,6 +189,10 @@ public final class PlateRegistry {
 
         public List<ItemLike> getLootItems() {
             return lootItems;
+        }
+
+        public SoundType soundType() {
+            return soundType;
         }
     }
 }

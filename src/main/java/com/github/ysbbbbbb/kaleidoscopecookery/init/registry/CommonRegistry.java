@@ -108,7 +108,7 @@ public final class CommonRegistry {
         PlateRegistry.init();
 
         PlateRegistry.PLATE_DATA_MAP.forEach((resourceLocation, data) -> {
-            PlateBlock plateBlock = new PlateBlock(data.getMaxCount(), data.getServingItems());
+            PlateBlock plateBlock = new PlateBlock(data.getMaxCount(), data.getServingItems(), data.soundType());
             VoxelShape aabb = data.getAABB();
             if (aabb != null) {
                 plateBlock.setAABB(aabb);
@@ -151,9 +151,9 @@ public final class CommonRegistry {
     private static @NotNull FoodBiteBlock getFoodBiteBlock(FoodBiteRegistry.FoodData data) {
         FoodBiteBlock biteBlock;
         if (data.blockType() == FoodBiteRegistry.BlockType.ONE_BY_TWO) {
-            biteBlock = new FoodBiteOneByTwoBlock(data.blockFood(), data.maxBites(), data.animateTick());
+            biteBlock = new FoodBiteOneByTwoBlock(data.blockFood(), data.maxBites(), data.animateTick(), data.soundType());
         } else {
-            biteBlock = new FoodBiteBlock(data.blockFood(), data.maxBites(), data.animateTick());
+            biteBlock = new FoodBiteBlock(data.blockFood(), data.maxBites(), data.animateTick(), data.soundType());
         }
 
         VoxelShape aabb = data.getAABB();

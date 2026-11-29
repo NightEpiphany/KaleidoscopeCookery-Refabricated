@@ -49,11 +49,15 @@ public class PlateBlock extends HorizontalDirectionalBlock implements SimpleWate
     protected VoxelShape aabb = AABB;
 
     public PlateBlock(int maxCount, List<Supplier<Item>> items) {
+        this(maxCount, items, SoundType.WOOD);
+    }
+
+    public PlateBlock(int maxCount, List<Supplier<Item>> items, SoundType soundType) {
         super(BlockBehaviour.Properties.of()
                 .forceSolidOn()
                 .instabreak()
                 .mapColor(MapColor.WOOD)
-                .sound(SoundType.WOOD)
+                .sound(soundType)
                 .pushReaction(PushReaction.DESTROY)
                 .noOcclusion());
 
