@@ -77,14 +77,15 @@ public class FoodBiteThreeByThreeBlock extends FoodBiteBlock implements EntityBl
         if (!(te instanceof FoodBiteThreeByThreeBlockEntity)) {
             return;
         }
-        for (int i = -1; i < 2; i++) {
-            for (int j = -1; j < 2; j++) {
-                BlockPos offsetPos = centerPos.offset(i, 0, j);
-                if (i == 0 && j == 0) {
-                    world.destroyBlock(offsetPos, true, player);
-                } else {
-                    world.setBlock(offsetPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_SUPPRESS_DROPS | Block.UPDATE_ALL);
-                }
+        for (NinePart offsetPart : NinePart.values()) {
+            BlockPos offsetPos = centerPos.offset(offsetPart.getPosX(), 0, offsetPart.getPosY());
+            if (offsetPart.isCenter()) {
+                world.destroyBlock(offsetPos, true, player);
+                continue;
+            }
+            BlockState partState = world.getBlockState(offsetPos);
+            if (partState.is(state.getBlock()) && partState.getValue(PART) == offsetPart) {
+                world.setBlock(offsetPos, partState.getFluidState().createLegacyBlock(), Block.UPDATE_SUPPRESS_DROPS | Block.UPDATE_ALL);
             }
         }
     }
@@ -150,13 +151,12 @@ public class FoodBiteThreeByThreeBlock extends FoodBiteBlock implements EntityBl
         if (worldIn.isClientSide()) {
             return;
         }
-        for (int i = -1; i < 2; i++) {
-            for (int j = -1; j < 2; j++) {
-                BlockPos searchPos = pos.offset(i, 0, j);
-                NinePart part = NinePart.getPartByPos(i, j);
-                if (part != null && !part.isCenter()) {
-                    worldIn.setBlock(searchPos, state.setValue(PART, part), Block.UPDATE_ALL);
-                }
+        for (NinePart part : NinePart.values()) {
+            if (!part.isCenter()) {
+                BlockPos partPos = pos.offset(part.getPosX(), 0, part.getPosY());
+                BlockState partState = state.setValue(PART, part)
+                        .setValue(WATERLOGGED, worldIn.getFluidState(partPos).getType() == Fluids.WATER);
+                worldIn.setBlock(partPos, partState, Block.UPDATE_ALL);
             }
         }
     }
