@@ -2,12 +2,16 @@ package com.github.ysbbbbbb.kaleidoscopecookery.block.decoration;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.*;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
@@ -102,7 +106,7 @@ public class EightImmortalsTableBlock extends HorizontalDirectionalBlock impleme
     public @NotNull BlockState updateShape(BlockState blockState, @NotNull LevelReader levelReader,
                                            @NotNull ScheduledTickAccess scheduledTickAccess, @NotNull BlockPos blockPos,
                                            @NotNull Direction direction, @NotNull BlockPos blockPos2,
-                                           @NotNull BlockState blockState2, @NotNull net.minecraft.util.RandomSource randomSource) {
+                                           @NotNull BlockState blockState2, @NotNull RandomSource randomSource) {
         if (blockState.getValue(WATERLOGGED)) {
             scheduledTickAccess.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelReader));
         }
@@ -114,7 +118,10 @@ public class EightImmortalsTableBlock extends HorizontalDirectionalBlock impleme
         Direction facing = state.getValue(FACING);
         for (Part part : Part.values()) {
             if (part != Part.RIGHT_BOTTOM) {
-                level.setBlock(getPartPos(pos, facing, part), state.setValue(PART, part), Block.UPDATE_ALL);
+                BlockPos partPos = getPartPos(pos, facing, part);
+                BlockState partState = state.setValue(PART, part)
+                        .setValue(WATERLOGGED, level.getFluidState(partPos).getType() == Fluids.WATER);
+                level.setBlock(partPos, partState, Block.UPDATE_ALL);
             }
         }
     }
@@ -133,7 +140,7 @@ public class EightImmortalsTableBlock extends HorizontalDirectionalBlock impleme
                 if (partState.is(this)
                         && partState.getValue(FACING) == facing
                         && partState.getValue(PART) == part) {
-                    level.setBlock(partPos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),
+                    level.setBlock(partPos, partState.getFluidState().createLegacyBlock(),
                             Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
                 }
             }

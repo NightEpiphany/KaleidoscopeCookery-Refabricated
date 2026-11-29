@@ -233,7 +233,7 @@ public final class ModBlocks {
             .forceSolidOn()
             .instabreak()
             .mapColor(MapColor.WOOD)
-            .sound(BlockSoundSets.WOOD)
+            .sound(BlockSoundSets.DECORATED_POT)
             .pushReaction(PushReaction.POPPED)
             .noOcclusion());
 

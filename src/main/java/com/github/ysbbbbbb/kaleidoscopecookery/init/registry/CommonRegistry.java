@@ -39,7 +39,6 @@ import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -133,7 +132,8 @@ public final class CommonRegistry {
             PlateBlock plateBlock = new PlateBlock(data.getMaxCount(), data.getServingItems(),
                     BlockBehaviour.Properties
                             .of()
-                            .setId(blockKey(resourceLocation)));
+                            .setId(blockKey(resourceLocation)),
+                    data.soundType());
             VoxelShape aabb = data.getAABB();
             if (aabb != null) {
                 plateBlock.setAABB(aabb);
@@ -187,7 +187,7 @@ public final class CommonRegistry {
                 .forceSolidOn()
                 .instabreak()
                 .mapColor(MapColor.WOOD)
-                .sound(BlockSoundSets.WOOD)
+                .sound(data.soundType())
                 .pushReaction(PushReaction.POPPED)
                 .noOcclusion();
 

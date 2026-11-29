@@ -4,6 +4,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.util.ItemUtils;
 import com.google.common.collect.Lists;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -49,11 +51,15 @@ public class PlateBlock extends HorizontalDirectionalBlock implements SimpleWate
     protected VoxelShape aabb = AABB;
 
     public PlateBlock(int maxCount, List<Supplier<Item>> items, Properties properties) {
+        this(maxCount, items, properties, BlockSoundSets.WOOD);
+    }
+
+    public PlateBlock(int maxCount, List<Supplier<Item>> items, Properties properties, ResourceKey<BlockSoundSet> soundSet) {
         super(properties
                 .forceSolidOn()
                 .instabreak()
                 .mapColor(MapColor.WOOD)
-                .sound(BlockSoundSets.WOOD)
+                .sound(soundSet)
                 .pushReaction(PushReaction.POPPED)
                 .noOcclusion());
 

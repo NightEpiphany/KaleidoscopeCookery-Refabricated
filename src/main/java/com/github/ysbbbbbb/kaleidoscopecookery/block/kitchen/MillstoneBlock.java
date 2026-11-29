@@ -106,12 +106,12 @@ public class MillstoneBlock extends HorizontalDirectionalBlock implements Entity
         if (!(te instanceof MillstoneBlockEntity millstone)) {
             return;
         }
-        for (int i = -1; i < 2; i++) {
-            for (int j = -1; j < 2; j++) {
-                BlockPos offsetPos = centerPos.offset(i, 0, j);
-                if (world.getBlockState(offsetPos).is(ModBlocks.MILLSTONE)) {
-                    world.setBlock(offsetPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_SUPPRESS_DROPS | Block.UPDATE_ALL);
-                }
+        for (NinePart part : NinePart.values()) {
+            BlockPos partPos = centerPos.offset(part.getPosX(), 0, part.getPosY());
+            BlockState partState = world.getBlockState(partPos);
+            if (partState.is(ModBlocks.MILLSTONE)) {
+                world.setBlock(partPos, partState.getFluidState().createLegacyBlock(),
+                        Block.UPDATE_SUPPRESS_DROPS | Block.UPDATE_ALL);
             }
         }
         if (player != null && !player.isCreative()) {
@@ -229,19 +229,16 @@ public class MillstoneBlock extends HorizontalDirectionalBlock implements Entity
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockPos centerPos = context.getClickedPos();
-        boolean underWater = true;
-        for (int i = -1; i < 2; i++) {
-            for (int j = -1; j < 2; j++) {
-                BlockPos searchPos = centerPos.offset(i, 0, j);
-                FluidState fluidState = context.getLevel().getFluidState(searchPos);
-                if (fluidState.getType() != Fluids.WATER && underWater)
-                    underWater = false;
-                if (!context.getLevel().getBlockState(searchPos).canBeReplaced(context)) {
-                    return null;
-                }
+        Level level = context.getLevel();
+        for (NinePart part : NinePart.values()) {
+            BlockPos partPos = centerPos.offset(part.getPosX(), 0, part.getPosY());
+            if (!level.getBlockState(partPos).canBeReplaced(context)) {
+                return null;
             }
         }
-        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()).setValue(WATERLOGGED, underWater);
+        return this.defaultBlockState()
+                .setValue(FACING, context.getHorizontalDirection().getOpposite())
+                .setValue(WATERLOGGED, level.getFluidState(centerPos).getType() == Fluids.WATER);
     }
 
     @Override
@@ -250,13 +247,12 @@ public class MillstoneBlock extends HorizontalDirectionalBlock implements Entity
         if (worldIn.isClientSide()) {
             return;
         }
-        for (int i = -1; i < 2; i++) {
-            for (int j = -1; j < 2; j++) {
-                BlockPos searchPos = pos.offset(i, 0, j);
-                NinePart part = NinePart.getPartByPos(i, j);
-                if (part != null && !part.isCenter()) {
-                    worldIn.setBlock(searchPos, state.setValue(PART, part), Block.UPDATE_ALL);
-                }
+        for (NinePart part : NinePart.values()) {
+            if (!part.isCenter()) {
+                BlockPos partPos = pos.offset(part.getPosX(), 0, part.getPosY());
+                BlockState partState = state.setValue(PART, part)
+                        .setValue(WATERLOGGED, worldIn.getFluidState(partPos).getType() == Fluids.WATER);
+                worldIn.setBlock(partPos, partState, Block.UPDATE_ALL);
             }
         }
     }
