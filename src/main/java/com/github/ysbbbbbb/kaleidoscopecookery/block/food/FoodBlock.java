@@ -24,6 +24,8 @@ public class FoodBlock extends Block implements SimpleWaterloggedBlock {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final VoxelShape AABB = Block.box(1, 0, 1, 15, 2, 15);
 
+    // 为附属预留的兼容
+    @SuppressWarnings("unused")
     public FoodBlock() {
         this(SoundType.WOOD);
     }
