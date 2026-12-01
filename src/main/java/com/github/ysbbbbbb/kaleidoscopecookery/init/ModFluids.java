@@ -114,11 +114,11 @@ public final class ModFluids {
     }
 
     @Environment(EnvType.CLIENT)
-    private static void registerSingleStateRender(Fluid still, String stillTexture, int color) {
-        Identifier stillId = id(stillTexture);
-        Material stillMaterial = new Material(stillId);
-        FluidRenderingRegistry.register(still, still, new FluidModel.Unbaked(stillMaterial, stillMaterial, null, null), FluidRenderingRegistry.get(still));
-        registration(still, color);
+    private static void registerSingleStateRender(Fluid fluid, String fluidTexture, int color) {
+        Identifier fluidId = id(fluidTexture);
+        Material fluidMaterial = new Material(fluidId);
+        FluidRenderingRegistry.register(fluid, new FluidModel.Unbaked(fluidMaterial, fluidMaterial, null, null), FluidRenderingRegistry.get(fluid));
+        registration(fluid, color);
     }
 
     @Environment(EnvType.CLIENT)
