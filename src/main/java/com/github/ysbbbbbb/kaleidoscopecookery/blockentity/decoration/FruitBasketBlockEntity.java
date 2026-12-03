@@ -2,8 +2,12 @@ package com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.BaseBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.FruitBasketHandler;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.FruitBasketItemStorage;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.forge.ItemHandlerHelper;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.forge.ItemStackHandler;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
@@ -13,44 +17,50 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
+@SuppressWarnings("UnstableApiUsage")
 public class FruitBasketBlockEntity extends BaseBlockEntity {
     public static final String ITEMS = "BasketItems";
-    private final ItemStackHandler items = new ItemStackHandler(8);
+    private final FruitBasketHandler items = new FruitBasketHandler(this::refresh);
+    private final FruitBasketItemStorage itemStorage = new FruitBasketItemStorage(items, this::refresh);
 
     public FruitBasketBlockEntity(BlockPos pPos, BlockState pBlockState) {
         super(ModBlocks.FRUIT_BASKET_BE, pPos, pBlockState);
     }
 
-    @SuppressWarnings("all")
-    public void putOn(ItemStack stack, boolean isCreative) {
-        if (!stack.getItem().canFitInsideContainerItems()) {
-            return;
+    public boolean putOn(ItemStack stack, boolean isCreative) {
+        if (level == null || stack.isEmpty()) {
+            return false;
         }
-        ItemStack reminder = ItemHandlerHelper.insertItemStacked(this.items, stack.copy(), false);
-        if (stack.getCount() != reminder.getCount()) {
-            if (!isCreative)
-                stack.shrink(stack.getCount() - reminder.getCount());
-            if (this.level != null) {
-                this.level.playSound(null, this.worldPosition, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS);
+        ItemStack remaining = ItemHandlerHelper.insertItemStacked(items, stack.copy(), level.isClientSide);
+        int inserted = stack.getCount() - remaining.getCount();
+        if (inserted == 0) {
+            return false;
+        }
+        if (!level.isClientSide) {
+            if (!isCreative) {
+                stack.shrink(inserted);
             }
-            this.refresh();
+            level.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS);
         }
+        return true;
     }
 
-    @SuppressWarnings("all")
-    public void takeOut(Player player) {
-        for (int i = 0; i < items.getSlots(); i++) {
-            ItemStack stack = items.getStackInSlot(i);
-            if (!stack.isEmpty()) {
-                ItemStack extractItem = items.extractItem(i, items.getSlotLimit(i), false);
-                ItemHandlerHelper.giveItemToPlayer(player, extractItem);
-                if (this.level != null) {
-                    this.level.playSound(null, this.worldPosition, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS);
-                }
-                this.refresh();
-                return;
-            }
+    public boolean takeOut(Player player) {
+        if (level == null) {
+            return false;
         }
+        for (int i = 0; i < items.getSlots(); i++) {
+            if (items.getStackInSlot(i).isEmpty()) {
+                continue;
+            }
+            if (!level.isClientSide) {
+                ItemStack extracted = items.extractItem(i, items.getSlotLimit(i), false);
+                ItemHandlerHelper.giveItemToPlayer(player, extracted);
+                level.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS);
+            }
+            return true;
+        }
+        return false;
     }
 
     @Override
@@ -62,10 +72,16 @@ public class FruitBasketBlockEntity extends BaseBlockEntity {
     @Override
     public void load(@NotNull CompoundTag tag) {
         super.load(tag);
-        this.items.deserializeNBT(tag.getCompound(ITEMS));
+        CompoundTag savedItems = tag.getCompound(ITEMS).copy();
+        savedItems.putInt("Size", FruitBasketHandler.SLOT_COUNT);
+        this.items.deserializeNBT(savedItems);
     }
 
     public ItemStackHandler getItems() {
         return items;
+    }
+
+    public Storage<ItemVariant> getItemStorage() {
+        return itemStorage;
     }
 }

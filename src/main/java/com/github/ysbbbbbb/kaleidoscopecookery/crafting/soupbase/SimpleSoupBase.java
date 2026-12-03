@@ -8,6 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.apache.commons.lang3.function.TriFunction;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Predicate;
 
@@ -65,7 +66,7 @@ public class SimpleSoupBase implements ISoupBase {
     }
 
     @Override
-    public ItemStack getReturnContainer(Level level, LivingEntity user, ItemStack soupBase) {
+    public ItemStack getReturnContainer(Level level, @Nullable LivingEntity user, ItemStack soupBase) {
         return returnContainerFunction.apply(level, user, soupBase);
     }
 
@@ -75,7 +76,7 @@ public class SimpleSoupBase implements ISoupBase {
     }
 
     @Override
-    public ItemStack getReturnSoupBase(Level level, LivingEntity user, ItemStack container) {
+    public ItemStack getReturnSoupBase(Level level, @Nullable LivingEntity user, ItemStack container) {
         return returnSoupBaseFunction.apply(level, user, container);
     }
 

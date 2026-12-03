@@ -2,34 +2,34 @@ package com.github.ysbbbbbb.kaleidoscopecookery.item;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.FruitBasketBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.FruitBasketHandler;
 import com.github.ysbbbbbb.kaleidoscopecookery.inventory.tooltip.ItemContainerTooltip;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.template.WithTooltipsBlockItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.forge.ItemStackHandler;
-import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
 
 public class FruitBasketItem extends WithTooltipsBlockItem {
     private static final String TAG = "BlockEntityTag";
-    private static final int MAX_SLOTS = 8;
 
     public FruitBasketItem() {
         super(ModBlocks.FRUIT_BASKET, new Properties().stacksTo(1), "fruit_basket");
     }
 
     public static ItemStackHandler getItems(ItemStack stack) {
-        ItemStackHandler items = new ItemStackHandler(MAX_SLOTS);
+        ItemStackHandler items = new ItemStackHandler(FruitBasketHandler.SLOT_COUNT);
         CompoundTag tag = stack.getTag();
         if (tag != null && tag.contains(TAG)) {
             CompoundTag compound = tag.getCompound(TAG);
             if (compound.contains(FruitBasketBlockEntity.ITEMS)) {
                 CompoundTag itemsTag = compound.getCompound(FruitBasketBlockEntity.ITEMS).copy();
-                itemsTag.putInt("Size", MAX_SLOTS);
+                itemsTag.putInt("Size", FruitBasketHandler.SLOT_COUNT);
                 items.deserializeNBT(itemsTag);
             }
         }
@@ -43,15 +43,9 @@ public class FruitBasketItem extends WithTooltipsBlockItem {
 
     @Override
     public @NotNull Optional<TooltipComponent> getTooltipImage(ItemStack stack) {
-        CompoundTag tag = stack.getTag();
-        if (tag != null && tag.contains(TAG)) {
-            CompoundTag compound = tag.getCompound(TAG);
-            if (compound.contains(FruitBasketBlockEntity.ITEMS)) {
-                CompoundTag itemsTag = compound.getCompound(FruitBasketBlockEntity.ITEMS);
-                NonNullList<ItemStack> items = NonNullList.withSize(8, ItemStack.EMPTY);
-                ContainerHelper.loadAllItems(itemsTag, items);
-                return Optional.of(new ItemContainerTooltip(new ItemStackHandler(items)));
-            }
+        CompoundTag blockEntityTag = stack.getTagElement(TAG);
+        if (blockEntityTag != null && blockEntityTag.contains(FruitBasketBlockEntity.ITEMS)) {
+            return Optional.of(new ItemContainerTooltip(getItems(stack)));
         }
         return Optional.empty();
     }
@@ -59,5 +53,11 @@ public class FruitBasketItem extends WithTooltipsBlockItem {
     @Override
     public boolean canFitInsideContainerItems() {
         return false;
+    }
+
+    @Override
+    public void onDestroyed(@NotNull ItemEntity itemEntity) {
+        ItemUtils.onContainerDestroyed(itemEntity,
+                getItems(itemEntity.getItem()).getStacks().stream().filter(stack -> !stack.isEmpty()));
     }
 }

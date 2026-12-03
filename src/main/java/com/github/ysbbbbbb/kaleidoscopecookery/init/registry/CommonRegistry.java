@@ -4,6 +4,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.api.event.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.decoration.PlateBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.BambooTrayDispenseBehavior;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.ChoppingBoardDispenseBehavior;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.FruitBasketDispenseBehavior;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.OilPotDispenseBehavior;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.TeapotDispenseBehavior;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.drink.TeacupBlock;
@@ -44,6 +45,9 @@ public final class CommonRegistry {
         registerFluidStorage();
         ItemStorage.SIDED.registerForBlockEntity((teapot, side) -> teapot.getInputStorage(), ModBlocks.TEAPOT_BE);
         ItemStorage.SIDED.registerForBlockEntity((shelf, side) -> shelf.getItemStorage(), ModBlocks.KITCHEN_SHELF_BE);
+        ItemStorage.SIDED.registerForBlockEntity((basket, side) -> basket.getItemStorage(), ModBlocks.FRUIT_BASKET_BE);
+        ItemStorage.SIDED.registerForBlockEntity((stockpot, side) -> stockpot.getInputStorage(), ModBlocks.STOCKPOT_BE);
+        ItemStorage.SIDED.registerForBlockEntity((pot, side) -> pot.getInputStorage(), ModBlocks.POT_BE);
         modCompat();
         addComposter();
         registerPlateBlocks();
@@ -194,6 +198,7 @@ public final class CommonRegistry {
         DispenserBlock.registerBehavior(ModItems.OIL_POT, new OilPotDispenseBehavior());
         DispenserBlock.registerBehavior(ModItems.BAMBOO_TRAY, new BambooTrayDispenseBehavior());
         DispenserBlock.registerBehavior(ModItems.TEAPOT, new TeapotDispenseBehavior());
+        DispenserBlock.registerBehavior(ModItems.FRUIT_BASKET, new FruitBasketDispenseBehavior());
         ChoppingBoardDispenseBehavior.register();
     }
 }

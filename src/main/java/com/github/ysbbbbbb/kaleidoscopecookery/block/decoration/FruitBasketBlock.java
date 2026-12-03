@@ -3,12 +3,15 @@ package com.github.ysbbbbbb.kaleidoscopecookery.block.decoration;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.FruitBasketBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
+import com.github.ysbbbbbb.kaleidoscopecookery.util.forge.ItemHandlerHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -27,6 +30,7 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
@@ -56,7 +60,8 @@ public class FruitBasketBlock extends HorizontalDirectionalBlock implements Enti
         super(BlockBehaviour.Properties.of()
                 .mapColor(MapColor.WOOD)
                 .instrument(NoteBlockInstrument.BASS)
-                .sound(SoundType.BAMBOO));
+                .sound(SoundType.BAMBOO)
+                .pushReaction(PushReaction.DESTROY));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.SOUTH)
                 .setValue(WATERLOGGED, false));
@@ -72,21 +77,47 @@ public class FruitBasketBlock extends HorizontalDirectionalBlock implements Enti
 
     @Override
     public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
-        if (hand == InteractionHand.OFF_HAND) {
+        if (hand != InteractionHand.MAIN_HAND || player.isSecondaryUseActive()) {
             return InteractionResult.PASS;
         }
         if (level.getBlockEntity(pos) instanceof FruitBasketBlockEntity fruitBasket) {
-            if (player.isSecondaryUseActive()) {
-                fruitBasket.takeOut(player);
-                return InteractionResult.SUCCESS;
-            }
             ItemStack mainHandItem = player.getMainHandItem();
-            if (!mainHandItem.isEmpty() && !mainHandItem.is(ModItems.TRANSMUTATION_LUNCH_BAG)) {
-                fruitBasket.putOn(mainHandItem, player.isCreative());
-                return InteractionResult.SUCCESS;
+            boolean changed = mainHandItem.isEmpty()
+                    ? fruitBasket.takeOut(player)
+                    : fruitBasket.putOn(mainHandItem, player.isCreative());
+            if (changed) {
+                return InteractionResult.sidedSuccess(level.isClientSide);
             }
         }
-        return super.use(state, level, pos, player, hand, hitResult);
+        return InteractionResult.PASS;
+    }
+
+    @Override
+    public void entityInside(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Entity entity) {
+        if (!level.isClientSide && entity instanceof ItemEntity itemEntity && !itemEntity.isRemoved()
+                && level.getBlockEntity(pos) instanceof FruitBasketBlockEntity fruitBasket) {
+            ItemStack remaining = itemEntity.getItem().copy();
+            if (fruitBasket.putOn(remaining, false)) {
+                if (remaining.isEmpty()) {
+                    itemEntity.discard();
+                } else {
+                    itemEntity.setItem(remaining);
+                }
+            }
+        }
+    }
+
+    @Override
+    public boolean hasAnalogOutputSignal(@NotNull BlockState state) {
+        return true;
+    }
+
+    @Override
+    public int getAnalogOutputSignal(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof FruitBasketBlockEntity fruitBasket) {
+            return ItemHandlerHelper.calcRedstoneFromInventory(fruitBasket.getItems());
+        }
+        return 0;
     }
 
     @Override

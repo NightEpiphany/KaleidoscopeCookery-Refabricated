@@ -1,7 +1,8 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.event;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.advancements.critereon.ModEventTriggerType;
-import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.FruitBasketBlockEntity;
+import com.github.ysbbbbbb.kaleidoscopecookery.api.blockentity.IStockpot;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.StockpotBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.KitchenShelfBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.entity.SitEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModTrigger;
@@ -10,10 +11,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.item.RecipeItem;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -22,7 +20,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -40,21 +37,11 @@ public class RightClickEvent {
         BlockPos pos = hitResult.getBlockPos();
         ItemStack itemInHand = player.getItemInHand(hand);
         Item item = itemInHand.getItem();
-        // 需兼容 Touhou Little Maid: Orihime
-        Item maidItem = BuiltInRegistries.ITEM.get(new ResourceLocation("touhou_little_maid", "smart_slab_has_maid"));
-        if (player.isSecondaryUseActive() && hand == InteractionHand.MAIN_HAND
-                && !itemInHand.is(Items.DEBUG_STICK)
-                && !itemInHand.is(Items.FIREWORK_ROCKET)
-                && !itemInHand.is(maidItem)
-                && level.getBlockEntity(pos) instanceof FruitBasketBlockEntity fruitBasketBlock) {
-            if (item instanceof BlockItem) {
-                Direction clickedFace = hitResult.getDirection();
-                if (!(clickedFace == Direction.UP)) {
-                    return InteractionResult.PASS;
-                }
-            }
-            fruitBasketBlock.takeOut(player);
-            return InteractionResult.SUCCESS;
+        // 1.20.1 在持物潜行时会跳过方块交互，汤锅的取料优先走 Fabric 回调。
+        if (!player.isSpectator() && player.isSecondaryUseActive() && hand == InteractionHand.MAIN_HAND
+                && (!itemInHand.isEmpty() || !player.getOffhandItem().isEmpty())
+                && level.getBlockEntity(pos) instanceof IStockpot stockpot) {
+            return StockpotBlock.tryRemoveIngredient(level, player, stockpot);
         }
         // 厨架潜行存入物品
         if (!player.isSpectator() && player.isSecondaryUseActive() && hand == InteractionHand.MAIN_HAND

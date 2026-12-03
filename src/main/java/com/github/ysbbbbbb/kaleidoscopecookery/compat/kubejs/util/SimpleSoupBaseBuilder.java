@@ -90,8 +90,8 @@ public final class SimpleSoupBaseBuilder {
     }
 
     @Info("""
-            When soupBasePredicate tests true, this function is called to get the item returned to the player. <br>
-            当 soupBasePredicate 判断汤底物品符合时，调用该函数获取返回给玩家的物品。
+            When soupBasePredicate tests true, this function returns the container. The entity argument is null when a dispenser adds the soup base. <br>
+            当 soupBasePredicate 判断汤底物品符合时，调用该函数获取返还的容器。发射器放入汤底时，实体参数为空。
             """)
     public SimpleSoupBaseBuilder returnContainerFunction(TriFunction<Level, LivingEntity, ItemStack, ItemStack> returnContainerFunction) {
         this.returnContainerFunction = returnContainerFunction;

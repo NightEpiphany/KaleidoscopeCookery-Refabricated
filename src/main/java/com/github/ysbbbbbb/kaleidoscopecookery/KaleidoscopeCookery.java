@@ -1,5 +1,6 @@
 package com.github.ysbbbbbb.kaleidoscopecookery;
 
+import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.CookwareDispenseBehaviors;
 import com.github.ysbbbbbb.kaleidoscopecookery.compat.everycomp.EveryCompatCompat;
 import com.github.ysbbbbbb.kaleidoscopecookery.config.GeneralConfig;
 import com.github.ysbbbbbb.kaleidoscopecookery.event.ExtraLootTableDrop;
@@ -37,6 +38,7 @@ public final class KaleidoscopeCookery implements ModInitializer {
         ModLootModifier.registerLootModifiers();
         ModTrades.registerTrades();
         ModSoupBases.registerSoupBases();
+        CookwareDispenseBehaviors.register();
         ModEnchantments.registerEnchantments();
         // 注册额外的战利品表事件
         ExtraLootTableDrop.register();
