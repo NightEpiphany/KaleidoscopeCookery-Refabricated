@@ -129,6 +129,8 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
     }
 
     public void tick(Level level) {
+        // 补齐旧存档和直接修改方块实体数据时的方块渲染状态。
+        this.syncFinishedState(level);
         // 没放入汤底时，不进行任何 tick
         if (this.status == PUT_SOUP_BASE) {
             return;
@@ -179,14 +181,36 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
         }
     }
 
+    @Override
+    public void refresh() {
+        if (this.level instanceof ServerLevel serverLevel && !this.isRemoved()) {
+            this.syncFinishedState(serverLevel);
+        }
+        super.refresh();
+    }
+
+    private void syncFinishedState(Level level) {
+        BlockState state = this.getBlockState();
+        boolean finished = this.status == FINISHED;
+        if (state.getValue(StockpotBlock.FINISHED) != finished) {
+            level.setBlock(this.worldPosition, state.setValue(StockpotBlock.FINISHED, finished),
+                    Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
+    }
+
     private void spawnParticleWithLid(Level level) {
         if (level instanceof ServerLevel serverLevel && level.random.nextFloat() < 0.05F) {
             RandomSource random = serverLevel.random;
+            boolean finished = this.status == FINISHED;
             serverLevel.sendParticles(ModParticles.COOKING,
                     worldPosition.getX() + 0.5 + random.nextDouble() / 3 * (random.nextBoolean() ? 1 : -1),
                     worldPosition.getY() + 0.375 + random.nextDouble() / 3,
                     worldPosition.getZ() + 0.5 + random.nextDouble() / 3 * (random.nextBoolean() ? 1 : -1),
-                    1, 0, 0, 0, 0.05);
+                    finished ? 3 : 1, 0, 0, 0, 0.05);
+            if (finished) {
+                serverLevel.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4F,
+                        0.8F + random.nextFloat() * 0.2F);
+            }
         }
     }
 

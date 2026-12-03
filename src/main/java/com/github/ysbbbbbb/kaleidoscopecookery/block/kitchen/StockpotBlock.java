@@ -68,6 +68,7 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
     public static final BooleanProperty HAS_BASE = BooleanProperty.create("has_base");
     public static final BooleanProperty HAS_CHAINS = BooleanProperty.create("has_chains");
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
+    public static final BooleanProperty FINISHED = BooleanProperty.create("finished");
 
     private static final VoxelShape AABB = Shapes.or(
             Block.box(2, 0, 2, 14, 5, 14),
@@ -87,7 +88,8 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
                 .setValue(HAS_LID, false)
                 .setValue(HAS_BASE, false)
                 .setValue(HAS_CHAINS, false)
-                .setValue(POWERED, false));
+                .setValue(POWERED, false)
+                .setValue(FINISHED, false));
     }
 
     @Nullable
@@ -321,7 +323,7 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, WATERLOGGED, HAS_LID, HAS_BASE, HAS_CHAINS, POWERED);
+        builder.add(FACING, WATERLOGGED, HAS_LID, HAS_BASE, HAS_CHAINS, POWERED, FINISHED);
     }
 
     @Override
