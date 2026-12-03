@@ -208,7 +208,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
                     worldPosition.getZ() + 0.5 + random.nextDouble() / 3 * (random.nextBoolean() ? 1 : -1),
                     finished ? 3 : 1, 0, 0, 0, 0.05);
             if (finished) {
-                serverLevel.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4F,
+                serverLevel.playSound(null, worldPosition, SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, SoundSource.BLOCKS, 0.4F,
                         0.8F + random.nextFloat() * 0.2F);
             }
         }
