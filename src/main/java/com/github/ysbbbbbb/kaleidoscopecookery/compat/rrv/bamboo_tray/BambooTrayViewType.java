@@ -1,7 +1,6 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.rrv.bamboo_tray;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import net.minecraft.network.chat.Component;
@@ -35,17 +34,6 @@ public class BambooTrayViewType implements ReliableClientRecipeType {
     @Override
     public @Nullable Identifier getGuiTexture() {
         return Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "textures/gui/eiv/bamboo_tray.png");
-    }
-
-    @Override
-    public int getSlotCount() {
-        return 2;
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 31, 20);
-        slotDefinition.addItemSlot(1, 88, 21);
     }
 
     @Override

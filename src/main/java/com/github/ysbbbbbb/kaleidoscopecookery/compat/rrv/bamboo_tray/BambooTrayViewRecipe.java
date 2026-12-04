@@ -3,7 +3,7 @@ package com.github.ysbbbbbb.kaleidoscopecookery.compat.rrv.bamboo_tray;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.BambooTrayRecipe;
 import net.minecraft.network.chat.Component;
@@ -36,14 +36,14 @@ public class BambooTrayViewRecipe implements ReliableClientRecipe {
     }
 
     @Override
-    public Identifier getId() {
-        return this.id;
+    public void addSlots(SlotPlacementDefinition builder) {
+        builder.addItemSlot(SlotContent.of(this.ingredient), 31, 20);
+        builder.addItemSlot(SlotContent.of(this.result), 88, 21);
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        slotFillContext.bindSlot(0, this.ingredient);
-        slotFillContext.bindSlot(1, this.result);
+    public Identifier getId() {
+        return this.id;
     }
 
     @Override

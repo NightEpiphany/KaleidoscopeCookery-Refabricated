@@ -2,7 +2,7 @@ package com.github.ysbbbbbb.kaleidoscopecookery.compat.rrv.teapot;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.TeapotRecipe;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
@@ -32,20 +32,20 @@ public class TeapotViewRecipe implements ReliableClientRecipe {
         return TeapotViewType.INSTANCE;
     }
 
+    @SuppressWarnings("deprecation")
+    @Override
+    public void addSlots(SlotPlacementDefinition builder) {
+        var checkedIngredient = this.ingredient.items().map(s -> s.value().getDefaultInstance().copyWithCount(this.ingredientCount)).toList();
+        var checkedResult = this.result.item().value().getDefaultInstance().copyWithCount(TeapotRecipe.OUTPUT_COUNT);
+        builder.addItemSlot(SlotContent.of(this.teaFluid), 7, 55);
+        builder.addItemSlot(SlotContent.of(checkedIngredient), 62, 6);
+        builder.addItemSlot(SlotContent.of(checkedResult), 81, 30);
+        builder.addItemSlot(SlotContent.of(ModItems.EMPTY_CUP), 86, 6);
+    }
+
     @Override
     public Identifier getId() {
         return this.id;
-    }
-
-    @SuppressWarnings("deprecation")
-    @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        var checkedIngredient = this.ingredient.items().map(s -> s.value().getDefaultInstance().copyWithCount(this.ingredientCount)).toList();
-        var checkedResult = this.result.item().value().getDefaultInstance().copyWithCount(TeapotRecipe.OUTPUT_COUNT);
-        slotFillContext.bindSlot(0, this.teaFluid);
-        slotFillContext.bindSlot(1, SlotContent.of(checkedIngredient));
-        slotFillContext.bindSlot(2, SlotContent.of(checkedResult));
-        slotFillContext.bindSlot(3, SlotContent.of(ModItems.EMPTY_CUP));
     }
 
     @Override
