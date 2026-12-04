@@ -1,7 +1,6 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.rrv.teapot;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import net.minecraft.network.chat.Component;
@@ -35,19 +34,6 @@ public class TeapotViewType implements ReliableClientRecipeType {
     @Override
     public @Nullable Identifier getGuiTexture() {
         return Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "textures/gui/eiv/teapot.png");
-    }
-
-    @Override
-    public int getSlotCount() {
-        return 4;
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 7, 55);
-        slotDefinition.addItemSlot(1, 62, 6);
-        slotDefinition.addItemSlot(2, 81, 30);
-        slotDefinition.addItemSlot(3, 86, 6);
     }
 
     @Override
