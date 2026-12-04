@@ -482,6 +482,36 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
         return false;
     }
 
+    @Nullable
+    public ItemStack removeSoupBaseByDispenser(Level level, ItemStack bucket) {
+        if (this.status != PUT_INGREDIENT || !this.isEmpty()
+                || !SoupBaseManager.containsSoupBase(this.soupBaseId)) {
+            return null;
+        }
+        ISoupBase soupBase = this.getSoupBase();
+        if (soupBase == null || !soupBase.isContainer(bucket)) {
+            return null;
+        }
+
+        ItemStack sourceSoupBase = this.soupBaseItem.copy();
+        this.renderEntity = null;
+        this.soupBaseId = ModSoupBases.WATER;
+        this.status = PUT_SOUP_BASE;
+        this.soupBaseItem = ItemStack.EMPTY;
+        this.refresh();
+
+        ItemStack returnedSoupBase = soupBase.getReturnSoupBase(level, null, bucket);
+        restoreSoupBaseComponents(sourceSoupBase, returnedSoupBase);
+        bucket.shrink(1);
+        if (soupBase instanceof FluidSoupBase fluidSoupBase) {
+            var sound = FluidVariantAttributes.getFillSound(FluidVariant.of(fluidSoupBase.getFluid()));
+            if (sound != null) {
+                level.playSound(null, this.worldPosition, sound, SoundSource.BLOCKS, 1, 1);
+            }
+        }
+        return returnedSoupBase;
+    }
+
     static void restoreSoupBaseComponents(ItemStack sourceSoupBase, ItemStack returnedSoupBase) {
         if (!sourceSoupBase.isEmpty()
                 && !returnedSoupBase.isEmpty()

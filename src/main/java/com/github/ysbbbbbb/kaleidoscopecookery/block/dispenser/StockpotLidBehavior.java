@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.DispenserBlock;
 import org.jetbrains.annotations.NotNull;
 
-record StockpotLidBehavior(DispenseItemBehavior fallback) implements DispenseItemBehavior {
+public record StockpotLidBehavior(DispenseItemBehavior fallback) implements DispenseItemBehavior {
     @Override
     public @NotNull ItemStack dispense(BlockSource source, @NotNull ItemStack stack) {
         Direction facing = source.state().getValue(DispenserBlock.FACING);

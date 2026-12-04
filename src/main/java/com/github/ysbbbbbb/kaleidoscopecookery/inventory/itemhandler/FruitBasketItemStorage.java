@@ -7,7 +7,6 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.stream.IntStream;
 
-@SuppressWarnings("UnstableApiUsage")
 public final class FruitBasketItemStorage extends CombinedSlottedStorage<ItemVariant, SingleStackStorage> {
     public FruitBasketItemStorage(FruitBasketHandler items, Runnable onCommit) {
         super(IntStream.range(0, items.getSlots())

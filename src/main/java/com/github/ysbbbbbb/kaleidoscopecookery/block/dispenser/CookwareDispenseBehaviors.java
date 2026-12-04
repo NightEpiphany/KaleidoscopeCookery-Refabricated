@@ -32,6 +32,7 @@ public final class CookwareDispenseBehaviors {
             }
         }
 
+        DispenserBlock.registerBehavior(Items.BUCKET, new SoupBaseBehavior(existingBehavior(Items.BUCKET)));
         DispenserBlock.registerBehavior(ModItems.STOCKPOT_LID,
                 new StockpotLidBehavior(existingBehavior(ModItems.STOCKPOT_LID)));
 
@@ -44,8 +45,6 @@ public final class CookwareDispenseBehaviors {
             DispenserBlock.registerBehavior(item, new TakeoutBehavior(existingBehavior(item)));
         }
 
-        Item lid = ModItems.STOCKPOT_LID;
-        DispenserBlock.registerBehavior(lid, new StockpotLidBehavior(existingBehavior(lid)));
     }
 
     private static DispenseItemBehavior existingBehavior(Item item) {
