@@ -10,10 +10,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.DirectionalPlaceContext;
 import net.minecraft.world.level.block.DispenserBlock;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 public final class FruitBasketDispenseBehavior extends OptionalDispenseItemBehavior {
     @Override
-    protected @NotNull ItemStack execute(BlockSource source, ItemStack stack) {
+    protected @NotNull ItemStack execute(@NonNull BlockSource source, ItemStack stack) {
         setSuccess(false);
         if (stack.getItem() instanceof BlockItem blockItem) {
             Direction facing = source.getBlockState().getValue(DispenserBlock.FACING);

@@ -21,9 +21,6 @@ import java.util.Set;
 public final class CookwareDispenseBehaviors {
     private static final DispenseItemBehavior DEFAULT = new DefaultDispenseItemBehavior();
 
-    private CookwareDispenseBehaviors() {
-    }
-
     public static void register() {
         Collection<ISoupBase> soupBases = SoupBaseManager.getAllSoupBases().values();
         Set<Item> registered = Collections.newSetFromMap(new IdentityHashMap<>(soupBases.size()));
