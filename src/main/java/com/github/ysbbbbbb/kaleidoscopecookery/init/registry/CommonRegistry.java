@@ -5,6 +5,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.OilPotDispenseBeh
 import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.BambooTrayDispenseBehavior;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.TeapotDispenseBehavior;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.ChoppingBoardDispenseBehavior;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.FruitBasketDispenseBehavior;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.drink.TeacupBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteOneByTwoBlock;
@@ -58,6 +59,9 @@ public final class CommonRegistry {
         fuelRegister();
         ItemStorage.SIDED.registerForBlockEntity((teapot, side) -> teapot.getInputStorage(), ModBlocks.TEAPOT_BE);
         ItemStorage.SIDED.registerForBlockEntity((shelf, side) -> shelf.getItemStorage(), ModBlocks.KITCHEN_SHELF_BE);
+        ItemStorage.SIDED.registerForBlockEntity((basket, side) -> basket.getItemStorage(), ModBlocks.FRUIT_BASKET_BE);
+        ItemStorage.SIDED.registerForBlockEntity((stockpot, side) -> stockpot.getInputStorage(), ModBlocks.STOCKPOT_BE);
+        ItemStorage.SIDED.registerForBlockEntity((pot, side) -> pot.getInputStorage(), ModBlocks.POT_BE);
         ItemStorage.SIDED.registerForBlockEntity(
                 (millstone, side) -> side == Direction.UP ? millstone.getInputStorage() : null, ModBlocks.MILLSTONE_BE);
         ItemStorage.SIDED.registerForBlockEntity(BambooTrayBlockEntity::getStorage, ModBlocks.BAMBOO_TRAY_BE);
@@ -199,5 +203,6 @@ public final class CommonRegistry {
         DispenserBlock.registerBehavior(ModItems.OIL_POT, new OilPotDispenseBehavior());
         DispenserBlock.registerBehavior(ModItems.BAMBOO_TRAY, new BambooTrayDispenseBehavior());
         DispenserBlock.registerBehavior(ModItems.TEAPOT, new TeapotDispenseBehavior());
+        DispenserBlock.registerBehavior(ModItems.FRUIT_BASKET, new FruitBasketDispenseBehavior());
     }
 }

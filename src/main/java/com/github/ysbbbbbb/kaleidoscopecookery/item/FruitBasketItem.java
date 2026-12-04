@@ -11,8 +11,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -54,6 +56,12 @@ public class FruitBasketItem extends WithTooltipsBlockItem {
     @Override
     public boolean canFitInsideContainerItems() {
         return false;
+    }
+
+    @Override
+    public void onDestroyed(@NotNull ItemEntity itemEntity) {
+        ItemUtils.onContainerDestroyed(itemEntity,
+                getItems(itemEntity.getItem()).getStacks());
     }
 
     public record ItemContainer(NonNullList<ItemStack> items) {

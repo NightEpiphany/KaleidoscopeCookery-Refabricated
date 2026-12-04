@@ -4,6 +4,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.api.client.render.ISoupBaseRender
 import com.github.ysbbbbbb.kaleidoscopecookery.api.recipe.soupbase.ISoupBase;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.StockpotBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.StockpotBlockEntity;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ModModelLoading;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.resources.ItemRenderReplacer;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.resources.ItemRenderReplacerReloadListener;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.StockpotVisuals;
@@ -16,13 +17,18 @@ import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.Objects;
 import java.util.function.Function;
@@ -31,6 +37,7 @@ import java.util.function.Function;
 public class StockpotBlockEntityRender implements BlockEntityRenderer<StockpotBlockEntity> {
     private final BlockEntityRendererProvider.Context context;
     private final Function<ResourceLocation, ISoupBaseRender> soupBaseRender;
+    private static final int LOOP_TICKS = 20;
 
     public StockpotBlockEntityRender(BlockEntityRendererProvider.Context context) {
         this.context = context;
@@ -43,13 +50,18 @@ public class StockpotBlockEntityRender implements BlockEntityRenderer<StockpotBl
         });
     }
 
+    @SuppressWarnings("ExtractMethodRecommender")
     @Override
     public void render(StockpotBlockEntity stockpot, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay) {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) {
             return;
         }
-        if (stockpot.getBlockState().getValue(StockpotBlock.HAS_LID)) {
+        BlockState state = stockpot.getBlockState();
+        if (state.getValue(StockpotBlock.HAS_LID)) {
+            if (state.getValue(StockpotBlock.FINISHED)) {
+                this.renderLid(state, level.getGameTime(), partialTick, poseStack, buffer, packedLight, packedOverlay);
+            }
             return;
         }
 
@@ -84,6 +96,32 @@ public class StockpotBlockEntityRender implements BlockEntityRenderer<StockpotBl
         }
     }
 
+    @Override
+    public boolean shouldRender(StockpotBlockEntity stockpot, Vec3 cameraPos) {
+        BlockState state = stockpot.getBlockState();
+        return (state.getValue(StockpotBlock.HAS_LID) && state.getValue(StockpotBlock.FINISHED))
+                || BlockEntityRenderer.super.shouldRender(stockpot, cameraPos);
+    }
+
+    private void renderLid(BlockState state, long gameTime, float partialTick, PoseStack poseStack,
+                           MultiBufferSource buffer, int packedLight, int packedOverlay) {
+        ResourceLocation modelId = !state.getValue(StockpotBlock.HAS_BASE) && state.getValue(StockpotBlock.HAS_CHAINS)
+                ? ModModelLoading.STOCKPOT_CHAIN_LID : ModModelLoading.STOCKPOT_LID;
+        ItemRenderer itemRenderer = this.context.getItemRenderer();
+        BakedModel model = itemRenderer.getItemModelShaper().getModelManager().getModel(modelId);
+        int facing = state.getValue(StockpotBlock.FACING).get2DDataValue();
+
+        poseStack.pushPose();
+        poseStack.translate(0.5, 8.0 / 16.0, 0.5);
+        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - facing * 90.0F));
+        applyLidMotion(poseStack, gameTime, partialTick);
+        poseStack.translate(-0.5, -8.0 / 16.0, -0.5);
+        assert model != null;
+        itemRenderer.renderModelLists(model, ItemStack.EMPTY, packedLight, packedOverlay,
+                poseStack, buffer.getBuffer(Sheets.cutoutBlockSheet()));
+        poseStack.popPose();
+    }
+
     private void renderItems(StockpotBlockEntity stockpot, PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay, boolean isFinished) {
         NonNullList<ItemStack> items = stockpot.getInputs();
         items.forEach(stack -> {
@@ -113,5 +151,19 @@ public class StockpotBlockEntityRender implements BlockEntityRenderer<StockpotBl
                 poseStack.popPose();
             }
         });
+    }
+
+    protected static void applyLidMotion(PoseStack poseStack, long gameTime, float partialTick) {
+        float time = gameTime % LOOP_TICKS + partialTick;
+        // 盖子会被蒸汽顶起
+        float lift = puff(time / 5.0F);
+        float rebound = puff((time - 5.0F) / 4.0F);
+        poseStack.translate(0.0, (lift * 0.95F + rebound * 0.55F) / 16.0F, 0.0);
+        poseStack.mulPose(Axis.XP.rotationDegrees(lift * 3.5F - rebound * 2.0F));
+    }
+
+    private static float puff(float phase) {
+        float height = Mth.sin(Mth.PI * Mth.clamp(phase, 0.0F, 1.0F));
+        return height * height;
     }
 }

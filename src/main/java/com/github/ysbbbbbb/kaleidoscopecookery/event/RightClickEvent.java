@@ -34,12 +34,12 @@ public class RightClickEvent {
 
     private static InteractionResult onUseBlock(Player player, Level level, InteractionHand hand, BlockHitResult hitResult) {
         BlockPos pos = hitResult.getBlockPos();
+        ItemStack itemInHand = player.getItemInHand(hand);
         if (player.isSecondaryUseActive() && hand == InteractionHand.MAIN_HAND
             && level.getBlockEntity(pos) instanceof FruitBasketBlockEntity fruitBasketBlock) {
             fruitBasketBlock.takeOut(player);
             return InteractionResult.SUCCESS;
         }
-        ItemStack itemInHand = player.getItemInHand(hand);
         // 厨架潜行存入物品
         if (!player.isSpectator() && player.isSecondaryUseActive() && hand == InteractionHand.MAIN_HAND
                 && !itemInHand.isEmpty() && !itemInHand.is(TagMod.KITCHEN_SHELF_STORE_BLACKLIST)

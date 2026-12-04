@@ -16,6 +16,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.crafting.soupbase.MobSoupBase;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.soupbase.SoupBaseManager;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.StockpotInputStorage;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.Quality;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.QualityEvaluator;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.QualityUtils;
@@ -26,6 +27,8 @@ import com.github.ysbbbbbb.kaleidoscopecookery.util.TropicalFishBucketUtils;
 import com.mojang.datafixers.util.Either;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -50,8 +53,10 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -76,6 +81,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
 
     private final RecipeManager.CachedCheck<StockpotInput, StockpotRecipe> quickCheck = RecipeManager.createCheck(ModRecipes.STOCKPOT_RECIPE);
     private final RecipeManager.CachedCheck<StockpotInput, FlexStockpotRecipe> flexQuickCheck = RecipeManager.createCheck(ModRecipes.FLEX_STOCKPOT_RECIPE);
+    private final StockpotInputStorage inputStorage = new StockpotInputStorage(this);
 
     /**
      * 仅用于客户端渲染的字段，缓存了数据包中定义的部分客户端渲染需要的东西
@@ -127,6 +133,8 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
     }
 
     public void tick(Level level) {
+        // 补齐旧存档和直接修改方块实体数据时的方块渲染状态。
+        this.syncFinishedState(level);
         // 没放入汤底时，不进行任何 tick
         if (this.status == PUT_SOUP_BASE) {
             return;
@@ -177,14 +185,36 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
         }
     }
 
+    @Override
+    public void refresh() {
+        if (this.level instanceof ServerLevel serverLevel && !this.isRemoved()) {
+            this.syncFinishedState(serverLevel);
+        }
+        super.refresh();
+    }
+
+    private void syncFinishedState(Level level) {
+        BlockState state = this.getBlockState();
+        boolean finished = this.status == FINISHED;
+        if (state.getValue(StockpotBlock.FINISHED) != finished) {
+            level.setBlock(this.worldPosition, state.setValue(StockpotBlock.FINISHED, finished),
+                    Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
+    }
+
     private void spawnParticleWithLid(Level level) {
         if (level instanceof ServerLevel serverLevel && level.random.nextFloat() < 0.05F) {
             RandomSource random = serverLevel.random;
+            boolean finished = this.status == FINISHED;
             serverLevel.sendParticles(ModParticles.COOKING,
                     worldPosition.getX() + 0.5 + random.nextDouble() / 3 * (random.nextBoolean() ? 1 : -1),
                     worldPosition.getY() + 0.375 + random.nextDouble() / 3,
                     worldPosition.getZ() + 0.5 + random.nextDouble() / 3 * (random.nextBoolean() ? 1 : -1),
-                    1, 0, 0, 0, 0.05);
+                    finished ? 3 : 1, 0, 0, 0, 0.05);
+            if (finished) {
+                serverLevel.playSound(null, worldPosition, SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, SoundSource.BLOCKS, 0.4F,
+                        0.8F + random.nextFloat() * 0.2F);
+            }
         }
     }
 
@@ -230,35 +260,43 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
 
     @Override
     public boolean onLidClick(Level level, LivingEntity user, ItemStack stack) {
-        BlockState blockState = level.getBlockState(worldPosition);
-        boolean hasLid = this.hasLid();
-
-        // 第一种情况，放上盖子
-        if (!hasLid && stack.is(ModItems.STOCKPOT_LID)) {
-            this.setLidItem(ItemUtils.separate(stack, user, 1));
-            this.setChanged();
-            level.setBlockAndUpdate(worldPosition, blockState.setValue(StockpotBlock.HAS_LID, true));
-            user.playSound(SoundEvents.LANTERN_PLACE, 0.5F, 0.5F);
-            ModTrigger.EVENT.trigger(user, ModEventTriggerType.USE_LID_ON_STOCKPOT);
+        BlockState state = level.getBlockState(worldPosition);
+        if (!state.hasProperty(StockpotBlock.HAS_LID)) {
+            return false;
+        }
+        boolean closed = state.getValue(StockpotBlock.HAS_LID);
+        boolean hasStoredLid = !this.lidItem.isEmpty();
+        boolean placing = !closed && !hasStoredLid && stack.is(ModItems.STOCKPOT_LID);
+        boolean opening = stack.isEmpty() ? closed || hasStoredLid : closed && hasStoredLid;
+        if (!placing && !opening) {
+            return false;
+        }
+        if (level.isClientSide) {
             return true;
         }
 
-        // 第二种情况，取下盖子
-        if (hasLid) {
-            ItemStack lid = this.getLidItem().isEmpty() ? ModItems.STOCKPOT_LID.getDefaultInstance() : this.getLidItem().copy();
-            this.setLidItem(ItemStack.EMPTY);
+        if (placing) {
+            this.lidItem = ItemUtils.separate(stack, user, 1);
+        } else if (hasStoredLid) {
+            ItemStack removedLid = this.lidItem;
+            this.lidItem = ItemStack.EMPTY;
             if (stack.isEmpty()) {
-                user.setItemInHand(InteractionHand.MAIN_HAND, lid);
+                user.setItemInHand(InteractionHand.MAIN_HAND, removedLid);
             } else {
-                BlockDrop.popResource(level, worldPosition, 0.5, lid);
+                BlockDrop.popResource(level, worldPosition, 0.5, removedLid);
             }
-            this.setChanged();
-            level.setBlockAndUpdate(worldPosition, blockState.setValue(StockpotBlock.HAS_LID, false));
-            user.playSound(SoundEvents.LANTERN_BREAK, 0.5F, 0.5F);
-            return true;
         }
-
-        return false;
+        if (closed != placing) {
+            level.setBlockAndUpdate(worldPosition, state.setValue(StockpotBlock.HAS_LID, placing));
+        }
+        this.refresh();
+        level.playSound(null, worldPosition,
+                placing ? SoundEvents.LANTERN_PLACE : SoundEvents.LANTERN_BREAK,
+                SoundSource.BLOCKS, 0.5F, 0.5F);
+        if (placing) {
+            ModTrigger.EVENT.trigger(user, ModEventTriggerType.USE_LID_ON_STOCKPOT);
+        }
+        return true;
     }
 
     public StockpotInput getInput() {
@@ -375,12 +413,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
                 if (level.isClientSide && soupBase instanceof MobSoupBase) {
                     return true;
                 }
-                this.soupBaseId = key;
-                this.soupBaseItem = bucket.copyWithCount(1);
-                TropicalFishBucketUtils.initializeVariant(this.soupBaseItem, level.random);
-                this.renderEntity = null;
-                this.status = PUT_INGREDIENT;
-                this.refresh();
+                this.setSoupBase(level, key, bucket);
 
                 ItemStack container = soupBase.getReturnContainer(level, user, bucket);
                 if (user instanceof Player player && !player.isCreative())
@@ -390,6 +423,38 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
             }
         }
         return false;
+    }
+
+    @Nullable
+    public ItemStack addSoupBaseByDispenser(Level level, ItemStack bucket) {
+        if (this.hasLid() || this.status != PUT_SOUP_BASE) {
+            return null;
+        }
+        for (var entry : SoupBaseManager.getAllSoupBases().entrySet()) {
+            ISoupBase soupBase = entry.getValue();
+            if (!soupBase.isSoupBase(bucket)) {
+                continue;
+            }
+            ItemStack container = soupBase.getReturnContainer(level, null, bucket);
+            this.setSoupBase(level, entry.getKey(), bucket);
+            if (soupBase instanceof FluidSoupBase fluidSoupBase) {
+                var sound = FluidVariantAttributes.getEmptySound(FluidVariant.of(fluidSoupBase.getFluid()));
+                if (sound != null) {
+                    level.playSound(null, this.worldPosition, sound, SoundSource.BLOCKS, 1, 1);
+                }
+            }
+            return container;
+        }
+        return null;
+    }
+
+    private void setSoupBase(Level level, ResourceLocation id, ItemStack soupBase) {
+        this.soupBaseId = id;
+        this.soupBaseItem = soupBase.copyWithCount(1);
+        TropicalFishBucketUtils.initializeVariant(this.soupBaseItem, level.random);
+        this.renderEntity = null;
+        this.status = PUT_INGREDIENT;
+        this.refresh();
     }
 
     @Override
@@ -423,6 +488,51 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
                 && sourceSoupBase.is(returnedSoupBase.getItem())) {
             returnedSoupBase.applyComponents(sourceSoupBase.getComponentsPatch());
         }
+    }
+
+    public Storage<ItemVariant> getInputStorage() {
+        return this.inputStorage;
+    }
+
+    public boolean canInsertIngredient(ItemStack stack) {
+        return this.status == PUT_INGREDIENT && !this.hasLid()
+                && !stack.isEmpty() && !stack.is(ModItems.STOCKPOT_LID) && !stack.is(TagMod.INGREDIENT_BLOCKLIST);
+    }
+
+    public void onIngredientInserted(ItemStack stack) {
+        if (this.level instanceof ServerLevel serverLevel) {
+            this.dropIngredientContainer(serverLevel, stack);
+            this.refresh();
+        }
+    }
+
+    private void dropIngredientContainer(Level level, ItemStack stack) {
+        ItemStack container = ItemUtils.getIngredientContainerStack(stack);
+        if (!container.isEmpty()) {
+            Block.popResource(level, this.worldPosition.above(), container);
+        }
+    }
+
+    public boolean absorbIngredient(Level level, ItemStack stack) {
+        if (!this.canInsertIngredient(stack)) {
+            return false;
+        }
+        int originalCount = stack.getCount();
+        for (int i = 0; i < this.inputs.size() && !stack.isEmpty(); i++) {
+            if (!this.inputs.get(i).isEmpty()) {
+                continue;
+            }
+            ItemStack ingredient = stack.split(1);
+            this.inputs.set(i, ingredient);
+            this.dropIngredientContainer(level, ingredient);
+        }
+        if (stack.getCount() == originalCount) {
+            return false;
+        }
+        level.playSound(null, this.worldPosition, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.2F,
+                ((level.random.nextFloat() - level.random.nextFloat()) * 0.7F + 1.0F) * 2.0F);
+        this.refresh();
+        return true;
     }
 
     public void addAllIngredients(List<ItemStack> ingredients, LivingEntity user) {
@@ -561,17 +671,58 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
         return true;
     }
 
+    public Ingredient getCarrier(Level level) {
+        if (this.recipeId == null || this.recipeId.equals(StockpotRecipeSerializer.EMPTY_ID)) {
+            return StockpotRecipeSerializer.DEFAULT_CARRIER;
+        }
+        var recipe = this.getRecipeById(level, this.recipeId);
+        return recipe == null ? StockpotRecipeSerializer.DEFAULT_CARRIER
+                : recipe.map(left -> left.value().carrier(), right -> right.value().carrier());
+    }
+
+    public ItemStack takeOutProductByDispenser(Level level, ItemStack carrierStack) {
+        if (this.hasLid() || this.status != FINISHED || this.result.isEmpty() || this.takeoutCount <= 0) {
+            return ItemStack.EMPTY;
+        }
+        if (this.getSyrupUses() > 0) {
+            ItemStack candiedSkewer = this.getSyrupResult(level, carrierStack);
+            if (candiedSkewer.isEmpty()) {
+                return ItemStack.EMPTY;
+            }
+            carrierStack.shrink(1);
+            level.playSound(null, this.worldPosition, SoundEvents.HONEY_BLOCK_HIT, SoundSource.BLOCKS, 0.8F, 1.0F);
+            this.finishServing();
+            return candiedSkewer;
+        }
+        Ingredient carrier = this.getCarrier(level);
+        if (carrier.isEmpty() || !carrier.test(carrierStack)) {
+            return ItemStack.EMPTY;
+        }
+        carrierStack.shrink(1);
+        ItemStack resultCopy = this.result.copyWithCount(1);
+        this.finishServing();
+        return resultCopy;
+    }
+
+    private ItemStack getSyrupResult(Level level, ItemStack carrier) {
+        for (RecipeHolder<StockpotRecipe> holder : level.getRecipeManager().getAllRecipesFor(ModRecipes.STOCKPOT_RECIPE)) {
+            StockpotRecipe recipe = holder.value();
+            if (recipe.syrup() && recipe.soupBase().equals(this.soupBaseId) && recipe.carrier().test(carrier)) {
+                return recipe.result().copyWithCount(1);
+            }
+        }
+        return ItemStack.EMPTY;
+    }
+
     private boolean dipSkewer(Level level, LivingEntity user, ItemStack stack) {
         if (!stack.isEmpty()) {
-            for (RecipeHolder<StockpotRecipe> holder : level.getRecipeManager().getAllRecipesFor(ModRecipes.STOCKPOT_RECIPE)) {
-                StockpotRecipe recipe = holder.value();
-                if (recipe.syrup() && recipe.soupBase().equals(this.soupBaseId) && recipe.carrier().test(stack)) {
-                    stack.consume(1, user);
-                    ItemUtils.getItemToLivingEntity(user, recipe.result().copyWithCount(1));
-                    level.playSound(null, this.worldPosition, SoundEvents.HONEY_BLOCK_HIT, SoundSource.BLOCKS, 0.8F, 1.0F);
-                    this.finishServing();
-                    return true;
-                }
+            ItemStack candiedSkewer = this.getSyrupResult(level, stack);
+            if (!candiedSkewer.isEmpty()) {
+                stack.consume(1, user);
+                ItemUtils.getItemToLivingEntity(user, candiedSkewer);
+                level.playSound(null, this.worldPosition, SoundEvents.HONEY_BLOCK_HIT, SoundSource.BLOCKS, 0.8F, 1.0F);
+                this.finishServing();
+                return true;
             }
         }
         this.sendActionBarMessage(user, "tip.kaleidoscope_cookery.stockpot.need_fruit_skewer");
@@ -677,6 +828,16 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
         return inputs;
     }
 
+    public int countIngredients() {
+        int count = 0;
+        for (ItemStack input : this.inputs) {
+            if (!input.isEmpty()) {
+                count++;
+            }
+        }
+        return Math.min(count, MAX_TAKEOUT_COUNT);
+    }
+
     @Override
     public int getStatus() {
         return status;
@@ -709,6 +870,33 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
     @Nullable
     public ISoupBase getSoupBase() {
         return SoupBaseManager.getSoupBase(this.soupBaseId);
+    }
+
+    public boolean extractLidFromDispenser(ServerLevel level, DispenserBlockEntity dispenser) {
+        BlockState state = level.getBlockState(this.worldPosition);
+        if (!dispenser.isEmpty() || !state.hasProperty(StockpotBlock.HAS_LID)
+                || !state.getValue(StockpotBlock.HAS_LID) || this.lidItem.isEmpty()) {
+            return false;
+        }
+        dispenser.setItem(0, this.lidItem.copy());
+        this.lidItem = ItemStack.EMPTY;
+        level.setBlockAndUpdate(this.worldPosition, state.setValue(StockpotBlock.HAS_LID, false));
+        this.refresh();
+        level.playSound(null, this.worldPosition, SoundEvents.LANTERN_BREAK, SoundSource.BLOCKS, 0.5F, 0.5F);
+        return true;
+    }
+
+    public boolean putLidFromDispenser(ServerLevel level, ItemStack stack) {
+        BlockState state = level.getBlockState(this.worldPosition);
+        if (!stack.is(ModItems.STOCKPOT_LID) || !state.hasProperty(StockpotBlock.HAS_LID)
+                || state.getValue(StockpotBlock.HAS_LID) || !this.lidItem.isEmpty()) {
+            return false;
+        }
+        this.lidItem = stack.copyWithCount(1);
+        level.setBlockAndUpdate(this.worldPosition, state.setValue(StockpotBlock.HAS_LID, true));
+        this.refresh();
+        level.playSound(null, this.worldPosition, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.5F, 0.5F);
+        return true;
     }
 
     public ItemStack getLidItem() {

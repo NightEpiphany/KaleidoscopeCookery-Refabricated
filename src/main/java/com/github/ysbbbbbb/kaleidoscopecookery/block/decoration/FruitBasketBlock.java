@@ -13,6 +13,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -33,6 +35,7 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
@@ -62,7 +65,8 @@ public class FruitBasketBlock extends HorizontalDirectionalBlock implements Enti
         super(BlockBehaviour.Properties.of()
                 .mapColor(MapColor.WOOD)
                 .instrument(NoteBlockInstrument.BASS)
-                .sound(SoundType.BAMBOO));
+                .sound(SoundType.BAMBOO)
+                .pushReaction(PushReaction.DESTROY));
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.SOUTH)
                 .setValue(WATERLOGGED, false));
@@ -84,21 +88,58 @@ public class FruitBasketBlock extends HorizontalDirectionalBlock implements Enti
 
     @Override
     public @NotNull ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (hand == InteractionHand.OFF_HAND) {
+        if (hand != InteractionHand.MAIN_HAND || player.isSecondaryUseActive()) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (level.getBlockEntity(pos) instanceof FruitBasketBlockEntity fruitBasket) {
-            if (player.isSecondaryUseActive()) {
-                fruitBasket.takeOut(player);
-                return ItemInteractionResult.SUCCESS;
-            }
             ItemStack mainHandItem = player.getMainHandItem();
-            if (!mainHandItem.isEmpty()&& !mainHandItem.is(ModItems.TRANSMUTATION_LUNCH_BAG)) {
-                fruitBasket.putOn(player.getMainHandItem(), player.isCreative());
-                return ItemInteractionResult.SUCCESS;
+            boolean changed = mainHandItem.isEmpty()
+                    ? fruitBasket.takeOut(player)
+                    : fruitBasket.putOn(mainHandItem, player.isCreative());
+            if (changed) {
+                return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
         }
         return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
+    }
+
+    @Override
+    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+        if (level.isClientSide || !(entity instanceof ItemEntity itemEntity) || itemEntity.isRemoved()
+                || !(level.getBlockEntity(pos) instanceof FruitBasketBlockEntity fruitBasket)) {
+            return;
+        }
+        ItemStack remaining = itemEntity.getItem().copy();
+        if (fruitBasket.putOn(remaining, false)) {
+            if (remaining.isEmpty()) {
+                itemEntity.discard();
+            } else {
+                itemEntity.setItem(remaining);
+            }
+        }
+    }
+
+    @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof FruitBasketBlockEntity basket)) {
+            return 0;
+        }
+        int occupiedSlots = 0;
+        float fullness = 0;
+        for (ItemStack item : basket.getItems()) {
+            if (item.isEmpty()) {
+                continue;
+            }
+            float slotFullness = (float) item.getCount() / Math.min(item.getMaxStackSize(), 64);
+            fullness += slotFullness;
+            occupiedSlots++;
+        }
+        return occupiedSlots == 0 ? 0 : Math.min(15, (int) (fullness / basket.getItems().size() * 14) + 1);
     }
 
     @Override
