@@ -2,7 +2,7 @@ package com.github.ysbbbbbb.kaleidoscopecookery.compat.rrv.stockpot;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -42,18 +42,18 @@ public class StockpotViewRecipe implements ReliableClientRecipe {
     }
 
     @Override
-    public Identifier getId() {
-        return this.id;
+    public void addSlots(SlotPlacementDefinition builder) {
+        for (int i = 0; i < this.ingredients.size(); i++) {
+            builder.addItemSlot(SlotContent.of(this.ingredients.get(i)), 4 + 18 * (i % 3), 8 + 18 * (i / 3));
+        }
+        builder.addItemSlot(SlotContent.of(this.soupBase), 64, 51);
+        builder.addItemSlot(SlotContent.of(this.carrier), 143, 8);
+        builder.addItemSlot(SlotContent.of(this.result), 127, 39);
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        for (int i = 0; i < this.ingredients.size(); i++) {
-            slotFillContext.bindSlot(i, this.ingredients.get(i));
-        }
-        slotFillContext.bindSlot(9, this.soupBase);
-        slotFillContext.bindSlot(10, this.carrier);
-        slotFillContext.bindSlot(11, this.result);
+    public Identifier getId() {
+        return this.id;
     }
 
     @Override
