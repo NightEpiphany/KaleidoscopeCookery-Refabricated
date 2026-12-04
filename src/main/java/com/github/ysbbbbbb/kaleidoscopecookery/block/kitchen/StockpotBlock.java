@@ -16,10 +16,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -67,6 +63,7 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
     public static final BooleanProperty HAS_LID = BooleanProperty.create("has_lid");
     public static final BooleanProperty HAS_BASE = BooleanProperty.create("has_base");
     public static final BooleanProperty HAS_CHAINS = BooleanProperty.create("has_chains");
+    // 保留旧存档中的方块状态属性，红石状态不再影响锅盖。
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     public static final BooleanProperty FINISHED = BooleanProperty.create("finished");
 
@@ -167,39 +164,6 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
     }
 
     @Override
-    public void onPlace(@NonNull BlockState state, Level level, @NonNull BlockPos pos, @NonNull BlockState oldState, boolean isMoving) {
-        if (!level.isClientSide && !oldState.is(this) && level.hasNeighborSignal(pos) != state.getValue(POWERED)) {
-            level.scheduleTick(pos, this, 1);
-        }
-    }
-
-    @Override
-    public void tick(@NonNull BlockState state, @NonNull ServerLevel level, @NonNull BlockPos pos, @NonNull RandomSource random) {
-        updatePoweredState(state, level, pos);
-    }
-
-    @Override
-    public void neighborChanged(@NonNull BlockState state, Level level, @NonNull BlockPos pos, @NonNull Block block, @NonNull BlockPos fromPos, boolean isMoving) {
-        if (!level.isClientSide) {
-            updatePoweredState(state, level, pos);
-        }
-    }
-
-    private void updatePoweredState(BlockState state, Level level, BlockPos pos) {
-        boolean powered = level.hasNeighborSignal(pos);
-        if (powered == state.getValue(POWERED)) {
-            return;
-        }
-        boolean newHasLid = !powered;
-        boolean lidChanged = state.getValue(HAS_LID) != newHasLid;
-        level.setBlock(pos, state.setValue(POWERED, powered).setValue(HAS_LID, newHasLid), Block.UPDATE_ALL);
-        if (lidChanged) {
-            SoundEvent sound = newHasLid ? SoundEvents.LANTERN_PLACE : SoundEvents.LANTERN_BREAK;
-            level.playSound(null, pos, sound, SoundSource.BLOCKS, 0.5F, 0.5F);
-        }
-    }
-
-    @Override
     public void entityInside(@NonNull BlockState state, Level level, @NonNull BlockPos pos, @NonNull Entity entity) {
         if (level.isClientSide || state.getValue(HAS_LID) || !(entity instanceof ItemEntity itemEntity) || itemEntity.isRemoved()
                 || !(level.getBlockEntity(pos) instanceof StockpotBlockEntity stockpot)) {
@@ -225,9 +189,6 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
             return InteractionResult.PASS;
         }
         ItemStack mainHandItem = player.getMainHandItem();
-        if (player.isSecondaryUseActive()) {
-            return tryRemoveIngredient(level, player, stockpot);
-        }
 
         if (mainHandItem.isEmpty()
                 && stockpot.getStatus() == IStockpot.FINISHED
@@ -242,9 +203,6 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        if (mainHandItem.isEmpty() || stockpot.hasLid()) {
-            return InteractionResult.PASS;
-        }
         // 加入汤底
         if (stockpot.addSoupBase(level, player, mainHandItem)) {
             ModTrigger.EVENT.trigger(player, ModEventTriggerType.PUT_SOUP_BASE_IN_STOCKPOT);
@@ -258,17 +216,14 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
         if (stockpot.addIngredient(level, player, mainHandItem)) {
             return InteractionResult.SUCCESS;
         }
+        // 取出原料
+        if ((mainHandItem.isEmpty() || mainHandItem.is(TagMod.INGREDIENT_CONTAINER))
+                && stockpot.removeIngredient(level, player)) {
+            return InteractionResult.SUCCESS;
+        }
         // 取出成品
         if (stockpot.takeOutProduct(level, player, mainHandItem)) {
             return InteractionResult.SUCCESS;
-        }
-        return InteractionResult.PASS;
-    }
-
-    public static InteractionResult tryRemoveIngredient(Level level, Player player, IStockpot stockpot) {
-        ItemStack stack = player.getMainHandItem();
-        if ((stack.isEmpty() || stack.is(TagMod.INGREDIENT_CONTAINER)) && stockpot.removeIngredient(level, player)) {
-            return InteractionResult.sidedSuccess(level.isClientSide);
         }
         return InteractionResult.PASS;
     }
@@ -334,12 +289,13 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
     @Override
     public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         if (level.getBlockEntity(pos) instanceof StockpotBlockEntity stockpot) {
-            return switch (stockpot.getStatus()) {
+            int signal = switch (stockpot.getStatus()) {
                 case IStockpot.PUT_INGREDIENT -> 1 + stockpot.countIngredients();
                 case IStockpot.COOKING -> 12;
-                case IStockpot.FINISHED -> 15;
+                case IStockpot.FINISHED -> 14;
                 default -> 0;
             };
+            return state.getValue(HAS_LID) ? signal + 1 : signal;
         }
         return 0;
     }

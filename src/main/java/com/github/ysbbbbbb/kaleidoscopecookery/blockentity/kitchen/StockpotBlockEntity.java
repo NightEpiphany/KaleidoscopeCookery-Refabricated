@@ -54,6 +54,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -291,6 +292,39 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
         if (placing) {
             ModTrigger.EVENT.trigger(user, ModEventTriggerType.USE_LID_ON_STOCKPOT);
         }
+        return true;
+    }
+
+    public boolean extractLidFromDispenser(ServerLevel level, DispenserBlockEntity dispenser) {
+        BlockState state = level.getBlockState(this.worldPosition);
+        if (!dispenser.isEmpty()
+                || !state.hasProperty(StockpotBlock.HAS_LID)
+                || !state.getValue(StockpotBlock.HAS_LID)
+                || this.lidItem.isEmpty()) {
+            return false;
+        }
+
+        dispenser.setItem(0, this.lidItem.copy());
+        this.lidItem = ItemStack.EMPTY;
+        level.setBlockAndUpdate(this.worldPosition, state.setValue(StockpotBlock.HAS_LID, false));
+        this.refresh();
+        level.playSound(null, this.worldPosition, SoundEvents.LANTERN_BREAK, SoundSource.BLOCKS, 0.5F, 0.5F);
+        return true;
+    }
+
+    public boolean putLidFromDispenser(ServerLevel level, ItemStack stack) {
+        BlockState state = level.getBlockState(this.worldPosition);
+        if (!stack.is(ModItems.STOCKPOT_LID)
+                || !state.hasProperty(StockpotBlock.HAS_LID)
+                || state.getValue(StockpotBlock.HAS_LID)
+                || !this.lidItem.isEmpty()) {
+            return false;
+        }
+
+        this.lidItem = stack.copyWithCount(1);
+        level.setBlockAndUpdate(this.worldPosition, state.setValue(StockpotBlock.HAS_LID, true));
+        this.refresh();
+        level.playSound(null, this.worldPosition, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.5F, 0.5F);
         return true;
     }
 

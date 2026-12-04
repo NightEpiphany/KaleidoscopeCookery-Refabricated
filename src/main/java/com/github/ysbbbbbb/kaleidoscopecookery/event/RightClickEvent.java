@@ -1,8 +1,6 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.event;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.advancements.critereon.ModEventTriggerType;
-import com.github.ysbbbbbb.kaleidoscopecookery.api.blockentity.IStockpot;
-import com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.StockpotBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.KitchenShelfBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.entity.SitEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModTrigger;
@@ -37,12 +35,6 @@ public class RightClickEvent {
         BlockPos pos = hitResult.getBlockPos();
         ItemStack itemInHand = player.getItemInHand(hand);
         Item item = itemInHand.getItem();
-        // 1.20.1 在持物潜行时会跳过方块交互，汤锅的取料优先走 Fabric 回调。
-        if (!player.isSpectator() && player.isSecondaryUseActive() && hand == InteractionHand.MAIN_HAND
-                && (!itemInHand.isEmpty() || !player.getOffhandItem().isEmpty())
-                && level.getBlockEntity(pos) instanceof IStockpot stockpot) {
-            return StockpotBlock.tryRemoveIngredient(level, player, stockpot);
-        }
         // 厨架潜行存入物品
         if (!player.isSpectator() && player.isSecondaryUseActive() && hand == InteractionHand.MAIN_HAND
                 && !itemInHand.isEmpty() && !itemInHand.is(TagMod.KITCHEN_SHELF_STORE_BLACKLIST)

@@ -32,6 +32,9 @@ public final class CookwareDispenseBehaviors {
             }
         }
 
+        DispenserBlock.registerBehavior(ModItems.STOCKPOT_LID,
+                new StockpotLidBehavior(existingBehavior(ModItems.STOCKPOT_LID)));
+
         Item[] takeoutItems = {
                 Items.BOWL, Items.FLOWER_POT, ModItems.KITCHEN_SHOVEL,
                 ModItems.GLOW_BERRY_SKEWER, ModItems.SWEET_BERRY_SKEWER, ModItems.CHORUS_FRUIT_SKEWER,

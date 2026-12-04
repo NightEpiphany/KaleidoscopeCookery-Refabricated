@@ -10,6 +10,7 @@
     "AbstractArrowMixin",
     "ChickenMixin",
     "CropBlockMixin",
+    "DispenserBlockMixin",
     "FoodDataMixin",
     "FallingBlockEntityMixin",
     "FarmBlockMixin",
