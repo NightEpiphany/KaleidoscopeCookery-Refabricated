@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.NotNull;
 
 @SuppressWarnings("UnstableApiUsage")
-record TakeoutBehavior(DispenseItemBehavior fallback) implements DispenseItemBehavior {
+public record TakeoutBehavior(DispenseItemBehavior fallback) implements DispenseItemBehavior {
     @Override
     public @NotNull ItemStack dispense(BlockSource source, @NotNull ItemStack stack) {
         Direction facing = source.getBlockState().getValue(DispenserBlock.FACING);
