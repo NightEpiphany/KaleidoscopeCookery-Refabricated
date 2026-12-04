@@ -1,7 +1,6 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.rrv.millstone;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import net.minecraft.network.chat.Component;
@@ -35,20 +34,6 @@ public class MillstoneViewType implements ReliableClientRecipeType {
     @Override
     public @Nullable Identifier getGuiTexture() {
         return Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "textures/gui/eiv/millstone.png");
-    }
-
-    @Override
-    public int getSlotCount() {
-        return 5;
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 16, 21);
-        slotDefinition.addItemSlot(1, 91, 30);
-        slotDefinition.addItemSlot(2, 91, 8);
-        slotDefinition.addItemSlot(3, 72, 30);
-        slotDefinition.addItemSlot(4, 91, 52);
     }
 
     @Override

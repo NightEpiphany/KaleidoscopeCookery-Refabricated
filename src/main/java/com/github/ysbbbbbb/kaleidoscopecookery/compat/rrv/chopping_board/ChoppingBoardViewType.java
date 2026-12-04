@@ -43,21 +43,6 @@ public class ChoppingBoardViewType implements ReliableClientRecipeType {
     }
 
     @Override
-    public int getSlotCount() {
-        return 2 + outputSlots;
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 16, 8);
-        slotDefinition.addItemSlot(1, 48, 8);
-        slotDefinition.addItemSlot(2, 75, 20);
-        for (int i = 1; i < outputSlots; i++) {
-            slotDefinition.addItemSlot(2 + i, 75 + (i % 2) * 20, 38 + ((i - 1) / 2) * 20);
-        }
-    }
-
-    @Override
     public Identifier getId() {
         return Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "chopping_board");
     }
