@@ -101,6 +101,7 @@ public final class ModBlocks {
 
     public static final Block LONG_BENCH = new LongBenchBlock();
     public static final Block RED_LANTERN = new RedLanternBlock();
+    public static final Block RED_LANTERN_STRING_ANCHOR = new RedLanternStringAnchorBlock();
 
     // Feast
     public static final Block COLD_CUT_HAM_SLICES = new FoodBiteThreeByThreeBlock(
@@ -166,6 +167,8 @@ public final class ModBlocks {
     public static final BlockEntityType<SteamerBlockEntity> STEAMER_BE = BlockEntityType.Builder.of(SteamerBlockEntity::new, STEAMER).build(null);
     public static final BlockEntityType<OilPotBlockEntity> OIL_POT_BE = BlockEntityType.Builder.of(OilPotBlockEntity::new, OIL_POT).build(null);
     public static final BlockEntityType<TrashCanBlockEntity> TRASH_CAN_BE = BlockEntityType.Builder.of(TrashCanBlockEntity::new, TRASH_CAN).build(null);
+    public static final BlockEntityType<RedLanternStringAnchorBlockEntity> RED_LANTERN_STRING_ANCHOR_BE =
+            BlockEntityType.Builder.of(RedLanternStringAnchorBlockEntity::new, RED_LANTERN_STRING_ANCHOR).build(null);
 
     public static void registerBlocks() {
         // Kitchen blocks
@@ -245,6 +248,7 @@ public final class ModBlocks {
 
         Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "long_bench"), LONG_BENCH);
         Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "red_lantern"), RED_LANTERN);
+        Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "red_lantern_string_anchor"), RED_LANTERN_STRING_ANCHOR);
 
         // Feast
         Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "cold_cut_ham_slices"), COLD_CUT_HAM_SLICES);
@@ -280,5 +284,6 @@ public final class ModBlocks {
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "trash_can"), TRASH_CAN_BE);
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "bamboo_tray"), BAMBOO_TRAY_BE);
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "tea_banner"), TEA_BANNER_BE);
+        Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "red_lantern_string_anchor"), RED_LANTERN_STRING_ANCHOR_BE);
     }
 }

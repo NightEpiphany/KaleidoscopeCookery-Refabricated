@@ -54,6 +54,7 @@ public final class ModItems {
     public static final Item LONG_BENCH = new BlockItem(ModBlocks.LONG_BENCH, new Item.Properties());
     // 红灯笼
     public static final Item RED_LANTERN = new BlockItem(ModBlocks.RED_LANTERN, new Item.Properties());
+    public static final Item RED_LANTERN_STRING = new RedLanternStringItem();
 
     // 油
     public static final Item OIL = new WithTooltipsItem(new Item.Properties(), "oil");
@@ -260,6 +261,7 @@ public final class ModItems {
 
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "long_bench"), LONG_BENCH);
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "red_lantern"), RED_LANTERN);
+        Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "red_lantern_string"), RED_LANTERN_STRING);
 
         // 油
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "oil"), OIL);
