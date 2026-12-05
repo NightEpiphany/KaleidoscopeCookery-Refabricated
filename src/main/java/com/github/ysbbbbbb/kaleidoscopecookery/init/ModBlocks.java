@@ -52,6 +52,7 @@ public final class ModBlocks {
     public static final Block TEA_BANNER = new TeaBannerBlock();
     public static final Block LONG_BENCH = new LongBenchBlock();
     public static final Block RED_LANTERN = new RedLanternBlock();
+    public static final Block RED_LANTERN_STRING_ANCHOR = new RedLanternStringAnchorBlock();
     public static final Block EIGHT_IMMORTALS_TABLE = new EightImmortalsTableBlock();
     public static final Block TEA_TREE = new TeaTreeBlock();
 
@@ -151,6 +152,8 @@ public final class ModBlocks {
     public static final BlockEntityType<TeapotBlockEntity> TEAPOT_BE = BlockEntityType.Builder.of(TeapotBlockEntity::new, TEAPOT).build(null);
     public static final BlockEntityType<TrashCanBlockEntity> TRASH_CAN_BE = BlockEntityType.Builder.of(TrashCanBlockEntity::new, TRASH_CAN).build(null);
     public static final BlockEntityType<FoodBiteThreeByThreeBlockEntity> FOOD_BITE_THREE_BY_THREE_BE = BlockEntityType.Builder.of(FoodBiteThreeByThreeBlockEntity::new, COLD_CUT_HAM_SLICES).build(null);
+    public static final BlockEntityType<RedLanternStringAnchorBlockEntity> RED_LANTERN_STRING_ANCHOR_BE =
+            BlockEntityType.Builder.of(RedLanternStringAnchorBlockEntity::new, RED_LANTERN_STRING_ANCHOR).build(null);
 
     public static final BlockEntityType<ChairBlockEntity> CHAIR_BE = BlockEntityType.Builder.of(ChairBlockEntity::new,
             CHAIR_OAK, CHAIR_SPRUCE, CHAIR_ACACIA, CHAIR_BAMBOO,
@@ -194,6 +197,7 @@ public final class ModBlocks {
         Registry.register(BuiltInRegistries.BLOCK, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "clay_pot_milk_tea"), CLAY_POT_MILK_TEA);
         Registry.register(BuiltInRegistries.BLOCK, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "long_bench"), LONG_BENCH);
         Registry.register(BuiltInRegistries.BLOCK, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "red_lantern"), RED_LANTERN);
+        Registry.register(BuiltInRegistries.BLOCK, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "red_lantern_string_anchor"), RED_LANTERN_STRING_ANCHOR);
         Registry.register(BuiltInRegistries.BLOCK, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "eight_immortals_table"), EIGHT_IMMORTALS_TABLE);
 
         // Crop blocks
@@ -276,5 +280,6 @@ public final class ModBlocks {
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "teapot"), TEAPOT_BE);
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "trash_can"), TRASH_CAN_BE);
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "food_bite_three_by_three"), FOOD_BITE_THREE_BY_THREE_BE);
+        Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "red_lantern_string_anchor"), RED_LANTERN_STRING_ANCHOR_BE);
     }
 }

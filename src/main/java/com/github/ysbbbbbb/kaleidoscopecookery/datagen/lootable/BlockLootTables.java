@@ -134,6 +134,7 @@ public class BlockLootTables extends BlockLootSubProvider {
                 LootTable.lootTable().withPool(ricePanicle).withPool(extraRiceSeeds)));
 
         FoodBiteRegistry.FOOD_DATA_MAP.forEach(this::dropFoodBite);
+        this.add(ModBlocks.RED_LANTERN_STRING_ANCHOR, noDrop());
         // 特殊的方块食物
         dropFoodBite(ModBlocks.COLD_CUT_HAM_SLICES, ModItems.COLD_CUT_HAM_SLICES, Items.BOWL);
 

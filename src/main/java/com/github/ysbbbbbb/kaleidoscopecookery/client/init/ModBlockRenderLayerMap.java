@@ -32,6 +32,7 @@ public final class ModBlockRenderLayerMap {
                 ModBlocks.BAMBOO_TRAY,
                 ModBlocks.TEA_TREE,
                 ModBlocks.RED_LANTERN,
+                ModBlocks.RED_LANTERN_STRING_ANCHOR,
                 ModBlocks.LONG_BENCH,
                 ModBlocks.EIGHT_IMMORTALS_TABLE,
                 ModBlocks.CLAY_POT_MILK_TEA,

@@ -36,6 +36,7 @@ public final class ModItems {
     public static final Item TEA_BANNER = new TeaBannerItem();
     public static final Item LONG_BENCH = new BlockItem(ModBlocks.LONG_BENCH, new Item.Properties());
     public static final Item RED_LANTERN = new BlockItem(ModBlocks.RED_LANTERN, new Item.Properties());
+    public static final Item RED_LANTERN_STRING = new RedLanternStringItem();
     public static final Item EIGHT_IMMORTALS_TABLE = new BlockItem(ModBlocks.EIGHT_IMMORTALS_TABLE, new Item.Properties());
     public static final Item FRESH_TEA_LEAVES = new Item(new Item.Properties());
     public static final Item DRIED_TEA_LEAVES = new Item(new Item.Properties());
@@ -227,6 +228,7 @@ public final class ModItems {
         Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "tea_banner"), TEA_BANNER);
         Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "long_bench"), LONG_BENCH);
         Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "red_lantern"), RED_LANTERN);
+        Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "red_lantern_string"), RED_LANTERN_STRING);
         Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "eight_immortals_table"), EIGHT_IMMORTALS_TABLE);
         Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "tea_seed"), TEA_SEED);
         Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "fresh_tea_leaves"), FRESH_TEA_LEAVES);
