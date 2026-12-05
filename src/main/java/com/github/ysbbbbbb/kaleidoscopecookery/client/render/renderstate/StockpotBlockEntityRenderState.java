@@ -3,6 +3,7 @@ package com.github.ysbbbbbb.kaleidoscopecookery.client.render.renderstate;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.block.BlockModelRenderState;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.resources.Identifier;
@@ -26,6 +27,10 @@ public class StockpotBlockEntityRenderState extends BlockEntityRenderState {
     public ItemStack output;
     public List<Integer> randomSeeds = Collections.emptyList();
     public boolean hasLid = false;
+    public boolean finished = false;
+    public float partialTick;
+    public int lidFacing;
+    public BlockModelRenderState lidModel = new BlockModelRenderState();
     public int seed;
     public boolean hasLiquidIngredients = false;
 }

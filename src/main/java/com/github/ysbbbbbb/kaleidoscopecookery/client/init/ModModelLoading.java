@@ -10,6 +10,8 @@ import net.minecraft.server.packs.resources.ResourceManager;
 
 @Environment(EnvType.CLIENT)
 public final class ModModelLoading {
+    public static final Identifier STOCKPOT_LID = Identifier.fromNamespaceAndPath("kaleidoscope_cookery", "block/stockpot_lid");
+    public static final Identifier STOCKPOT_CHAIN_LID = Identifier.fromNamespaceAndPath("kaleidoscope_cookery", "block/stockpot_chain_lid");
     private static final String MODELS = "models/item/";
     private static final String MODELS_CHOPPING_BOARD = MODELS + "chopping_board";
     private static final String MODELS_CARPET = MODELS + "carpet";
@@ -18,6 +20,8 @@ public final class ModModelLoading {
     @Deprecated(since = "26.1")
     public static void register() {
         ModelLoadingPlugin.register(context -> {
+            context.addModel(ModModelKeys.getOrCreate(STOCKPOT_LID), SimpleUnbakedExtraModel.blockStateModel(STOCKPOT_LID));
+            context.addModel(ModModelKeys.getOrCreate(STOCKPOT_CHAIN_LID), SimpleUnbakedExtraModel.blockStateModel(STOCKPOT_CHAIN_LID));
             ResourceManager resourceManager = Minecraft.getInstance().getResourceManager();
 
             resourceManager.listResources(MODELS_CHOPPING_BOARD, id -> id.getPath().endsWith(JSON))

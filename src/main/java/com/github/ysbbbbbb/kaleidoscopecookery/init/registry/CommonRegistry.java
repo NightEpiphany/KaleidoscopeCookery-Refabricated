@@ -10,12 +10,14 @@ import com.github.ysbbbbbb.kaleidoscopecookery.api.event.SickleHarvestEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.decoration.PlateBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.BambooTrayDispenseBehavior;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.ChoppingBoardDispenseBehavior;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.CookwareDispenseBehaviors;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.OilPotDispenseBehavior;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.dispenser.TeapotDispenseBehavior;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.drink.TeacupBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteOneByTwoBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.BambooTrayBlockEntity;
+import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.FruitBasketBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.compat.create.automation.init.AutomationCompat;
 import com.github.ysbbbbbb.kaleidoscopecookery.compat.farmersdelight.FarmersDelightCompat;
 import com.github.ysbbbbbb.kaleidoscopecookery.compat.trinkets.init.TrinketsCompatServer;
@@ -32,6 +34,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.util.PortHelper;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.event.IKCEvent;
 import net.fabricmc.fabric.api.registry.CompostableRegistry;
 import net.fabricmc.fabric.api.registry.FuelValueEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.minecraft.core.Registry;
@@ -70,6 +73,9 @@ public final class CommonRegistry {
         ItemStorage.SIDED.registerForBlockEntity(BambooTrayBlockEntity::getStorage, ModBlocks.BAMBOO_TRAY_BE);
         ItemStorage.SIDED.registerForBlockEntity((teapot, _) -> teapot.getIngredientStorage(), ModBlocks.TEAPOT_BE);
         ItemStorage.SIDED.registerForBlockEntity((shelf, _) -> shelf.getItemStorage(), ModBlocks.KITCHEN_SHELF_BE);
+        ItemStorage.SIDED.registerForBlockEntity((basket, _) -> basket.getItemStorage(), ModBlocks.FRUIT_BASKET_BE);
+        ItemStorage.SIDED.registerForBlockEntity((stockpot, _) -> stockpot.getInputStorage(), ModBlocks.STOCKPOT_BE);
+        ItemStorage.SIDED.registerForBlockEntity((pot, _) -> pot.getInputStorage(), ModBlocks.POT_BE);
     }
 
     public static void registerDataListeners() {
@@ -231,5 +237,6 @@ public final class CommonRegistry {
         DispenserBlock.registerBehavior(ModItems.BAMBOO_TRAY, new BambooTrayDispenseBehavior());
         DispenserBlock.registerBehavior(ModItems.TEAPOT, new TeapotDispenseBehavior());
         ChoppingBoardDispenseBehavior.register();
+        ServerLifecycleEvents.SERVER_STARTED.register(_ -> CookwareDispenseBehaviors.register());
     }
 }

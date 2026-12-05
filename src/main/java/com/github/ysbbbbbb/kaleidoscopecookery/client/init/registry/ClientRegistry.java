@@ -13,6 +13,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.TrashCan
 import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ModClientTooltip;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ModEntitiesRender;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ModParticleFactoryRegistry;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ModModelLoading;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.model.MillstoneModel;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.model.TeapotModel;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.model.TrashCanModel;
@@ -61,6 +62,7 @@ public final class ClientRegistry {
         ModEntitiesRender.register();
         ModParticleFactoryRegistry.register();
         ModFluids.registerFluidRenderers();
+        ModModelLoading.register();
 
         FabricLoader
                 .getInstance()
