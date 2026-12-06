@@ -66,13 +66,7 @@ public class KitchenShelfBlockEntity extends BaseBlockEntity {
             if (stored.isEmpty()) {
                 return false;
             }
-            ItemStack taken;
-            if (all) {
-                taken = stored.copyWithCount(64);
-                inventory.extractItem(0, 64, false);
-            } else {
-                taken = inventory.extractItem(0, 1, false);
-            }
+            ItemStack taken = inventory.extractItem(0, all ? 64 : 1, false);
             dropToFront(serverLevel, taken, false, null);
             return true;
         }
