@@ -21,6 +21,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
@@ -124,19 +125,13 @@ public class RedLanternStringItem extends Item {
 
             // 首次放置
             if (!firstExists) {
-                BlockState firstState = ModBlocks.RED_LANTERN_STRING_ANCHOR
-                        .defaultBlockState()
-                        .setValue(RedLanternStringAnchorBlock.FACING, firstFacing);
-                level.setBlock(firstAnchorPos, firstState, Block.UPDATE_ALL);
+                placeAnchor(level, firstAnchorPos, firstFacing);
             }
 
             // 第二个点放置（前面已经检查过放置条件了）
             boolean secondExists = level.getBlockState(targetAnchorPos).is(ModBlocks.RED_LANTERN_STRING_ANCHOR);
             if (!secondExists) {
-                BlockState secondState = ModBlocks.RED_LANTERN_STRING_ANCHOR
-                        .defaultBlockState()
-                        .setValue(RedLanternStringAnchorBlock.FACING, targetFacing);
-                level.setBlock(targetAnchorPos, secondState, Block.UPDATE_ALL);
+                placeAnchor(level, targetAnchorPos, targetFacing);
             }
 
             // 都存在，开始构建灯串
@@ -204,6 +199,13 @@ public class RedLanternStringItem extends Item {
         double oz = (random.nextDouble() - 0.5) * 1.5;
         DustParticleOptions dust = random.nextBoolean() ? RED_MARKER_DUST : GOLD_MARKER_DUST;
         level.addParticle(dust, center.x + ox, center.y + oy, center.z + oz, 0.0, 0.01, 0.0);
+    }
+
+    private static void placeAnchor(Level level, BlockPos anchorPos, Direction facing) {
+        BlockState state = ModBlocks.RED_LANTERN_STRING_ANCHOR.defaultBlockState()
+                .setValue(RedLanternStringAnchorBlock.FACING, facing)
+                .setValue(RedLanternStringAnchorBlock.WATERLOGGED, level.getFluidState(anchorPos).getType() == Fluids.WATER);
+        level.setBlock(anchorPos, state, Block.UPDATE_ALL);
     }
 
     private static boolean canPlaceAnchorAt(Level level, BlockPos anchorPos, Direction facing) {
