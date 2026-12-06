@@ -6,14 +6,20 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -22,7 +28,7 @@ import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 import org.jetbrains.annotations.NotNull;
 
-public class RedLanternStringAnchorBlock extends DirectionalBlock implements EntityBlock {
+public class RedLanternStringAnchorBlock extends DirectionalBlock implements EntityBlock, SimpleWaterloggedBlock {
     public static final MapCodec<RedLanternStringAnchorBlock> CODEC = simpleCodec(properties -> new RedLanternStringAnchorBlock());
     private static final VoxelShape NORTH_SHAPE = Block.box(6.0, 6.0, 12.0, 10.0, 10.0, 16.0);
     private static final VoxelShape SOUTH_SHAPE = Block.box(6.0, 6.0, 0.0, 10.0, 10.0, 4.0);
@@ -30,6 +36,7 @@ public class RedLanternStringAnchorBlock extends DirectionalBlock implements Ent
     private static final VoxelShape EAST_SHAPE = Block.box(0.0, 6.0, 6.0, 4.0, 10.0, 10.0);
     private static final VoxelShape DOWN_SHAPE = Block.box(6.0, 12.0, 6.0, 10.0, 16.0, 10.0);
     private static final VoxelShape UP_SHAPE = Block.box(6.0, 0.0, 6.0, 10.0, 4.0, 10.0);
+    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     public RedLanternStringAnchorBlock() {
         super(BlockBehaviour.Properties.of()
@@ -39,7 +46,27 @@ public class RedLanternStringAnchorBlock extends DirectionalBlock implements Ent
                 .noOcclusion()
                 .noCollission());
         this.registerDefaultState(this.stateDefinition.any()
-                .setValue(FACING, Direction.NORTH));
+                .setValue(FACING, Direction.NORTH)
+                .setValue(WATERLOGGED, false));
+    }
+
+    @Override
+    public @Nullable BlockState getStateForPlacement(@NotNull BlockPlaceContext context) {
+        FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
+        return this.defaultBlockState().setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
+    }
+
+    @Override
+    public @NotNull FluidState getFluidState(BlockState state) {
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    }
+
+    @Override
+    public @NotNull BlockState updateShape(@NotNull BlockState blockState, @NotNull Direction direction, @NotNull BlockState blockState2, @NotNull LevelAccessor levelAccessor, @NotNull BlockPos blockPos, @NotNull BlockPos blockPos2) {
+        if (blockState.getValue(WATERLOGGED)) {
+            levelAccessor.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelAccessor));
+        }
+        return super.updateShape(blockState, direction, blockState2, levelAccessor, blockPos, blockPos2);
     }
 
     @Override
@@ -49,23 +76,20 @@ public class RedLanternStringAnchorBlock extends DirectionalBlock implements Ent
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FACING, WATERLOGGED);
     }
 
     @Override
-    @SuppressWarnings("deprecation")
     public @NonNull BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
     @Override
-    @SuppressWarnings("deprecation")
     public @NonNull BlockState mirror(BlockState state, Mirror mirror) {
         return state.setValue(FACING, mirror.mirror(state.getValue(FACING)));
     }
 
     @Override
-    @SuppressWarnings("deprecation")
     public @NonNull VoxelShape getShape(BlockState state, @NonNull BlockGetter level, @NonNull BlockPos pos, @NonNull CollisionContext context) {
         return switch (state.getValue(FACING)) {
             case NORTH -> NORTH_SHAPE;
@@ -78,7 +102,6 @@ public class RedLanternStringAnchorBlock extends DirectionalBlock implements Ent
     }
 
     @Override
-    @SuppressWarnings("deprecation")
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         Direction facing = state.getValue(FACING);
         BlockPos attachedPos = pos.relative(facing.getOpposite());
@@ -87,7 +110,6 @@ public class RedLanternStringAnchorBlock extends DirectionalBlock implements Ent
     }
 
     @Override
-    @SuppressWarnings("deprecation")
     public void neighborChanged(@NonNull BlockState state, Level level, @NonNull BlockPos pos, @NonNull Block neighborBlock, @NonNull BlockPos neighborPos, boolean movedByPiston) {
         if (!level.isClientSide && !state.canSurvive(level, pos)) {
             level.removeBlock(pos, false);
@@ -95,7 +117,6 @@ public class RedLanternStringAnchorBlock extends DirectionalBlock implements Ent
     }
 
     @Override
-    @SuppressWarnings("deprecation")
     public void onRemove(BlockState state, @NonNull Level level, @NonNull BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock())) {
             if (!level.isClientSide && level.getBlockEntity(pos) instanceof RedLanternStringAnchorBlockEntity anchor) {
