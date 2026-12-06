@@ -69,7 +69,7 @@ public final class ModItems {
     public static final Item TEA_BANNER = registerItemViaBlock(ModBlocks.TEA_BANNER, TeaBannerItem::new);
     public static final Item LONG_BENCH = registerItemViaBlock(ModBlocks.LONG_BENCH);
     public static final Item RED_LANTERN = registerItemViaBlock(ModBlocks.RED_LANTERN);
-    public static final Item RED_LANTERN_STRING = registerItem("red_lantern_string", p -> new RedLanternStringItem(p));
+    public static final Item RED_LANTERN_STRING = registerItem("red_lantern_string", RedLanternStringItem::new);
     public static final Item EIGHT_IMMORTALS_TABLE = registerItemViaBlock(ModBlocks.EIGHT_IMMORTALS_TABLE);
     public static final Item CLAY_POT_MILK_TEA = registerItemViaBlock(ModBlocks.CLAY_POT_MILK_TEA, ClayPotMilkTeaItem::new);
 

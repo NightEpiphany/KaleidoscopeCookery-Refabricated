@@ -25,6 +25,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
@@ -42,7 +43,7 @@ public class RedLanternStringItem extends Item {
     private static final DustParticleOptions GOLD_MARKER_DUST = new DustParticleOptions(0xFFD140, 0.9F);
 
     public RedLanternStringItem(Item.Properties properties) {
-        super(properties.stacksTo(1));
+        super(properties);
     }
 
     @Override
@@ -133,19 +134,13 @@ public class RedLanternStringItem extends Item {
 
             // 首次放置
             if (!firstExists) {
-                BlockState firstState = ModBlocks.RED_LANTERN_STRING_ANCHOR
-                        .defaultBlockState()
-                        .setValue(RedLanternStringAnchorBlock.FACING, firstFacing);
-                level.setBlock(firstAnchorPos, firstState, Block.UPDATE_ALL);
+                placeAnchor(level, firstAnchorPos, firstFacing);
             }
 
             // 第二个点放置（前面已经检查过放置条件了）
             boolean secondExists = level.getBlockState(targetAnchorPos).is(ModBlocks.RED_LANTERN_STRING_ANCHOR);
             if (!secondExists) {
-                BlockState secondState = ModBlocks.RED_LANTERN_STRING_ANCHOR
-                        .defaultBlockState()
-                        .setValue(RedLanternStringAnchorBlock.FACING, targetFacing);
-                level.setBlock(targetAnchorPos, secondState, Block.UPDATE_ALL);
+                placeAnchor(level, targetAnchorPos, targetFacing);
             }
 
             // 都存在，开始构建灯串
@@ -172,7 +167,7 @@ public class RedLanternStringItem extends Item {
     }
 
     @Override
-    public void inventoryTick(@NonNull ItemStack stack, @NonNull ServerLevel level, @NonNull Entity entity, @NonNull EquipmentSlot slot) {
+    public void inventoryTick(@NonNull ItemStack stack, @NonNull ServerLevel level, @NonNull Entity entity, @Nullable EquipmentSlot slot) {
         if (!(entity instanceof Player player)) {
             return;
         }
@@ -218,6 +213,7 @@ public class RedLanternStringItem extends Item {
                 1, 0.0, 0.01, 0.0, 0.0);
     }
 
+    @SuppressWarnings("deprecation")
     private static boolean canPlaceAnchorAt(Level level, BlockPos anchorPos, Direction facing) {
         if (!level.hasChunkAt(anchorPos)) {
             return false;
@@ -265,6 +261,13 @@ public class RedLanternStringItem extends Item {
         } else {
             stack.set(DataComponents.CUSTOM_DATA, CustomData.of(customData));
         }
+    }
+
+    private static void placeAnchor(Level level, BlockPos anchorPos, Direction facing) {
+        BlockState state = ModBlocks.RED_LANTERN_STRING_ANCHOR.defaultBlockState()
+                .setValue(RedLanternStringAnchorBlock.FACING, facing)
+                .setValue(RedLanternStringAnchorBlock.WATERLOGGED, level.getFluidState(anchorPos).getType() == Fluids.WATER);
+        level.setBlock(anchorPos, state, Block.UPDATE_ALL);
     }
 
     @Nullable
