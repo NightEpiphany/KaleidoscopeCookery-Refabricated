@@ -68,6 +68,9 @@ public final class CommonRegistry {
         ItemStorage.SIDED.registerForBlockEntity(BambooTrayBlockEntity::getStorage, ModBlocks.BAMBOO_TRAY_BE);
         ItemStorage.SIDED.registerForBlockEntity((teapot, _) -> teapot.getIngredientStorage(), ModBlocks.TEAPOT_BE);
         ItemStorage.SIDED.registerForBlockEntity((shelf, _) -> shelf.getItemStorage(), ModBlocks.KITCHEN_SHELF_BE);
+        ItemStorage.SIDED.registerForBlockEntity((basket, _) -> basket.getItemStorage(), ModBlocks.FRUIT_BASKET_BE);
+        ItemStorage.SIDED.registerForBlockEntity((stockpot, _) -> stockpot.getInputStorage(), ModBlocks.STOCKPOT_BE);
+        ItemStorage.SIDED.registerForBlockEntity((pot, _) -> pot.getInputStorage(), ModBlocks.POT_BE);
     }
 
     public static void registerDataListeners() {

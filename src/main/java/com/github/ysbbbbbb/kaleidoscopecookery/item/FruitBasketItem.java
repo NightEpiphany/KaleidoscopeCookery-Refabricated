@@ -12,8 +12,10 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -42,8 +44,16 @@ public class FruitBasketItem extends WithTooltipsBlockItem {
         return items;
     }
 
+    public static NonNullList<ItemStack> copyItems(NonNullList<ItemStack> source) {
+        NonNullList<ItemStack> copy = NonNullList.withSize(MAX_SLOTS, ItemStack.EMPTY);
+        for (int slot = 0; slot < Math.min(MAX_SLOTS, source.size()); slot++) {
+            copy.set(slot, source.get(slot).copy());
+        }
+        return copy;
+    }
+
     public static void saveItems(ItemStack stack, ItemStackHandler items) {
-        stack.set(ModDataComponents.FRUIT_BASKET_ITEMS, new ItemContainer(items.getStacks()));
+        stack.set(ModDataComponents.FRUIT_BASKET_ITEMS, new ItemContainer(copyItems(items.getStacks())));
     }
 
     @Override
@@ -59,6 +69,11 @@ public class FruitBasketItem extends WithTooltipsBlockItem {
     @Override
     public boolean canFitInsideContainerItems() {
         return false;
+    }
+
+    @Override
+    public void onDestroyed(@NotNull ItemEntity itemEntity) {
+        ItemUtils.onContainerDestroyed(itemEntity, getItems(itemEntity.getItem()).getStacks().stream());
     }
 
     public record ItemContainer(NonNullList<ItemStack> items) {

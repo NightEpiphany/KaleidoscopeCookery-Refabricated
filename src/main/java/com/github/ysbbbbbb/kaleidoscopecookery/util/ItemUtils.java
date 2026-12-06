@@ -231,7 +231,7 @@ public class ItemUtils {
         return true;
     }
 
-    private static ItemStack getIngredientContainerStack(ItemStack ingredient) {
+    public static ItemStack getIngredientContainerStack(ItemStack ingredient) {
         if (ingredient.isEmpty() || !ingredient.is(TagMod.SPECIAL)) {
             return ItemStack.EMPTY;
         }

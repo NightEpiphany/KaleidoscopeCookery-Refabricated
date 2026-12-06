@@ -2,6 +2,7 @@ package com.github.ysbbbbbb.kaleidoscopecookery.init;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.FruitBasketItem;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.LanternStringMarker;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.RecipeItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.TransmutationLunchBagItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.Quality;
@@ -92,6 +93,15 @@ public final class ModDataComponents {
             DataComponentType.<Quality>builder()
                     .persistent(Quality.CODEC)
                     .networkSynchronized(Quality.STREAM_CODEC)
+                    .build()
+    );
+
+    public static final DataComponentType<LanternStringMarker> LANTERN_STRING_MARKER = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "lantern_string_marker"),
+            DataComponentType.<LanternStringMarker>builder()
+                    .persistent(LanternStringMarker.CODEC)
+                    .networkSynchronized(LanternStringMarker.STREAM_CODEC)
                     .build()
     );
 

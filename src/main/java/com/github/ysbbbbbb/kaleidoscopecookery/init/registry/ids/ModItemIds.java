@@ -9,6 +9,7 @@ import net.minecraft.world.item.Item;
 @SuppressWarnings("unused")
 public final class ModItemIds {
 
+    public static final ResourceKey<Item> RED_LANTERN_STRING = key("red_lantern_string");
     public static final ResourceKey<Item> STOCKPOT_LID = key("stockpot_lid");
     public static final ResourceKey<Item> COPPER_KITCHEN_KNIFE = key("copper_kitchen_knife");
     public static final ResourceKey<Item> IRON_KITCHEN_KNIFE = key("iron_kitchen_knife");

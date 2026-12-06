@@ -11,6 +11,7 @@
     "BlockMixin",
     "CropBlockMixin",
     "DataComponentHolderMixin",
+    "DispenserBlockMixin",
     "EnderManMixin",
     "EntityMixin",
     "FallingBlockEntityMixin",

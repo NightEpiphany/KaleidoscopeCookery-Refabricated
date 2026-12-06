@@ -15,6 +15,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.block.misc.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.ChairBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.FruitBasketBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.RecipeBlockEntity;
+import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.RedLanternStringAnchorBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.TableBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.TeaBannerBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.food.FoodBiteThreeByThreeBlockEntity;
@@ -174,6 +175,9 @@ public final class ModBlocks {
     public static final Block TEA_BANNER = commonReg(ModBlockItemIds.TEA_BANNER.block(), TeaBannerBlock::new, BlockBehaviour.Properties.of());
     public static final Block LONG_BENCH = commonReg(ModBlockItemIds.LONG_BENCH.block(), LongBenchBlock::new, BlockBehaviour.Properties.of());
     public static final Block RED_LANTERN = commonReg(ModBlockItemIds.RED_LANTERN.block(), RedLanternBlock::new, BlockBehaviour.Properties.of());
+    public static final Block RED_LANTERN_STRING_ANCHOR = commonReg(ModBlockIds.RED_LANTERN_STRING_ANCHOR,
+            RedLanternStringAnchorBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+                    .strength(0.2F).sound(BlockSoundSets.WOOL));
     public static final Block EIGHT_IMMORTALS_TABLE = commonReg(ModBlockItemIds.EIGHT_IMMORTALS_TABLE.block(), EightImmortalsTableBlock::new, BlockBehaviour.Properties.of());
     public static final Block TEA_TREE = commonReg(ModBlockItemIds.TEA_SEED.block(), TeaTreeBlock::new, BlockBehaviour.Properties.of());
 
@@ -304,6 +308,8 @@ public final class ModBlocks {
     public static final BlockEntityType<FoodBiteThreeByThreeBlockEntity> FOOD_BITE_THREE_BY_THREE_BE = FabricBlockEntityTypeBuilder.create(FoodBiteThreeByThreeBlockEntity::new, COLD_CUT_HAM_SLICES).build();
     public static final BlockEntityType<BambooTrayBlockEntity> BAMBOO_TRAY_BE = FabricBlockEntityTypeBuilder.create(BambooTrayBlockEntity::new, BAMBOO_TRAY).build();
     public static final BlockEntityType<TeaBannerBlockEntity> TEA_BANNER_BE = FabricBlockEntityTypeBuilder.create(TeaBannerBlockEntity::new, TEA_BANNER).build();
+    public static final BlockEntityType<RedLanternStringAnchorBlockEntity> RED_LANTERN_STRING_ANCHOR_BE =
+            FabricBlockEntityTypeBuilder.create(RedLanternStringAnchorBlockEntity::new, RED_LANTERN_STRING_ANCHOR).build();
 
     public static final BlockEntityType<ChairBlockEntity> CHAIR_BE = FabricBlockEntityTypeBuilder.create(ChairBlockEntity::new,
             CHAIR_OAK, CHAIR_SPRUCE, CHAIR_ACACIA, CHAIR_BAMBOO,
@@ -338,6 +344,7 @@ public final class ModBlocks {
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "food_bite_three_by_three"), FOOD_BITE_THREE_BY_THREE_BE);
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "bamboo_tray"), BAMBOO_TRAY_BE);
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "tea_banner"), TEA_BANNER_BE);
+        Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, ModBlockIds.RED_LANTERN_STRING_ANCHOR.identifier(), RED_LANTERN_STRING_ANCHOR_BE);
     }
     public static Block register(ResourceKey<Block> resourceKey, Function<BlockBehaviour.Properties, Block> function, BlockBehaviour.Properties properties) {
         Block block = function.apply(properties.setId(resourceKey));

@@ -49,7 +49,7 @@ public interface IStockpot extends IKaleidoscopeBlockEntity {
      *
      * @param level 使用者所处的 level
      * @param user  使用者
-     * @param stack 使用者所持有的物品，如果是锅盖则盖上锅盖，如果是空物品则揭开锅盖
+     * @param stack 使用者所持有的物品，持锅盖可盖上，空手可揭盖或取回锅盖
      * @return 如果操作成功则返回 true，否则返回 false
      */
     boolean onLidClick(Level level, LivingEntity user, ItemStack stack);

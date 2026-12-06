@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": "minecraft:lead",
+    "R": "kaleidoscope_cookery:red_lantern"
+  },
+  "pattern": [
+    "L",
+    "R"
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_cookery:red_lantern_string"
+  },
+  "show_notification": true
+}

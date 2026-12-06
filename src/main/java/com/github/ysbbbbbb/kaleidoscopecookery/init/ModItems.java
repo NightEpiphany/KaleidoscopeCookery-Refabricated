@@ -72,6 +72,7 @@ public final class ModItems {
     public static final Item TEA_BANNER = registerItemViaBlock(ModBlockItemIds.TEA_BANNER, ModBlocks.TEA_BANNER, TeaBannerItem::new);
     public static final Item LONG_BENCH = registerItemViaBlock(ModBlockItemIds.LONG_BENCH, ModBlocks.LONG_BENCH);
     public static final Item RED_LANTERN = registerItemViaBlock(ModBlockItemIds.RED_LANTERN, ModBlocks.RED_LANTERN);
+    public static final Item RED_LANTERN_STRING = registerItem(ModItemIds.RED_LANTERN_STRING, RedLanternStringItem::new);
     public static final Item EIGHT_IMMORTALS_TABLE = registerItemViaBlock(ModBlockItemIds.EIGHT_IMMORTALS_TABLE, ModBlocks.EIGHT_IMMORTALS_TABLE);
     public static final Item CLAY_POT_MILK_TEA = registerItemViaBlock(ModBlockItemIds.CLAY_POT_MILK_TEA, ModBlocks.CLAY_POT_MILK_TEA, ClayPotMilkTeaItem::new);
 
@@ -90,7 +91,8 @@ public final class ModItems {
     public static final Item OIL = registerItem(ModItemIds.OIL, p -> new WithTooltipsItem(p.cookingFuel(ContextIntProviders.COOKING_TIME_COAL), "oil"));
     public static final Item RECIPE_ITEM = registerItem(ModBlockItemIds.RECIPE_ITEM.item(), p -> new RecipeItem(ModBlocks.RECIPE_BLOCK, p.useItemDescriptionPrefix()));
     public static final Item KITCHEN_SHOVEL = registerItem(ModItemIds.KITCHEN_SHOVEL, KitchenShovelItem::new);
-    public static final Item FRUIT_BASKET = registerItemViaBlock(ModBlockItemIds.FRUIT_BASKET, ModBlocks.FRUIT_BASKET, FruitBasketItem::new);
+    public static final Item FRUIT_BASKET = registerItemViaBlock(ModBlockItemIds.FRUIT_BASKET, ModBlocks.FRUIT_BASKET,
+            FruitBasketItem::new, new Item.Properties().dispensed(ModDispenseBehaviors.FRUIT_BASKET));
     public static final Item SCARECROW = registerItem(ModItemIds.SCARECROW, ScarecrowItem::new);
     public static final Item FARMER_CHEST_PLATE = registerItem(ModItemIds.FARMER_CHEST_PLATE, Item::new, new Item.Properties().stacksTo(1).humanoidArmor(ModArmorMaterials.FARMER, ArmorType.CHESTPLATE));
     public static final Item FARMER_LEGGINGS = registerItem(ModItemIds.FARMER_LEGGINGS, Item::new, new Item.Properties().stacksTo(1).humanoidArmor(ModArmorMaterials.FARMER, ArmorType.LEGGINGS));

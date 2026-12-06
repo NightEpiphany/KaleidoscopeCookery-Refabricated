@@ -26,6 +26,10 @@ public class StockpotBlockEntityRenderState extends BlockEntityRenderState {
     public ItemStack output;
     public List<Integer> randomSeeds = Collections.emptyList();
     public boolean hasLid = false;
+    public boolean finished = false;
+    public float partialTick;
+    public int lidFacing;
+    public final ItemStackRenderState lidModel = new ItemStackRenderState();
     public int seed;
     public boolean hasLiquidIngredients = false;
 }

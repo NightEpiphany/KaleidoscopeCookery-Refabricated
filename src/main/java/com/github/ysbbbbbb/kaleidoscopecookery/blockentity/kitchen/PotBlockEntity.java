@@ -10,6 +10,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.PotRecipe;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagCommon;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
+import com.github.ysbbbbbb.kaleidoscopecookery.inventory.itemhandler.PotInputStorage;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.KitchenShovelItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.OilPotItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.Quality;
@@ -43,12 +44,15 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import java.util.Iterator;
 
 import static com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.PotBlock.HAS_OIL;
 import static com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.PotBlock.SHOW_OIL;
@@ -75,6 +79,7 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
     private int currentTick = 0;
     private int stirFryCount = 0;
     private @Nullable Identifier automationRecipeId;
+    private final PotInputStorage inputStorage = new PotInputStorage(this);
 
     /**
      * 用于渲染动画时数据
@@ -249,7 +254,7 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
         return false;
     }
 
-    private void placeOil(Level level, LivingEntity user, RandomSource random) {
+    private void placeOil(Level level, @Nullable LivingEntity user, RandomSource random) {
         this.currentTick = PUT_INGREDIENT_TIME;
         BlockState state = level.getBlockState(worldPosition);
         level.setBlockAndUpdate(worldPosition, state.setValue(HAS_OIL, true).setValue(SHOW_OIL, true));
@@ -264,8 +269,135 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
         }
     }
 
+    public boolean canInsertOil(ItemStack stack) {
+        return this.level instanceof ServerLevel && !this.isRemoved()
+                && this.status == PUT_INGREDIENT && !this.getBlockState().getValue(HAS_OIL) && stack.is(TagMod.OIL)
+                && this.hasHeatSource(this.level);
+    }
+
+    public boolean canInsertIngredient(ItemStack stack, boolean pendingOil) {
+        return this.level instanceof ServerLevel && !this.isRemoved()
+                && (pendingOil || this.getBlockState().getValue(HAS_OIL)) && this.status == PUT_INGREDIENT
+                && !stack.isEmpty() && !stack.is(TagMod.OIL) && !stack.is(TagMod.INGREDIENT_BLOCKLIST);
+    }
+
+    public void commitAutomationInput(boolean addOil, List<ItemStack> ingredients) {
+        if (!(this.level instanceof ServerLevel serverLevel) || this.isRemoved()
+                || this.status != PUT_INGREDIENT) {
+            return;
+        }
+        if (addOil) {
+            if (this.getBlockState().getValue(HAS_OIL) || !this.hasHeatSource(serverLevel)) {
+                return;
+            }
+        } else if (!this.getBlockState().getValue(HAS_OIL)) {
+            return;
+        }
+
+        Iterator<ItemStack> inserted = ingredients.iterator();
+        for (int i = 0; i < this.inputs.size() && inserted.hasNext(); i++) {
+            if (this.inputs.get(i).isEmpty()) {
+                this.storeAutomationIngredient(serverLevel, i, inserted.next());
+            }
+        }
+        if (addOil) {
+            this.placeOil(serverLevel, null, serverLevel.getRandom());
+        }
+        this.refresh();
+    }
+
+    private void storeAutomationIngredient(Level level, int slot, ItemStack ingredient) {
+        this.inputs.set(slot, ingredient);
+        ItemStack container = ItemUtils.getIngredientContainerStack(ingredient);
+        if (!container.isEmpty()) {
+            Block.popResource(level, this.worldPosition.above(), container);
+        }
+    }
+
+    public boolean absorbIngredient(Level level, ItemStack stack) {
+        if (this.canInsertOil(stack)) {
+            this.placeOil(level, null, level.getRandom());
+            stack.shrink(1);
+            return true;
+        }
+        if (!this.canInsertIngredient(stack, false)) {
+            return false;
+        }
+
+        int originalCount = stack.getCount();
+        for (int i = 0; i < this.inputs.size() && !stack.isEmpty(); i++) {
+            if (this.inputs.get(i).isEmpty()) {
+                this.storeAutomationIngredient(level, i, stack.split(1));
+            }
+        }
+        if (stack.getCount() == originalCount) {
+            return false;
+        }
+        level.playSound(null, this.worldPosition, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.2F,
+                ((level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.7F + 1.0F) * 2.0F);
+        this.refresh();
+        return true;
+    }
+
+    public void stirFryByRedstone(Level level) {
+        if (!this.getBlockState().getValue(HAS_OIL) || !this.hasHeatSource(level)) {
+            return;
+        }
+        RandomSource random = level.getRandom();
+        this.stirFry(level, null);
+        level.playSound(null, this.worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F,
+                1F + (random.nextFloat() - random.nextFloat()) * 0.8F);
+    }
+
+    public ItemStack takeOutProductByDispenser(Level level, ItemStack stack) {
+        if (level.isClientSide() || (this.status != FINISHED && this.status != BURNT)) {
+            return ItemStack.EMPTY;
+        }
+        boolean finished = this.status == FINISHED;
+        if (finished && this.result.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        if (this.carrier == null) {
+            if (!stack.is(TagMod.KITCHEN_SHOVEL)) {
+                return ItemStack.EMPTY;
+            }
+            ItemStack product = finished ? this.result.copy() : getItem(DARK_CUISINE).getDefaultInstance();
+            this.reset();
+            return product;
+        }
+        if (!this.carrier.test(stack)) {
+            return ItemStack.EMPTY;
+        }
+        stack.shrink(1);
+        ItemStack product = finished ? this.result.split(1) : getItem(DARK_CUISINE).getDefaultInstance();
+        if (!finished || this.result.isEmpty()) {
+            this.reset();
+        } else {
+            this.refresh();
+        }
+        return product;
+    }
+
+    public int countIngredients() {
+        int count = 0;
+        for (ItemStack ingredient : this.inputs) {
+            if (!ingredient.isEmpty()) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public Storage<ItemVariant> getInputStorage() {
+        return this.inputStorage;
+    }
+
     @Override
     public void onShovelHit(Level level, LivingEntity user, ItemStack shovel) {
+        this.stirFry(level, user);
+    }
+
+    private void stirFry(Level level, @Nullable LivingEntity user) {
         if (!level.isClientSide()) {
             this.seed = System.currentTimeMillis();
             this.refresh();
@@ -285,7 +417,9 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
         if (this.status == PUT_INGREDIENT) {
             if (!this.isEmpty()) {
                 this.startCooking(level);
-                ModTrigger.EVENT.trigger(user, ModEventTriggerType.STIR_FRY_IN_POT);
+                if (user != null) {
+                    ModTrigger.EVENT.trigger(user, ModEventTriggerType.STIR_FRY_IN_POT);
+                }
             }
         }
 
@@ -293,8 +427,13 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
         if (this.status == COOKING) {
             if (this.stirFryCount > 0) {
                 this.stirFryCount--;
-                ModTrigger.EVENT.trigger(user, ModEventTriggerType.STIR_FRY_IN_POT);
+                if (user != null) {
+                    ModTrigger.EVENT.trigger(user, ModEventTriggerType.STIR_FRY_IN_POT);
+                }
             }
+        }
+        if (!level.isClientSide()) {
+            this.refresh();
         }
     }
 

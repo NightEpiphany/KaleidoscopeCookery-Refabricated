@@ -146,6 +146,7 @@ public class BlockLootTables extends BlockLootSubProvider {
 
         generateCustom(this.output::accept);
 
+        this.add(ModBlocks.RED_LANTERN_STRING_ANCHOR, noDrop());
         this.add(ModBlocks.CHILI_RISTRA, createChiliRistraLootTable());
         this.add(ModBlocks.STRUNG_MUSHROOMS, createStrungMushroomsLootTable());
     }
