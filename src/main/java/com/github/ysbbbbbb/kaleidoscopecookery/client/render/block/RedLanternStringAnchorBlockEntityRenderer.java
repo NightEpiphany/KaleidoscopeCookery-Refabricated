@@ -3,6 +3,7 @@ package com.github.ysbbbbbb.kaleidoscopecookery.client.render.block;
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.RedLanternStringAnchorBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.model.RedLanternModel;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.render.renderstate.RedLanternStringAnchorBlockEntityRenderState;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.LanternStringCurve;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -12,9 +13,7 @@ import net.fabricmc.api.Environment;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -32,7 +31,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Environment(EnvType.CLIENT)
-public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRenderer<RedLanternStringAnchorBlockEntity, RedLanternStringAnchorBlockEntityRenderer.RenderState> {
+public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRenderer<RedLanternStringAnchorBlockEntity, RedLanternStringAnchorBlockEntityRenderState> {
     private static final Identifier LANTERN_TEXTURE = Identifier.fromNamespaceAndPath(
             KaleidoscopeCookery.MOD_ID, "textures/entity/red_lantern.png");
     private static final float ROPE_HALF_WIDTH = 0.05F;
@@ -44,13 +43,13 @@ public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRen
     }
 
     @Override
-    public @NonNull RenderState createRenderState() {
-        return new RenderState();
+    public @NonNull RedLanternStringAnchorBlockEntityRenderState createRenderState() {
+        return new RedLanternStringAnchorBlockEntityRenderState();
     }
 
     @Override
     public void extractRenderState(@NonNull RedLanternStringAnchorBlockEntity anchor,
-                                   @NonNull RenderState state,
+                                   @NonNull RedLanternStringAnchorBlockEntityRenderState state,
                                    float partialTick,
                                    @NonNull Vec3 cameraPosition,
                                    ModelFeatureRenderer.@Nullable CrumblingOverlay crumblingOverlay) {
@@ -78,7 +77,7 @@ public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRen
     }
 
     @Override
-    public void submit(@NonNull RenderState state,
+    public void submit(@NonNull RedLanternStringAnchorBlockEntityRenderState state,
                        @NonNull PoseStack poseStack,
                        @NonNull SubmitNodeCollector submitNodeCollector,
                        @NonNull CameraRenderState cameraRenderState) {
@@ -136,8 +135,8 @@ public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRen
     }
 
     private static void emitRopeStrip(VertexConsumer consumer, Matrix4f matrix,
-                                      ConnectionRenderState connection, @Nullable float[] offsetX,
-                                      @Nullable Float fixedOffsetY, @Nullable float[] offsetZ) {
+                                      ConnectionRenderState connection, float @Nullable [] offsetX,
+                                      @Nullable Float fixedOffsetY, float @Nullable [] offsetZ) {
         for (int i = 0; i < connection.points.length; i++) {
             Vec3 point = connection.points[i];
             float x = (float) point.x;
@@ -189,12 +188,6 @@ public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRen
         }
     }
 
-    public static final class RenderState extends BlockEntityRenderState {
-        private Vec3 attachOffset = Vec3.ZERO;
-        private float time;
-        private List<ConnectionRenderState> connections = List.of();
-    }
-
-    private record ConnectionRenderState(Vec3[] points, int[] lights, List<Vec3> lanternPositions) {
+    public record ConnectionRenderState(Vec3[] points, int[] lights, List<Vec3> lanternPositions) {
     }
 }
