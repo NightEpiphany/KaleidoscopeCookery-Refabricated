@@ -31,12 +31,12 @@
   "mixins": ["kaleidoscope_cookery.mixins.json"],
   "accessWidener": "kaleidoscope_cookery.accessWidener",
   "depends": {
-    "fabricloader": ">=0.19",
+    "fabricloader": ">=0.19.3",
     "fabric": "*",
     "fabric-api": "*",
     "minecraft": "~1.20.1",
     "forgeconfigapiport": "*",
-    "java": ">=17"
+    "java": ">=21"
   },
   "suggests": {
     "jei": "*",
