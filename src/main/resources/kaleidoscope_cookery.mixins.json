@@ -25,7 +25,8 @@
     "ShulkerBoxBlockEntityMixin",
     "ShulkerBulletMixin",
     "ThrowableProjectileMixin",
-    "VillagerMixin"
+    "VillagerMixin",
+    "DispenserBlockMixin"
   ],
   "client": [
     "client.CameraMixin",

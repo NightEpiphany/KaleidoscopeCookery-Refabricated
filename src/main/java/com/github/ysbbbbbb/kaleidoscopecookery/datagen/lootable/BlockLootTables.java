@@ -142,6 +142,7 @@ public class BlockLootTables extends BlockLootSubProvider {
 
         PlateRegistry.PLATE_DATA_MAP.forEach(this::dropPlate);
 
+        this.add(ModBlocks.RED_LANTERN_STRING_ANCHOR, noDrop());
         this.add(ModBlocks.CHILI_RISTRA, createChiliRistraLootTable());
         this.add(ModBlocks.STRUNG_MUSHROOMS, createStrungMushroomsLootTable());
     }

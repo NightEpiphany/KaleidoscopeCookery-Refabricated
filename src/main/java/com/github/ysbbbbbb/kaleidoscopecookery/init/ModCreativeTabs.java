@@ -124,6 +124,7 @@ public final class ModCreativeTabs {
                     output.accept(ModItems.LONG_BENCH);
                     output.accept(ModItems.EIGHT_IMMORTALS_TABLE);
                     output.accept(ModItems.RED_LANTERN);
+                    output.accept(ModItems.RED_LANTERN_STRING);
                 }).build());
 
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, COOKERY_FOOD_TAB, FabricCreativeModeTab.builder()

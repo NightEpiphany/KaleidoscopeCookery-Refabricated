@@ -65,6 +65,14 @@ public class DecorationRecipeProvider extends ModRecipeProvider {
                 .define('C', Items.DISPENSER)
                 .unlockedBy("has_barrel", has(Blocks.BARREL))
                 .save(consumer);
+
+        this.shaped(RecipeCategory.DECORATIONS, ModItems.RED_LANTERN_STRING)
+                .pattern("L")
+                .pattern("R")
+                .define('L', Items.LEAD)
+                .define('R', ModItems.RED_LANTERN)
+                .unlockedBy("has_red_lantern", has(ModItems.RED_LANTERN))
+                .save(consumer);
     }
 
     private ShapedRecipeBuilder addCookStool(Item result, Block wood) {

@@ -5,6 +5,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
 public interface ISoupBase {
     /**
@@ -42,7 +43,7 @@ public interface ISoupBase {
      * @param soupBase 汤底物品
      * @return 返回对应的容器物品，如果没有容器则返回 ItemStack.EMPTY
      */
-    ItemStack getReturnContainer(Level level, LivingEntity user, ItemStack soupBase);
+    ItemStack getReturnContainer(Level level, @Nullable LivingEntity user, ItemStack soupBase);
 
     /**
      * 判断是否是能取回汤底的容器物品
@@ -60,7 +61,7 @@ public interface ISoupBase {
      * @param container 汤底容器物品
      * @return 返回对应的汤底物品
      */
-    ItemStack getReturnSoupBase(Level level, LivingEntity user, ItemStack container);
+    ItemStack getReturnSoupBase(Level level, @Nullable LivingEntity user, ItemStack container);
 
     /**
      * 获取对应的渲染器，只能在客户端调用

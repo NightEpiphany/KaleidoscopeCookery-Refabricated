@@ -13,7 +13,9 @@ import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.TrashCan
 import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ModClientTooltip;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ModEntitiesRender;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ModParticleFactoryRegistry;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ModModelLoading;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.model.MillstoneModel;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.model.RedLanternModel;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.model.TeapotModel;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.model.TrashCanModel;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.model.banner.LeftBannerModel;
@@ -61,6 +63,7 @@ public final class ClientRegistry {
         ModEntitiesRender.register();
         ModParticleFactoryRegistry.register();
         ModFluids.registerFluidRenderers();
+        ModModelLoading.register();
 
         FabricLoader
                 .getInstance()
@@ -121,8 +124,10 @@ public final class ClientRegistry {
         BlockEntityRenderers.register(ModBlocks.FOOD_BITE_THREE_BY_THREE_BE, FoodBiteThreeByThreeBlockEntityRender::new);
         BlockEntityRenderers.register(ModBlocks.BAMBOO_TRAY_BE, BambooTrayBlockEntityRender::new);
         BlockEntityRenderers.register(ModBlocks.TEA_BANNER_BE, TeaBannerBlockEntityRenderer::new);
+        BlockEntityRenderers.register(ModBlocks.RED_LANTERN_STRING_ANCHOR_BE, RedLanternStringAnchorBlockEntityRenderer::new);
 
         ModelLayerRegistry.registerModelLayer(MillstoneModel.LAYER_LOCATION, MillstoneModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(RedLanternModel.LAYER_LOCATION, RedLanternModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(TeapotModel.LAYER_LOCATION, TeapotModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(TrashCanModel.LAYER_LOCATION, TrashCanModel::createBodyLayer);
         ModelLayerRegistry.registerModelLayer(NormalBannerModel.LAYER_LOCATION, NormalBannerModel::createBodyLayer);
