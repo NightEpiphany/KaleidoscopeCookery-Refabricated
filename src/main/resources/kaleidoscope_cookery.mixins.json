@@ -11,6 +11,7 @@
     "BlockMixin",
     "CropBlockMixin",
     "DataComponentHolderMixin",
+    "DispenserBlockMixin",
     "EnderManMixin",
     "EntityMixin",
     "FallingBlockEntityMixin",
@@ -28,6 +29,7 @@
     "ShulkerBulletMixin",
     "ThrowableProjectileMixin",
     "VillagerMixin",
+    "accessor.DispenserBlockAccessor",
     "accessor.LootTableAccessor",
     "accessor.PoiTypesAccessor"
   ],

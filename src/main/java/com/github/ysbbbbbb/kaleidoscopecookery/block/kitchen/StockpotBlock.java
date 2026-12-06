@@ -14,6 +14,9 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -50,6 +53,8 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
     public static final BooleanProperty HAS_LID = BooleanProperty.create("has_lid");
     public static final BooleanProperty HAS_BASE = BooleanProperty.create("has_base");
     public static final BooleanProperty HAS_CHAINS = BooleanProperty.create("has_chains");
+    public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
+    public static final BooleanProperty FINISHED = BooleanProperty.create("finished");
 
     private static final VoxelShape AABB = Shapes.or(
             Block.box(2, 0, 2, 14, 5, 14),
@@ -65,7 +70,9 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
                 .setValue(WATERLOGGED, false)
                 .setValue(HAS_LID, false)
                 .setValue(HAS_BASE, false)
-                .setValue(HAS_CHAINS, false));
+                .setValue(HAS_CHAINS, false)
+                .setValue(POWERED, false)
+                .setValue(FINISHED, false));
     }
 
     @Nullable
@@ -107,6 +114,24 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
                     .setValue(HAS_BASE, !belowState.isFaceSturdy(levelAccessor, pos.below(), Direction.UP));
         }
         return super.updateShape(state, levelAccessor, scheduledTickAccess, pos, direction, neighborPos, neighborState, randomSource);
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,
+                                InsideBlockEffectApplier effectApplier, boolean movedByPiston) {
+        if (level.isClientSide() || state.getValue(HAS_LID) || !(entity instanceof ItemEntity itemEntity)
+                || itemEntity.isRemoved() || !(level.getBlockEntity(pos) instanceof StockpotBlockEntity stockpot)) {
+            return;
+        }
+        ItemStack remaining = itemEntity.getItem().copy();
+        if (stockpot.absorbIngredient(level, remaining)) {
+            if (remaining.isEmpty()) {
+                itemEntity.discard();
+            } else {
+                itemEntity.setItem(remaining);
+            }
+        }
     }
 
     @Override
@@ -152,6 +177,40 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
     }
 
     @Override
+    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (!(blockEntity instanceof IStockpot stockpot)) {
+            return InteractionResult.PASS;
+        }
+        if (player.isSecondaryUseActive()) {
+            return tryRemoveIngredient(level, player, stockpot);
+        }
+        ItemStack mainHandItem = player.getMainHandItem();
+        if (stockpot.getStatus() == IStockpot.FINISHED && !stockpot.hasLid()
+                && blockEntity instanceof StockpotBlockEntity stockpotBlockEntity
+                && stockpotBlockEntity.getSyrupUses() <= 0
+                && stockpotBlockEntity.getCarrier(level).isEmpty()
+                && stockpot.takeOutProduct(level, player, mainHandItem)) {
+            return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
+        }
+        if (stockpot.onLidClick(level, player, mainHandItem)) {
+            return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
+        }
+        if (stockpot.removeIngredient(level, player)) {
+            return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
+        }
+        return InteractionResult.PASS;
+    }
+
+    public static InteractionResult tryRemoveIngredient(Level level, Player player, IStockpot stockpot) {
+        ItemStack stack = player.getMainHandItem();
+        if ((stack.isEmpty() || stack.is(TagMod.INGREDIENT_CONTAINER)) && stockpot.removeIngredient(level, player)) {
+            return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
+        }
+        return InteractionResult.PASS;
+    }
+
+    @Override
     @Nullable
     public BlockEntity newBlockEntity(@NonNull BlockPos pos, @NonNull BlockState state) {
         return new StockpotBlockEntity(pos, state);
@@ -176,6 +235,7 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
         Direction clickFace = context.getClickedFace();
         BlockState blockState = this.defaultBlockState()
                 .setValue(FACING, context.getHorizontalDirection().getOpposite())
+                .setValue(POWERED, level.hasNeighborSignal(context.getClickedPos()))
                 .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
 
         // 如果点击的是上方，那么依据是否是可支持方块添加锁链
@@ -200,7 +260,26 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, WATERLOGGED, HAS_LID, HAS_BASE, HAS_CHAINS);
+        builder.add(FACING, WATERLOGGED, HAS_LID, HAS_BASE, HAS_CHAINS, POWERED, FINISHED);
+    }
+
+    @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+        if (!(level.getBlockEntity(pos) instanceof StockpotBlockEntity stockpot)) {
+            return 0;
+        }
+        int signal = switch (stockpot.getStatus()) {
+            case IStockpot.PUT_INGREDIENT -> 1 + stockpot.countIngredients();
+            case IStockpot.COOKING -> 12;
+            case IStockpot.FINISHED -> 14;
+            default -> 0;
+        };
+        return state.getValue(HAS_LID) ? signal + 1 : signal;
     }
 
     @Override

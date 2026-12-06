@@ -35,10 +35,10 @@ public class RightClickEvent {
 
     private static InteractionResult onUseBlock(Player player, Level level, InteractionHand hand, BlockHitResult hitResult) {
         BlockPos pos = hitResult.getBlockPos();
+        ItemStack itemInHand = player.getItemInHand(hand);
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof PotBlockEntity || blockEntity instanceof StockpotBlockEntity || blockEntity instanceof TeapotBlockEntity) {
-            ItemStack stack = player.getItemInHand(hand);
-            InteractionResult recipeResult = RecipeItem.tryUseOnCookware(stack, level, player, hand, hitResult);
+            InteractionResult recipeResult = RecipeItem.tryUseOnCookware(itemInHand, level, player, hand, hitResult);
             if (recipeResult != InteractionResult.PASS) {
                 return recipeResult;
             }
@@ -48,7 +48,6 @@ public class RightClickEvent {
             fruitBasketBlock.takeOut(player);
             return InteractionResult.SUCCESS;
         }
-        ItemStack itemInHand = player.getItemInHand(hand);
         // 厨架潜行存入物品
         if (!player.isSpectator() && player.isSecondaryUseActive() && hand == InteractionHand.MAIN_HAND
                 && !itemInHand.isEmpty() && !itemInHand.is(TagMod.KITCHEN_SHELF_STORE_BLACKLIST)

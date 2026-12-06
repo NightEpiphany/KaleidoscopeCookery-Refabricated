@@ -127,6 +127,7 @@ public final class ModCreativeTabs {
                     output.accept(ModItems.LONG_BENCH);
                     output.accept(ModItems.EIGHT_IMMORTALS_TABLE);
                     output.accept(ModItems.RED_LANTERN);
+                    output.accept(ModItems.RED_LANTERN_STRING);
                     output.accept(ModItems.STRAW_BED);
                 }).build());
 
