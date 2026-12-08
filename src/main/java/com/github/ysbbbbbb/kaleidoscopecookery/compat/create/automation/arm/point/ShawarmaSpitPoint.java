@@ -4,6 +4,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.ShawarmaSpitB
 import com.zurrtum.create.content.kinetics.mechanicalArm.ArmBlockEntity;
 import com.zurrtum.create.content.kinetics.mechanicalArm.ArmInteractionPoint;
 import com.zurrtum.create.content.kinetics.mechanicalArm.ArmInteractionPointType;
+import com.zurrtum.create.infrastructure.items.ContainerExtension.CountFunc;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -16,53 +17,84 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.NonNull;
 
+import java.util.function.Predicate;
+
 public class ShawarmaSpitPoint extends ArmInteractionPoint {
-    public static final RecipeManager.CachedCheck<SingleRecipeInput, CampfireCookingRecipe> quickCheck = RecipeManager.createCheck(RecipeType.CAMPFIRE_COOKING);
+    public static final RecipeManager.CachedCheck<SingleRecipeInput, CampfireCookingRecipe> quickCheck =
+            RecipeManager.createCheck(RecipeType.CAMPFIRE_COOKING);
 
     public ShawarmaSpitPoint(ArmInteractionPointType type, Level level, BlockPos pos, BlockState state) {
         super(type, level, pos, state);
     }
 
     @Override
-    public int getSlotCount(@NonNull ArmBlockEntity armBlockEntity) {
-        return 1;
+    public int countSpace(@NonNull ArmBlockEntity armBlockEntity, @NonNull ItemStack stack, int limit) {
+        if (limit <= 0 || stack.isEmpty() || !(this.level instanceof ServerLevel serverLevel)) {
+            return 0;
+        }
+
+        BlockEntity blockEntity = this.level.getBlockEntity(this.pos);
+        if (!(blockEntity instanceof ShawarmaSpitBlockEntity spit)
+                || !spit.cookingItem.isEmpty() || !spit.cookedItem.isEmpty()) {
+            return 0;
+        }
+
+        SingleRecipeInput input = new SingleRecipeInput(stack);
+        if (quickCheck.getRecipeFor(input, serverLevel).isEmpty()) {
+            return 0;
+        }
+        return Math.min(Math.min(limit, stack.getCount()), 8);
     }
 
     @Override
-    public @NonNull ItemStack insert(@NonNull ArmBlockEntity armBlockEntity, @NonNull ItemStack stack, boolean simulate) {
-        BlockEntity blockEntity = this.level.getBlockEntity(this.pos);
-        if (blockEntity instanceof ShawarmaSpitBlockEntity spit) {
-            if (spit.cookingItem.isEmpty() && spit.cookedItem.isEmpty()) {
-                SingleRecipeInput singleRecipeInput = new SingleRecipeInput(stack);
-                if (level instanceof ServerLevel serverLevel && quickCheck.getRecipeFor(singleRecipeInput, serverLevel).isPresent()) {
-                    ItemStack remainder = stack.copy();
-                    ItemStack toInsert = remainder.split(8);
-                    if (!simulate) {
-                        spit.onPutCookingItem(level, toInsert);
-                    }
-                    return remainder;
-                }
-            }
+    public int insert(@NonNull ArmBlockEntity armBlockEntity, @NonNull ItemStack stack, int limit) {
+        int count = countSpace(armBlockEntity, stack, limit);
+        if (count <= 0) {
+            return 0;
         }
 
-        return stack;
+        BlockEntity blockEntity = this.level.getBlockEntity(this.pos);
+        if (!(blockEntity instanceof ShawarmaSpitBlockEntity spit)
+                || !spit.onPutCookingItem(this.level, stack.copyWithCount(count))) {
+            return 0;
+        }
+        return count;
     }
 
     @Override
-    public @NonNull ItemStack extract(@NonNull ArmBlockEntity armBlockEntity, int slot, int amount, boolean simulate) {
+    public boolean anyMatch(@NonNull ArmBlockEntity armBlockEntity, @NonNull Predicate<ItemStack> predicate) {
         BlockEntity blockEntity = this.level.getBlockEntity(this.pos);
-        if (blockEntity instanceof ShawarmaSpitBlockEntity spit) {
-            if (spit.cookTime <= 0 && !spit.cookedItem.isEmpty()) {
-                ItemStack remainder = spit.cookedItem.copy();
-                if (!simulate) {
-                    spit.cookingItem = ItemStack.EMPTY;
-                    spit.cookedItem = ItemStack.EMPTY;
-                    spit.cookTime = 0;
-                    spit.refresh();
-                }
-                return remainder;
-            }
+        return blockEntity instanceof ShawarmaSpitBlockEntity spit
+                && spit.cookTime <= 0
+                && !spit.cookedItem.isEmpty()
+                && predicate.test(spit.cookedItem);
+    }
+
+    @Override
+    public @NonNull ItemStack extract(@NonNull ArmBlockEntity armBlockEntity, @NonNull CountFunc func) {
+        BlockEntity blockEntity = this.level.getBlockEntity(this.pos);
+        if (!(blockEntity instanceof ShawarmaSpitBlockEntity spit)
+                || spit.cookTime > 0 || spit.cookedItem.isEmpty()) {
+            return ItemStack.EMPTY;
         }
-        return ItemStack.EMPTY;
+
+        int count = spit.cookedItem.getCount();
+        int remaining = Math.max(0, Math.min(count, func.compute(spit.cookedItem, count)));
+        int extracted = count - remaining;
+        if (extracted <= 0) {
+            return ItemStack.EMPTY;
+        }
+
+        ItemStack result = spit.cookedItem.copyWithCount(extracted);
+        if (extracted == count) {
+            spit.cookingItem = ItemStack.EMPTY;
+            spit.cookedItem = ItemStack.EMPTY;
+            spit.cookTime = 0;
+        } else {
+            spit.cookedItem.shrink(extracted);
+        }
+        spit.setChanged();
+        spit.refresh();
+        return result;
     }
 }

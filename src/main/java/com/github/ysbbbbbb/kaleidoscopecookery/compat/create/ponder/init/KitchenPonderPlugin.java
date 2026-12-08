@@ -8,21 +8,22 @@ import com.zurrtum.create.client.ponder.foundation.PonderIndex;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.NonNull;
 
 @Environment(EnvType.CLIENT)
 public class KitchenPonderPlugin implements PonderPlugin {
     @Override
-    public String getModId() {
+    public @NonNull String getModId() {
         return KaleidoscopeCookery.MOD_ID;
     }
 
     @Override
-    public void registerScenes(PonderSceneRegistrationHelper<Identifier> helper) {
+    public void registerScenes(@NonNull PonderSceneRegistrationHelper<Identifier> helper) {
         KitchenBlockPonderScreen.register(helper);
     }
 
     @Override
-    public void registerTags(PonderTagRegistrationHelper<Identifier> helper) {
+    public void registerTags(@NonNull PonderTagRegistrationHelper<Identifier> helper) {
         KitchenBlockPonderTag.register(helper);
     }
 

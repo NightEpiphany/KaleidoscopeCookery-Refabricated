@@ -7,6 +7,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.ModRecipes;
 import com.zurrtum.create.content.kinetics.mechanicalArm.ArmBlockEntity;
 import com.zurrtum.create.content.kinetics.mechanicalArm.ArmInteractionPoint;
 import com.zurrtum.create.content.kinetics.mechanicalArm.ArmInteractionPointType;
+import com.zurrtum.create.infrastructure.items.ContainerExtension.CountFunc;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.server.level.ServerLevel;
@@ -20,70 +21,136 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;
+import java.util.function.Predicate;
 
 public class SteamerPoint extends ArmInteractionPoint {
-    public static final RecipeManager.CachedCheck<SingleRecipeInput, SteamerRecipe> quickCheck = RecipeManager.createCheck(ModRecipes.STEAMER_RECIPE);
+    public static final RecipeManager.CachedCheck<SingleRecipeInput, SteamerRecipe> quickCheck =
+            RecipeManager.createCheck(ModRecipes.STEAMER_RECIPE);
 
     public SteamerPoint(ArmInteractionPointType type, Level level, BlockPos pos, BlockState state) {
         super(type, level, pos, state);
     }
 
     @Override
-    public int getSlotCount(@NonNull ArmBlockEntity armBlockEntity) {
-        return 8;
-    }
-
-    @Override
-    public @NonNull ItemStack insert(@NonNull ArmBlockEntity armBlockEntity, @NonNull ItemStack stack, boolean simulate) {
-        BlockEntity blockEntity = this.level.getBlockEntity(this.pos);
-        if(blockEntity instanceof SteamerBlockEntity steamer && level instanceof ServerLevel serverLevel) {
-            Optional<RecipeHolder<SteamerRecipe>> optional = getSteamerRecipe(serverLevel, stack);
-            if (optional.isEmpty()) return stack;
-            SteamerRecipe recipe = optional.get().value();
-            NonNullList<ItemStack> items = steamer.getItems();
-            ItemStack remainder = stack.copy();
-            ItemStack toInsert = remainder.split(getEmptySlots(items));
-            if (!simulate) {
-                for (int i = 0; i < (steamer.getBlockState().getValue(SteamerBlock.HALF) ? 4 : 8); i++) {
-                    if (items.get(i).isEmpty()) {
-                        items.set(i,toInsert.split(1));
-                        steamer.getCookingTime()[i] = recipe.getCookTick();
-                        steamer.getCookingProgress()[i] = 0;
-                        steamer.setChanged();
-                        steamer.refresh();
-                    }
-                }
-            }
-            return remainder;
+    public int countSpace(@NonNull ArmBlockEntity armBlockEntity, @NonNull ItemStack stack, int limit) {
+        if (limit <= 0 || stack.isEmpty() || !(this.level instanceof ServerLevel serverLevel)) {
+            return 0;
         }
 
-        return stack;
+        BlockEntity blockEntity = this.level.getBlockEntity(this.pos);
+        if (!(blockEntity instanceof SteamerBlockEntity steamer)
+                || getSteamerRecipe(serverLevel, stack).isEmpty()) {
+            return 0;
+        }
+
+        NonNullList<ItemStack> items = steamer.getItems();
+        int emptySlots = 0;
+        int slotCount = getActiveSlotCount(steamer);
+        for (int i = 0; i < slotCount; i++) {
+            if (items.get(i).isEmpty()) {
+                emptySlots++;
+            }
+        }
+        return Math.min(Math.min(limit, stack.getCount()), emptySlots);
     }
 
     @Override
-    public @NonNull ItemStack extract(@NonNull ArmBlockEntity armBlockEntity, int slot, int amount, boolean simulate) {
+    public int insert(@NonNull ArmBlockEntity armBlockEntity, @NonNull ItemStack stack, int limit) {
+        if (!(this.level instanceof ServerLevel serverLevel)) {
+            return 0;
+        }
+
         BlockEntity blockEntity = this.level.getBlockEntity(this.pos);
-        if(blockEntity instanceof SteamerBlockEntity steamer && level instanceof ServerLevel serverLevel) {
-            NonNullList<ItemStack> items = steamer.getItems();
-            ItemStack result = ItemStack.EMPTY;
-            for (int i = 0; i < (steamer.getBlockState().getValue(SteamerBlock.HALF) ? 4 : 8); i++) {
-                ItemStack stack = items.get(i);
-                Optional<RecipeHolder<SteamerRecipe>> optional = getSteamerRecipe(serverLevel, stack);
-                if (optional.isEmpty())
-                    if (result.isEmpty()) {
-                        result = stack.copy();
-                        if (!simulate) {
-                            items.set(i,ItemStack.EMPTY);
-                        }
-                    }
-                    else if (ItemStack.isSameItemSameComponents(stack, result)) {
-                        result = result.copyWithCount(result.getCount() + stack.getCount());
-                        if (!simulate) {
-                            items.set(i,ItemStack.EMPTY);
-                        }
-                    }
+        if (!(blockEntity instanceof SteamerBlockEntity steamer)) {
+            return 0;
+        }
+
+        Optional<RecipeHolder<SteamerRecipe>> optional = getSteamerRecipe(serverLevel, stack);
+        if (optional.isEmpty()) {
+            return 0;
+        }
+
+        int accepted = countSpace(armBlockEntity, stack, limit);
+        if (accepted <= 0) {
+            return 0;
+        }
+
+        NonNullList<ItemStack> items = steamer.getItems();
+        SteamerRecipe recipe = optional.get().value();
+        int inserted = 0;
+        int slotCount = getActiveSlotCount(steamer);
+        for (int i = 0; i < slotCount && inserted < accepted; i++) {
+            if (items.get(i).isEmpty()) {
+                items.set(i, stack.copyWithCount(1));
+                steamer.getCookingTime()[i] = recipe.getCookTick();
+                steamer.getCookingProgress()[i] = 0;
+                inserted++;
+            }
+        }
+
+        if (inserted > 0) {
+            steamer.setChanged();
+            steamer.refresh();
+        }
+        return inserted;
+    }
+
+    @Override
+    public boolean anyMatch(@NonNull ArmBlockEntity armBlockEntity, @NonNull Predicate<ItemStack> predicate) {
+        if (!(this.level instanceof ServerLevel serverLevel)) {
+            return false;
+        }
+
+        BlockEntity blockEntity = this.level.getBlockEntity(this.pos);
+        if (!(blockEntity instanceof SteamerBlockEntity steamer)) {
+            return false;
+        }
+
+        NonNullList<ItemStack> items = steamer.getItems();
+        int slotCount = getActiveSlotCount(steamer);
+        for (int i = 0; i < slotCount; i++) {
+            ItemStack stack = items.get(i);
+            if (!stack.isEmpty() && getSteamerRecipe(serverLevel, stack).isEmpty() && predicate.test(stack)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public @NonNull ItemStack extract(@NonNull ArmBlockEntity armBlockEntity, @NonNull CountFunc func) {
+        if (!(this.level instanceof ServerLevel serverLevel)) {
+            return ItemStack.EMPTY;
+        }
+
+        BlockEntity blockEntity = this.level.getBlockEntity(this.pos);
+        if (!(blockEntity instanceof SteamerBlockEntity steamer)) {
+            return ItemStack.EMPTY;
+        }
+
+        NonNullList<ItemStack> items = steamer.getItems();
+        int slotCount = getActiveSlotCount(steamer);
+        for (int i = 0; i < slotCount; i++) {
+            ItemStack stack = items.get(i);
+            if (stack.isEmpty() || getSteamerRecipe(serverLevel, stack).isPresent()) {
+                continue;
             }
 
+            int count = stack.getCount();
+            int remaining = Math.max(0, Math.min(count, func.compute(stack, count)));
+            int extracted = count - remaining;
+            if (extracted <= 0) {
+                continue;
+            }
+
+            ItemStack result = stack.copyWithCount(extracted);
+            if (extracted == count) {
+                items.set(i, ItemStack.EMPTY);
+            } else {
+                stack.shrink(extracted);
+            }
+            steamer.setChanged();
+            steamer.refresh();
             return result;
         }
         return ItemStack.EMPTY;
@@ -93,12 +160,7 @@ public class SteamerPoint extends ArmInteractionPoint {
         return quickCheck.getRecipeFor(new SingleRecipeInput(stack), level);
     }
 
-    private int getEmptySlots(NonNullList<ItemStack> items) {
-        int count = 0;
-        for (var stack : items)
-            if (stack.isEmpty())
-                count++;
-
-        return count;
+    private int getActiveSlotCount(SteamerBlockEntity steamer) {
+        return steamer.getBlockState().getValue(SteamerBlock.HALF) ? 4 : 8;
     }
 }
