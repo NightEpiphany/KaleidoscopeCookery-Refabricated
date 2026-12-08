@@ -42,7 +42,8 @@
     "rrv": "<9.0.0",
     "kaleidoscope_end": "<=1.1.0",
     "kaleidoscope_nether": "<=1.1.13",
-    "kaleidoscope_chinesefood": "<=1.1.15.2"
+    "kaleidoscope_chinesefood": "<=1.1.15.2",
+    "create": "<=6.0.9-2"
   },
   "suggests": {
     "forgeconfigapiport": "*",
