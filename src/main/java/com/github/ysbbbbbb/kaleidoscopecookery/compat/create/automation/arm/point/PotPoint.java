@@ -15,11 +15,12 @@ import com.github.ysbbbbbb.kaleidoscopecookery.item.OilPotItem;
 import com.zurrtum.create.content.kinetics.mechanicalArm.ArmBlockEntity;
 import com.zurrtum.create.content.kinetics.mechanicalArm.ArmInteractionPoint;
 import com.zurrtum.create.content.kinetics.mechanicalArm.ArmInteractionPointType;
+import com.zurrtum.create.infrastructure.items.ContainerExtension.CountFunc;
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -28,6 +29,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
 
 import java.util.List;
+import java.util.function.Predicate;
 
 public class PotPoint extends ArmInteractionPoint {
     public PotPoint(ArmInteractionPointType type, Level level, BlockPos pos, BlockState state) {
@@ -40,119 +42,216 @@ public class PotPoint extends ArmInteractionPoint {
     }
 
     @Override
-    public int getSlotCount(@NonNull ArmBlockEntity armBlockEntity) {
-        return 9;
+    public int countSpace(ArmBlockEntity armBlockEntity, ItemStack stack, int limit) {
+        if (limit <= 0 || stack.isEmpty() || !(this.level instanceof ServerLevel serverLevel)) {
+            return 0;
+        }
+
+        BlockEntity blockEntity = this.level.getBlockEntity(this.pos);
+        if (!(blockEntity instanceof PotBlockEntity pot) || !pot.hasHeatSource(this.level)) {
+            return 0;
+        }
+
+        RecipeHolder<PotRecipe> holder = pot.getAutomationRecipe(serverLevel);
+        RecipeHolder<FlexPotRecipe> flexHolder = holder == null ? pot.getAutomationFlexRecipe(serverLevel) : null;
+        if (holder == null && flexHolder == null) {
+            return 0;
+        }
+
+        return switch (pot.getStatus()) {
+            case IPot.PUT_INGREDIENT -> {
+                if (!pot.getBlockState().getValue(PotBlock.HAS_OIL)) {
+                    yield isOilItem(stack) ? 1 : 0;
+                }
+
+                List<StackPredicate> required = getRequiredIngredients(holder, flexHolder, pot);
+                if (!required.isEmpty()) {
+                    yield required.stream().anyMatch(predicate -> predicate.test(stack)) ? 1 : 0;
+                }
+                yield stack.is(TagMod.KITCHEN_SHOVEL) ? 1 : 0;
+            }
+            case IPot.COOKING -> stack.is(TagMod.KITCHEN_SHOVEL) ? 1 : 0;
+            case IPot.FINISHED, IPot.BURNT -> {
+                if (!pot.hasCarrier()) {
+                    yield 0;
+                }
+                int carrierCount = Math.max(1, pot.getResult().getCount());
+                yield getCarrier(holder, flexHolder).test(stack) && stack.getCount() >= carrierCount
+                        ? Math.min(limit, carrierCount) : 0;
+            }
+            default -> 0;
+        };
     }
 
     @Override
-    public @NonNull ItemStack insert(@NonNull ArmBlockEntity armBlockEntity, @NonNull ItemStack stack, boolean simulate) {
-        BlockEntity blockEntity = this.level.getBlockEntity(this.pos);
-        if (!(this.level instanceof ServerLevel serverLevel)) {
-            return stack;
+    public int insert(ArmBlockEntity armBlockEntity, ItemStack stack, int limit) {
+        if (limit <= 0 || stack.isEmpty() || !(this.level instanceof ServerLevel serverLevel)) {
+            return 0;
         }
-        if (blockEntity instanceof PotBlockEntity pot) {
-            if (!pot.hasHeatSource(level)) return stack;
-            RecipeHolder<PotRecipe> holder = pot.getAutomationRecipe(serverLevel);
-            RecipeHolder<FlexPotRecipe> flexHolder = holder == null ? pot.getAutomationFlexRecipe(serverLevel) : null;
-            FakePlayer fakePlayer = AutomationArmPlayer.pot(serverLevel);
-            switch (pot.getStatus()) {
-                case IPot.PUT_INGREDIENT:
-                    if (holder == null && flexHolder == null) {
-                        return stack;
+
+        BlockEntity blockEntity = this.level.getBlockEntity(this.pos);
+        if (!(blockEntity instanceof PotBlockEntity pot) || !pot.hasHeatSource(this.level)) {
+            return 0;
+        }
+
+        RecipeHolder<PotRecipe> holder = pot.getAutomationRecipe(serverLevel);
+        RecipeHolder<FlexPotRecipe> flexHolder = holder == null ? pot.getAutomationFlexRecipe(serverLevel) : null;
+        if (holder == null && flexHolder == null) {
+            return 0;
+        }
+
+        FakePlayer fakePlayer = AutomationArmPlayer.pot(serverLevel);
+        switch (pot.getStatus()) {
+            case IPot.PUT_INGREDIENT -> {
+                if (!pot.getBlockState().getValue(PotBlock.HAS_OIL)) {
+                    if (!isOilItem(stack)) {
+                        break;
                     }
-                    if (pot.getBlockState().getValue(PotBlock.HAS_OIL)) {
-                        List<StackPredicate> required = getIngredients(holder, flexHolder).stream().filter(i -> !i.isEmpty()).map(StackPredicate::new).toList();
-                        required = ItemHandlerUtils.getRequired(required, pot.getInputs());
-                        if (!required.isEmpty()) {
-                            if (required.stream().anyMatch(p -> p.test(stack))) {
-                                ItemStack remainder = stack.copy();
-                                ItemStack toInsert = remainder.split(1);
-                                if (!simulate) {
-                                    pot.addIngredient(level, fakePlayer, toInsert);
-                                    AutomationArmPlayer.clear(fakePlayer);
-                                }
-                                return remainder;
-                            }
-                        } else {
-                            if (stack.is(TagMod.KITCHEN_SHOVEL)) {
-                                ItemStack remainder = stack.copy();
-                                remainder.setDamageValue(remainder.getDamageValue() + 1);
-                                if(!simulate){
-                                    pot.onShovelHit(level,fakePlayer, remainder);
-                                    AutomationArmPlayer.clear(fakePlayer);
-                                    return remainder;
-                                }
-                                return ItemStack.EMPTY;
-                            }
-                        }
-                    } else {
-                        if (isOilItem(stack)) {
-                            if (!simulate) {
-                                pot.onPlaceOil(level,fakePlayer,new ItemStack(ModItems.OIL));
-                                AutomationArmPlayer.clear(fakePlayer);
-                            }
-                            return getPlaceOilReturn(stack);
-                        }
+                    if (!pot.onPlaceOil(this.level, fakePlayer, new ItemStack(ModItems.OIL))) {
+                        AutomationArmPlayer.clear(fakePlayer);
+                        return 0;
                     }
-                    break;
-                case IPot.COOKING:
-                    if (stack.is(TagMod.KITCHEN_SHOVEL)) {
-                        if(!simulate){
-                            pot.onShovelHit(level,fakePlayer,stack);
+                    ItemStack oilContainer = getPlaceOilReturn(stack);
+                    this.dropItem = oilContainer.isEmpty() ? null : oilContainer;
+                    AutomationArmPlayer.clear(fakePlayer);
+                    return 1;
+                }
+
+                List<StackPredicate> required = getRequiredIngredients(holder, flexHolder, pot);
+                if (!required.isEmpty()) {
+                    if (required.stream().anyMatch(predicate -> predicate.test(stack))) {
+                        ItemStack toInsert = stack.copyWithCount(1);
+                        if (!pot.addIngredient(this.level, fakePlayer, toInsert)) {
                             AutomationArmPlayer.clear(fakePlayer);
-                            return stack;
+                            return 0;
                         }
-                        return ItemStack.EMPTY;
+                        AutomationArmPlayer.clear(fakePlayer);
+                        return 1;
                     }
                     break;
-                case IPot.FINISHED, IPot.BURNT:
-                    if (holder == null && flexHolder == null) {
-                        return stack;
-                    }
-                    if (pot.hasCarrier()) {
-                        int requiredCarrierCount = Math.max(1, pot.getResult().getCount());
-                        if (getCarrier(holder, flexHolder).test(stack) && stack.getCount() >= requiredCarrierCount) {
-                            if (!simulate) {
-                                ItemStack carrierStack = stack.copyWithCount(requiredCarrierCount);
-                                if (!pot.takeOutProduct(level, fakePlayer, carrierStack)) {
-                                    AutomationArmPlayer.clear(fakePlayer);
-                                    return stack;
-                                }
-                                ItemStack result = fakePlayer.getMainHandItem().copy();
-                                AutomationArmPlayer.clear(fakePlayer);
-                                return result;
-                            }
-                            return stack.copyWithCount(stack.getCount() - requiredCarrierCount);
-                        }
-                    }
+                }
+
+                if (stack.is(TagMod.KITCHEN_SHOVEL)) {
+                    ItemStack shovel = stack.copy();
+                    shovel.setDamageValue(shovel.getDamageValue() + 1);
+                    pot.onShovelHit(this.level, fakePlayer, shovel);
+                    this.dropItem = shovel;
+                    AutomationArmPlayer.clear(fakePlayer);
+                    return 1;
+                }
+            }
+            case IPot.COOKING -> {
+                if (stack.is(TagMod.KITCHEN_SHOVEL)) {
+                    pot.onShovelHit(this.level, fakePlayer, stack);
+                    this.dropItem = stack.copy();
+                    AutomationArmPlayer.clear(fakePlayer);
+                    return 1;
+                }
+            }
+            case IPot.FINISHED, IPot.BURNT -> {
+                if (!pot.hasCarrier()) {
                     break;
+                }
+                int carrierCount = Math.max(1, pot.getResult().getCount());
+                if (stack.getCount() < carrierCount || !getCarrier(holder, flexHolder).test(stack)) {
+                    break;
+                }
+
+                ItemStack carrierStack = stack.copyWithCount(carrierCount);
+                if (!pot.takeOutProduct(this.level, fakePlayer, carrierStack)) {
+                    AutomationArmPlayer.clear(fakePlayer);
+                    return 0;
+                }
+                ItemStack result = fakePlayer.getMainHandItem().copy();
+                this.dropItem = result.isEmpty() ? null : result;
+                AutomationArmPlayer.clear(fakePlayer);
+                return carrierCount;
             }
         }
 
-        return stack;
+        AutomationArmPlayer.clear(fakePlayer);
+        return 0;
     }
 
     @Override
-    public @NonNull ItemStack extract(@NonNull ArmBlockEntity armBlockEntity, int slot, int amount, boolean simulate) {
+    public boolean anyMatch(ArmBlockEntity armBlockEntity, Predicate<ItemStack> predicate) {
+        if (!(this.level instanceof ServerLevel serverLevel)) {
+            return false;
+        }
+
         BlockEntity blockEntity = this.level.getBlockEntity(this.pos);
+        if (!(blockEntity instanceof PotBlockEntity pot) || !pot.hasHeatSource(this.level)) {
+            return false;
+        }
+
+        RecipeHolder<PotRecipe> holder = pot.getAutomationRecipe(serverLevel);
+        RecipeHolder<FlexPotRecipe> flexHolder = holder == null ? pot.getAutomationFlexRecipe(serverLevel) : null;
+        boolean needsCarrier = (holder != null || flexHolder != null) && pot.hasCarrier();
+        if (needsCarrier || (pot.getStatus() != IPot.FINISHED && pot.getStatus() != IPot.BURNT)) {
+            return false;
+        }
+
+        ItemStack result = pot.getResult();
+        return !result.isEmpty() && predicate.test(result);
+    }
+
+    @Override
+    public @NonNull ItemStack extract(ArmBlockEntity armBlockEntity, CountFunc func) {
         if (!(this.level instanceof ServerLevel serverLevel)) {
             return ItemStack.EMPTY;
         }
-        if (blockEntity instanceof PotBlockEntity pot) {
-            if(!pot.hasHeatSource(level)) return ItemStack.EMPTY;
-            RecipeHolder<PotRecipe> holder = pot.getAutomationRecipe(serverLevel);
-            RecipeHolder<FlexPotRecipe> flexHolder = holder == null ? pot.getAutomationFlexRecipe(serverLevel) : null;
-            boolean needsCarrier = (holder != null || flexHolder != null) && pot.hasCarrier();
-            if (!needsCarrier && (pot.getStatus() == IPot.FINISHED || pot.getStatus() == IPot.BURNT)) {
-                ItemStack result = pot.getResult();
-                if (!simulate) {
-                    pot.reset();
-                }
-                return result;
-            }
+
+        BlockEntity blockEntity = this.level.getBlockEntity(this.pos);
+        if (!(blockEntity instanceof PotBlockEntity pot) || !pot.hasHeatSource(this.level)) {
+            return ItemStack.EMPTY;
         }
 
-        return ItemStack.EMPTY;
+        RecipeHolder<PotRecipe> holder = pot.getAutomationRecipe(serverLevel);
+        RecipeHolder<FlexPotRecipe> flexHolder = holder == null ? pot.getAutomationFlexRecipe(serverLevel) : null;
+        boolean needsCarrier = (holder != null || flexHolder != null) && pot.hasCarrier();
+        if (needsCarrier || (pot.getStatus() != IPot.FINISHED && pot.getStatus() != IPot.BURNT)) {
+            return ItemStack.EMPTY;
+        }
+
+        ItemStack result = pot.getResult();
+        if (result.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+
+        int count = result.getCount();
+        int remaining = Math.max(0, Math.min(count, func.compute(result, count)));
+        int extracted = count - remaining;
+        if (extracted == 0) {
+            return ItemStack.EMPTY;
+        }
+
+        ItemStack output = result.copyWithCount(extracted);
+        if (extracted == count) {
+            pot.reset();
+        } else {
+            result.shrink(extracted);
+            pot.setChanged();
+            pot.refresh();
+        }
+        return output;
+    }
+
+    @Override
+    public void dropItemIfNeeded() {
+        super.dropItemIfNeeded();
+        this.dropItem = null;
+    }
+
+    private List<StackPredicate> getRequiredIngredients(RecipeHolder<PotRecipe> holder,
+                                                        RecipeHolder<FlexPotRecipe> flexHolder,
+                                                        PotBlockEntity pot) {
+        return ItemHandlerUtils.getRequired(
+                getIngredients(holder, flexHolder).stream()
+                        .filter(ingredient -> !ingredient.isEmpty())
+                        .map(StackPredicate::new)
+                        .toList(),
+                pot.getInputs()
+        );
     }
 
     private List<Ingredient> getIngredients(RecipeHolder<PotRecipe> holder, RecipeHolder<FlexPotRecipe> flexHolder) {
@@ -169,23 +268,23 @@ public class PotPoint extends ArmInteractionPoint {
         return flexHolder.value().carrier();
     }
 
-    private ItemStack getPlaceOilReturn(ItemStack stack){
-        ItemStack ans = ItemStack.EMPTY;
-        if (stack.is(TagMod.OIL)) {
-            ans = stack.copy();
-            ans.split(1);
-        } else if (stack.is(TagMod.KITCHEN_SHOVEL) && KitchenShovelItem.hasOil(stack)) {
-            ans = stack.copy();
-            KitchenShovelItem.setHasOil(ans, false);
-        } else if (stack.is(ModItems.OIL_POT) && OilPotItem.hasOil(stack)) {
-            ans = stack.copy();
-            OilPotItem.shrinkOilCount(ans);
+    private ItemStack getPlaceOilReturn(ItemStack stack) {
+        if (stack.is(TagMod.KITCHEN_SHOVEL) && KitchenShovelItem.hasOil(stack)) {
+            ItemStack remainder = stack.copy();
+            KitchenShovelItem.setHasOil(remainder, false);
+            return remainder;
         }
-
-        return ans;
+        if (stack.is(ModItems.OIL_POT) && OilPotItem.hasOil(stack)) {
+            ItemStack remainder = stack.copy();
+            OilPotItem.shrinkOilCount(remainder);
+            return remainder;
+        }
+        return ItemStack.EMPTY;
     }
 
     private boolean isOilItem(ItemStack stack) {
-        return stack.is(TagMod.OIL) || (stack.is(ModItems.KITCHEN_SHOVEL) && KitchenShovelItem.hasOil(stack)) || (stack.is(ModItems.OIL_POT) && OilPotItem.hasOil(stack));
+        return stack.is(TagMod.OIL)
+                || (stack.is(ModItems.KITCHEN_SHOVEL) && KitchenShovelItem.hasOil(stack))
+                || (stack.is(ModItems.OIL_POT) && OilPotItem.hasOil(stack));
     }
 }

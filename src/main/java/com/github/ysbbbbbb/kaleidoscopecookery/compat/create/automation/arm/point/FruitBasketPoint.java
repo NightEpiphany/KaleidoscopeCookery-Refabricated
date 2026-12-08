@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
 
+
 public class FruitBasketPoint extends ArmInteractionPoint {
     public FruitBasketPoint(ArmInteractionPointType type, Level level, BlockPos pos, BlockState state) {
         super(type, level, pos, state);
@@ -25,20 +26,29 @@ public class FruitBasketPoint extends ArmInteractionPoint {
     }
 
     @Override
-    public int getSlotCount(@NonNull ArmBlockEntity armBlockEntity) {
-        return 8;
+    public int countSpace(@NonNull ArmBlockEntity armBlockEntity, @NonNull ItemStack stack, int limit) {
+        return getInsertableCount(stack, limit, true);
     }
 
     @Override
-    public @NonNull ItemStack insert(@NonNull ArmBlockEntity armBlockEntity, @NonNull ItemStack stack, boolean simulate) {
-        BlockEntity blockEntity = this.level.getBlockEntity(this.pos);
-        if(blockEntity instanceof FruitBasketBlockEntity entity) {
-            if (entity.getItems().stream().noneMatch(s -> s.is(stack.getItem()))) return stack;
-            ItemStackHandler handler = new ItemStackHandler(entity.getItems());
-            if (!simulate) return ItemUtils.insertItemStacked(handler,stack.copy(),false);
-            else return ItemUtils.insertItemStacked(handler,stack.copy(),true);
+    public int insert(@NonNull ArmBlockEntity armBlockEntity, @NonNull ItemStack stack, int limit) {
+        return getInsertableCount(stack, limit, false);
+    }
+
+    private int getInsertableCount(ItemStack stack, int limit, boolean simulate) {
+        if (limit <= 0 || stack.isEmpty()) {
+            return 0;
         }
 
-        return stack;
+        BlockEntity blockEntity = this.level.getBlockEntity(this.pos);
+        if (!(blockEntity instanceof FruitBasketBlockEntity entity)
+                || entity.getItems().stream().noneMatch(item -> item.is(stack.getItem()))) {
+            return 0;
+        }
+
+        int requested = Math.min(stack.getCount(), limit);
+        ItemStack offered = stack.copyWithCount(requested);
+        ItemStack remainder = ItemUtils.insertItemStacked(new ItemStackHandler(entity.getItems()), offered, simulate);
+        return requested - remainder.getCount();
     }
 }

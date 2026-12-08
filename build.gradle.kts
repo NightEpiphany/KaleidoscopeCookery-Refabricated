@@ -56,7 +56,7 @@ dependencies {
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 	// To change the versions see the gradle.properties file
 	minecraft("com.mojang:minecraft:${providers.gradleProperty("minecraft_version").get()}")
-	compileOnly("maven.modrinth:farmers-delight-refabricated:${providers.gradleProperty("fdrf_version").get()}") {
+	implementation("maven.modrinth:farmers-delight-refabricated:${providers.gradleProperty("fdrf_version").get()}") {
 		exclude(group = "net.fabricmc")
 	}
 	implementation("maven.modrinth:rrv:${providers.gradleProperty("rrv_version").get()}") {
@@ -69,15 +69,15 @@ dependencies {
 	compileOnly ("dev.architectury:architectury-fabric:22.0.3")
 	compileOnly ("maven.modrinth:create-fly:${providers.gradleProperty("create_version").get()}")
 	implementation("net.fabricmc:fabric-loader:${providers.gradleProperty("loader_version").get()}")
-	compileOnly("maven.modrinth:jade:${providers.gradleProperty("jade_version").get()}")
+	implementation("maven.modrinth:jade:${providers.gradleProperty("jade_version").get()}")
 	implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
 	compileOnly("maven.modrinth:EsAfCjCV:PHjDtQay")
 	compileOnly ("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${providers.gradleProperty("forge_config_api_version").get()}")
 	compileOnly("mezz.jei:jei-${providers.gradleProperty("jei_version").get()}")
 	compileOnly("maven.modrinth:kaleidoscope-tavern-refabricated:${providers.gradleProperty("kaleidoscope_tavern_version").get()}-fabric+mc26.3")
 	// Mezz config
-	compileOnly("maven.modrinth:7tEfOcA7:7KlSXRjC")
-	compileOnly("eu.pb4:trinkets:${providers.gradleProperty("trinkets_version").get()}")
+	compileOnly("maven.modrinth:7tEfOcA7:26GXFp06")
+	implementation("eu.pb4:trinkets:${providers.gradleProperty("trinkets_version").get()}")
 	testImplementation("net.fabricmc:fabric-loader-junit:${providers.gradleProperty("loader_version").get()}")
 	// Yyz backpack
 	compileOnly("maven.modrinth:zO7tsTJN:9yivy8jG")
