@@ -1,7 +1,7 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.config;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 import static com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery.MOD_ID;
@@ -92,6 +92,6 @@ public final class GeneralConfig {
     }
 
     public static void init() {
-        ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.COMMON, GeneralConfig.initConfig());
+        ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.LOCAL, GeneralConfig.initConfig());
     }
 }
