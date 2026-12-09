@@ -65,7 +65,7 @@ dependencies {
 	}
 	compileOnly("me.shedaniel:RoughlyEnoughItems-fabric:${providers.gradleProperty("rei_version").get()}")
 	compileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${providers.gradleProperty("rei_version").get()}")
-	compileOnly ("me.shedaniel.cloth:cloth-config-fabric:26.3.158")
+	compileOnly ("me.shedaniel.cloth:cloth-config-fabric:26.4.162")
 	compileOnly ("dev.architectury:architectury-fabric:23.0.1")
 	compileOnly ("maven.modrinth:create-fly:${providers.gradleProperty("create_version").get()}")
 	implementation("net.fabricmc:fabric-loader:${providers.gradleProperty("loader_version").get()}")
