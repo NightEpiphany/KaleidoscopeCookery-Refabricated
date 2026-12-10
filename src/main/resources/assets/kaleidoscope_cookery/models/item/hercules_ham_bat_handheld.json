@@ -85,13 +85,13 @@
 			"scale": [0.54, 0.54, 0.54]
 		},
 		"firstperson_righthand": {
-			"rotation": [-5, 104, 0],
-			"translation": [0.25, 6.75, 0],
+			"rotation": [-5, 90, 0],
+			"translation": [-2, 6, 0],
 			"scale": [0.35, 0.35, 0.35]
 		},
 		"firstperson_lefthand": {
-			"rotation": [-5, 104, 0],
-			"translation": [0.25, 6.75, 0],
+			"rotation": [-5, 90, 0],
+			"translation": [-2, 6, 0],
 			"scale": [0.35, 0.35, 0.35]
 		}
 	}
