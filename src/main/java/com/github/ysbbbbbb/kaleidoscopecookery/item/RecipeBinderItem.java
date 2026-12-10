@@ -37,9 +37,9 @@ import java.util.Optional;
 @SuppressWarnings("all")
 public class RecipeBinderItem extends Item {
     public static final ResourceLocation RECIPE_BINDER_STATE_PROPERTY = new ResourceLocation(KaleidoscopeCookery.MOD_ID, "recipe_binder_state");
-    public static final int NORMAL = 0;
-    public static final int OPEN = 1;
-    public static final int SELECTED = 2;
+    public static final float NORMAL = 0.0F;
+    public static final float SELECTED = 0.5F;
+    public static final float OPEN = 1.0F;
 
     private static final String TAG_RECIPES = "Recipes";
     private static final String TAG_SELECTED = "Selected";

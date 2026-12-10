@@ -7,15 +7,15 @@
       }
     },
     {
-      "model": "kaleidoscope_cookery:item/recipe_binder_open",
+      "model": "kaleidoscope_cookery:item/recipe_binder_selected",
       "predicate": {
-        "kaleidoscope_cookery:recipe_binder_state": 1.0
+        "kaleidoscope_cookery:recipe_binder_state": 0.5
       }
     },
     {
-      "model": "kaleidoscope_cookery:item/recipe_binder_selected",
+      "model": "kaleidoscope_cookery:item/recipe_binder_open",
       "predicate": {
-        "kaleidoscope_cookery:recipe_binder_state": 2.0
+        "kaleidoscope_cookery:recipe_binder_state": 1.0
       }
     }
   ]
