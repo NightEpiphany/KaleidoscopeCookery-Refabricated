@@ -1,0 +1,65 @@
+package com.github.ysbbbbbb.kaleidoscopecookery.item;
+
+import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.level.block.Block;
+import org.jspecify.annotations.NonNull;
+
+public final class HerculesHamBatItem extends LiftBlockItem {
+    private static final int COOLDOWN_TICKS = 10 * 20;
+    private static final int HUNGER_DURATION_TICKS = 45 * 20;
+    private static final int HUNGER_AMPLIFIER = 2;
+    private static final int FOOD_COST = 5;
+    private static final double KNOCKBACK_STRENGTH = 4.0;
+    private static final double MOVEMENT_SPEED_PENALTY = -0.3;
+    private static final ItemAttributeModifiers ATTRIBUTES = ItemAttributeModifiers.builder()
+            .add(Attributes.MOVEMENT_SPEED,
+                    new AttributeModifier(Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "main_hand_holding_hercules_ham_speed"),
+                            MOVEMENT_SPEED_PENALTY, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),
+                    EquipmentSlotGroup.MAINHAND)
+            .add(Attributes.MOVEMENT_SPEED,
+                    new AttributeModifier(Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "off_hand_holding_hercules_ham_speed"),
+                            MOVEMENT_SPEED_PENALTY, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),
+                    EquipmentSlotGroup.OFFHAND)
+            .build();
+
+    public HerculesHamBatItem(Block block, Item.Properties properties, String name) {
+        super(AnimDisplayType.TWO_HANDS_LIFT_POSE, block,
+                properties.stacksTo(1).attributes(ATTRIBUTES), name);
+    }
+
+    @Override
+    public void postHurtEnemy(@NonNull ItemStack stack, @NonNull LivingEntity target, @NonNull LivingEntity attacker) {
+        if (!(attacker instanceof Player player) || player.getCooldowns().isOnCooldown(stack)) {
+            return;
+        }
+
+        double ratioX = Mth.sin(attacker.getYRot() * Mth.DEG_TO_RAD);
+        double ratioZ = -Mth.cos(attacker.getYRot() * Mth.DEG_TO_RAD);
+        target.knockback(KNOCKBACK_STRENGTH, ratioX, ratioZ);
+        target.hurtMarked = true;
+
+        player.level().playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.8F, 0.85F);
+        player.level().playSound(null, target.getX(), target.getY(), target.getZ(),
+                SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 1.0F, 0.7F);
+
+        player.getFoodData().setSaturation(0.0F);
+        player.getFoodData().setFoodLevel(Math.max(0, player.getFoodData().getFoodLevel() - FOOD_COST));
+        player.addEffect(new MobEffectInstance(MobEffects.HUNGER, HUNGER_DURATION_TICKS, HUNGER_AMPLIFIER));
+        player.getCooldowns().addCooldown(stack, COOLDOWN_TICKS);
+    }
+}

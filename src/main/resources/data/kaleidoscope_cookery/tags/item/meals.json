@@ -1,10 +1,5 @@
 {
   "values": [
-    "kaleidoscope_cookery:stir_fried_beef_offal",
-    "kaleidoscope_cookery:suspicious_stir_fry_rice_bowl",
-    "kaleidoscope_cookery:donkey_soup",
-    "kaleidoscope_cookery:raw_donkey_meat",
-    "kaleidoscope_cookery:cooked_donkey_meat",
     "kaleidoscope_cookery:suspicious_stir_fry",
     "kaleidoscope_cookery:dumpling",
     "kaleidoscope_cookery:spicy_blood_stew",
@@ -28,6 +23,16 @@
     "kaleidoscope_cookery:raw_lamb_chops",
     "kaleidoscope_cookery:crimson_fungus_pot_soup",
     "kaleidoscope_cookery:caterpillar",
+    "kaleidoscope_cookery:glow_berry_skewer",
+    "kaleidoscope_cookery:sweet_berry_skewer",
+    "kaleidoscope_cookery:chorus_fruit_skewer",
+    "kaleidoscope_cookery:apple_skewer",
+    "kaleidoscope_cookery:caterpillar_skewer",
+    "kaleidoscope_cookery:candied_glow_berry_skewer",
+    "kaleidoscope_cookery:candied_sweet_berry_skewer",
+    "kaleidoscope_cookery:candied_chorus_fruit_skewer",
+    "kaleidoscope_cookery:candied_apple_skewer",
+    "kaleidoscope_cookery:candied_caterpillar_skewer",
     "kaleidoscope_cookery:stargazy_pie",
     "kaleidoscope_cookery:green_chili",
     "kaleidoscope_cookery:sashimi",
@@ -61,6 +66,7 @@
     "kaleidoscope_cookery:bamboo_tube_rice",
     "kaleidoscope_cookery:fried_caterpillar",
     "kaleidoscope_cookery:fried_egg",
+    "kaleidoscope_cookery:tea_egg",
     "kaleidoscope_cookery:braised_pork_ribs",
     "kaleidoscope_cookery:crystal_lamb_chop",
     "kaleidoscope_cookery:stir_fried_pork_with_peppers",
@@ -98,16 +104,6 @@
     "kaleidoscope_cookery:hot_dry_noodles",
     "kaleidoscope_cookery:sticky_candy",
     "kaleidoscope_cookery:cold_style_sashimi",
-    "kaleidoscope_cookery:glow_berry_skewer",
-    "kaleidoscope_cookery:sweet_berry_skewer",
-    "kaleidoscope_cookery:chorus_fruit_skewer",
-    "kaleidoscope_cookery:apple_skewer",
-    "kaleidoscope_cookery:caterpillar_skewer",
-    "kaleidoscope_cookery:candied_glow_berry_skewer",
-    "kaleidoscope_cookery:candied_sweet_berry_skewer",
-    "kaleidoscope_cookery:candied_chorus_fruit_skewer",
-    "kaleidoscope_cookery:candied_apple_skewer",
-    "kaleidoscope_cookery:candied_caterpillar_skewer",
-    "kaleidoscope_cookery:tea_egg"
+    "kaleidoscope_cookery:pan_seared_monster_meat"
   ]
 }

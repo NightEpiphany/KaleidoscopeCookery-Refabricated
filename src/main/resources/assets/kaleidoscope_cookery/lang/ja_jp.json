@@ -42,6 +42,10 @@
   "tooltip.kaleidoscope_cookery.transmutation_lunch_bag.line3": "満腹になるまで食べ物を消費します。",
   "block.kaleidoscope_cookery.shelf_mushroom_pot_soup": "サルノコシカケの土鍋スープ",
   "tooltip.kaleidoscope_cookery.shelf_mushroom_pot_soup.maxim": "秋の味~",
+  "block.kaleidoscope_cookery.hercules_ham_bat": "ヘラクレスのハムバット",
+  "block.kaleidoscope_cookery.pan_seared_monster_meat": "怪物肉のソテー",
+  "tooltip.kaleidoscope_cookery.hercules_ham_bat": "信じられないほど重いエンドのハムバット。莫大なノックバックを持つが、空腹度の消費が激しい。",
+  "tooltip.kaleidoscope_cookery.pan_seared_monster_meat.maxim": "奇妙なエンドの香りがする怪物肉のソテー。",
 
 
   "jei.kaleidoscope_cookery.bamboo_tray.drying": "乾いた （晴れ）: %ss",

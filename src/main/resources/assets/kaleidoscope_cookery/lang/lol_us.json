@@ -1,6 +1,10 @@
 {
   "modmenu.nameTranslation.kaleidoscope_cookery": "Kaleidoskop Kookuriez Refabrikated",
   "modmenu.descriptionTranslation.kaleidoscope_cookery": "Kook all kinda yummy nomz!",
+  "block.kaleidoscope_cookery.hercules_ham_bat": "Big monster leg",
+  "block.kaleidoscope_cookery.pan_seared_monster_meat": "Hard to chew meat",
+  "tooltip.kaleidoscope_cookery.hercules_ham_bat": "Sooooooooooooooo BIG",
+  "tooltip.kaleidoscope_cookery.pan_seared_monster_meat.maxim": "Immmpeccable smell!",
   "block.kaleidoscope_cookery.fruit_platter": "Frooty Plate",
   "block.kaleidoscope_cookery.braised_fish": "Saucy Fishy",
   "block.kaleidoscope_cookery.yakitori": "Yakitori Clucky Stick",

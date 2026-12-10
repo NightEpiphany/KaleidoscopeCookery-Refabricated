@@ -121,7 +121,7 @@ public final class ClientRegistry {
         BlockEntityRenderers.register(ModBlocks.STEAMER_BE, SteamerBlockEntityRender::new);
         BlockEntityRenderers.register(ModBlocks.TRASH_CAN_BE, TrashCanBlockEntityRender::new);
         BlockEntityRenderers.register(ModBlocks.TEAPOT_BE, TeapotBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlocks.FOOD_BITE_THREE_BY_THREE_BE, FoodBiteThreeByThreeBlockEntityRender::new);
+        BlockEntityRenderers.register(ModBlocks.COLD_CUT_HAM_SLICES_BE, ColdCutHamSlicesBlockEntityRender::new);
         BlockEntityRenderers.register(ModBlocks.BAMBOO_TRAY_BE, BambooTrayBlockEntityRender::new);
         BlockEntityRenderers.register(ModBlocks.TEA_BANNER_BE, TeaBannerBlockEntityRenderer::new);
         BlockEntityRenderers.register(ModBlocks.RED_LANTERN_STRING_ANCHOR_BE, RedLanternStringAnchorBlockEntityRenderer::new);

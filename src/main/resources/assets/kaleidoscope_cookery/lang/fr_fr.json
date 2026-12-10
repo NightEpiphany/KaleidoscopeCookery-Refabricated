@@ -42,6 +42,10 @@
   "tooltip.kaleidoscope_cookery.transmutation_lunch_bag.line3": "Consomme de la nourriture jusqu'à ce que votre faim soit rassasiée.",
   "block.kaleidoscope_cookery.shelf_mushroom_pot_soup": "Potée de Champignons de Étagère",
   "tooltip.kaleidoscope_cookery.shelf_mushroom_pot_soup.maxim": "Le goût de l'automne.",
+  "block.kaleidoscope_cookery.hercules_ham_bat": "Jambon-massue d'Hercule",
+  "block.kaleidoscope_cookery.pan_seared_monster_meat": "Viande de monstre poêlée",
+  "tooltip.kaleidoscope_cookery.hercules_ham_bat": "Un jambon-massue de l'End ridiculement lourd, avec un recul énorme au prix d'une faim conséquente.",
+  "tooltip.kaleidoscope_cookery.pan_seared_monster_meat.maxim": "De la viande de monstre poêlée avec un étrange arôme de l'End.",
 
 
   "jei.kaleidoscope_cookery.bamboo_tray.drying": "Séchage (ciel dégagé) : %ss",

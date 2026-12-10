@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+@SuppressWarnings("DuplicatedCode")
 @Environment(EnvType.CLIENT)
 @Mixin(HumanoidModel.class)
 public abstract class HumanoidModelMixin<T extends HumanoidRenderState> extends EntityModel<T> {
@@ -33,18 +34,40 @@ public abstract class HumanoidModelMixin<T extends HumanoidRenderState> extends 
 
     @Inject(method = "poseRightArm", at = @At("HEAD"), cancellable = true)
     public void kaleidoscopeCookery$poseRightArm(T state, CallbackInfo ci) {
-        if (state.rightHandItemStack.getItem() instanceof LiftBlockItem) {
-            rightArm.xRot = -Mth.PI;
-            rightArm.zRot = -Mth.PI * 0.025f;
+        if (state.rightHandItemStack.getItem() instanceof LiftBlockItem lift) {
+            switch (lift.getDisplayType()) {
+                case LIFT_POSE -> {
+                    rightArm.xRot = -Mth.PI;
+                    rightArm.zRot = -Mth.PI * 0.025f;
+                }
+                case TWO_HANDS_LIFT_POSE -> {
+                    rightArm.xRot = -Mth.PI * 0.75f;
+                    rightArm.zRot = Mth.PI * 0.125f;
+                    leftArm.xRot = -Mth.PI * 0.75f;
+                    leftArm.zRot = -Mth.PI * 0.125f;
+                }
+                default -> {/*DO Nothing*/}
+            }
             ci.cancel();
         }
     }
 
     @Inject(method = "poseLeftArm", at = @At("HEAD"), cancellable = true)
     public void kaleidoscopeCookery$poseLeftArm(T state, CallbackInfo ci) {
-        if (state.leftHandItemStack.getItem() instanceof LiftBlockItem) {
-                leftArm.xRot = -Mth.PI * 0.5f;
-                leftArm.zRot = Mth.PI * 0.025f;
+        if (state.leftHandItemStack.getItem() instanceof LiftBlockItem lift) {
+            switch (lift.getDisplayType()) {
+                case LIFT_POSE -> {
+                    leftArm.xRot = -Mth.PI * 0.5f;
+                    leftArm.zRot = Mth.PI * 0.025f;
+                }
+                case TWO_HANDS_LIFT_POSE -> {
+                    rightArm.xRot = -Mth.PI * 0.75f;
+                    rightArm.zRot = Mth.PI * 0.125f;
+                    leftArm.xRot = -Mth.PI * 0.75f;
+                    leftArm.zRot = -Mth.PI * 0.125f;
+                }
+                default -> {/*DO Nothing*/}
+            }
                 ci.cancel();
         }
     }

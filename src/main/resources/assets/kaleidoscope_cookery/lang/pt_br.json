@@ -42,6 +42,10 @@
   "tooltip.kaleidoscope_cookery.transmutation_lunch_bag.line3": "Consuma comida até ficar satisfeito.",
   "block.kaleidoscope_cookery.shelf_mushroom_pot_soup": "Sopa de Cogumelo na Panela",
   "tooltip.kaleidoscope_cookery.shelf_mushroom_pot_soup.maxim": "Sabor do outono.",
+  "block.kaleidoscope_cookery.hercules_ham_bat": "Presunto-maça de Hércules",
+  "block.kaleidoscope_cookery.pan_seared_monster_meat": "Carne de monstro grelhada",
+  "tooltip.kaleidoscope_cookery.hercules_ham_bat": "Um presunto-maça do End ridiculamente pesado, com um recuo enorme ao custo de muita fome.",
+  "tooltip.kaleidoscope_cookery.pan_seared_monster_meat.maxim": "Carne de monstro grelhada com um estranho aroma do End.",
 
 
   "jei.kaleidoscope_cookery.bamboo_tray.drying": "Seco (céu limpo): %ss",

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "kaleidoscope_cookery:pan_seared_monster_meat",
+    "kaleidoscope_cookery:pan_seared_monster_meat",
+    "kaleidoscope_cookery:pan_seared_monster_meat",
+    "kaleidoscope_cookery:pan_seared_monster_meat",
+    "kaleidoscope_cookery:pan_seared_monster_meat",
+    "kaleidoscope_cookery:pan_seared_monster_meat",
+    "kaleidoscope_cookery:pan_seared_monster_meat",
+    "kaleidoscope_cookery:pan_seared_monster_meat",
+    "kaleidoscope_cookery:pan_seared_monster_meat"
+  ],
+  "result": {
+    "id": "kaleidoscope_cookery:hercules_ham_bat"
+  }
+}
