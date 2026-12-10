@@ -41,9 +41,9 @@ import java.util.Optional;
 public class RecipeBinderItem extends Item {
     public static final ResourceLocation RECIPE_BINDER_STATE_PROPERTY =
             ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "recipe_binder_state");
-    public static final int NORMAL = 0;
-    public static final int OPEN = 1;
-    public static final int SELECTED = 2;
+    public static final float NORMAL = 0.0F;
+    public static final float SELECTED = 0.5F;
+    public static final float OPEN = 1.0F;
 
     private static final int MAX_SIZE = 32;
 
@@ -51,6 +51,7 @@ public class RecipeBinderItem extends Item {
         super(new Item.Properties().stacksTo(1));
     }
 
+    @SuppressWarnings("unused")
     @Environment(EnvType.CLIENT)
     public static float getTexture(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity entity, int seed) {
         if (RecipeBinderOverlay.isOpenFor(stack, entity)) {
