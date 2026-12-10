@@ -21,7 +21,6 @@ public final class ModRRVFluidItems {
         }
 
         Item item = new FluidItem(
-                Blocks.AIR,
                 new FluidItem.FluidItemProperties()
                         .fluid(BuiltInRegistries.FLUID.getValue(ModFluids.MILK_ID))
                         .setItemId(itemId)
