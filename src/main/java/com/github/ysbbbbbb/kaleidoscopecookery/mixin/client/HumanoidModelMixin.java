@@ -18,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+@SuppressWarnings("DuplicatedCode")
 @Environment(EnvType.CLIENT)
 @Mixin(HumanoidModel.class)
 public abstract class HumanoidModelMixin<T extends LivingEntity> extends AgeableListModel<T> {
@@ -34,9 +35,22 @@ public abstract class HumanoidModelMixin<T extends LivingEntity> extends Ageable
     public void kaleidoscopeCookery$poseRightArm(T livingEntity, CallbackInfo ci) {
         boolean bl3 = livingEntity.getMainArm() == HumanoidArm.RIGHT;
         if (livingEntity instanceof AbstractClientPlayer player) {
-            if (!player.getItemInHand(bl3 ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND).isEmpty() && player.getItemInHand(bl3 ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND).getItem() instanceof LiftBlockItem) {
-                rightArm.xRot = -Mth.PI;
-                rightArm.zRot = -Mth.PI * 0.025f;
+            if (!player.getItemInHand(bl3 ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND).isEmpty()
+                    && player.getItemInHand(bl3 ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND).getItem()
+                    instanceof LiftBlockItem lift) {
+                switch (lift.getDisplayType()) {
+                    case LIFT_POSE -> {
+                        rightArm.xRot = -Mth.PI;
+                        rightArm.zRot = -Mth.PI * 0.025f;
+                    }
+                    case TWO_HANDS_LIFT_POSE -> {
+                        rightArm.xRot = -Mth.PI * 0.75f;
+                        rightArm.zRot = Mth.PI * 0.125f;
+                        leftArm.xRot = -Mth.PI * 0.75f;
+                        leftArm.zRot = -Mth.PI * 0.125f;
+                    }
+                    default -> {/*DO Nothing*/}
+                }
                 ci.cancel();
             }
         }
@@ -46,9 +60,22 @@ public abstract class HumanoidModelMixin<T extends LivingEntity> extends Ageable
     public void kaleidoscopeCookery$poseLeftArm(T livingEntity, CallbackInfo ci) {
         boolean bl3 = livingEntity.getMainArm() == HumanoidArm.LEFT;
         if (livingEntity instanceof AbstractClientPlayer player) {
-            if (!player.getItemInHand(bl3 ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND).isEmpty() && player.getItemInHand(bl3 ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND).getItem() instanceof LiftBlockItem) {
-                leftArm.xRot = -Mth.PI * 0.5f;
-                leftArm.zRot = Mth.PI * 0.025f;
+            if (!player.getItemInHand(bl3 ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND).isEmpty()
+                    && player.getItemInHand(bl3 ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND).getItem()
+                    instanceof LiftBlockItem lift) {
+                switch (lift.getDisplayType()) {
+                    case LIFT_POSE -> {
+                        leftArm.xRot = -Mth.PI * 0.5f;
+                        leftArm.zRot = Mth.PI * 0.025f;
+                    }
+                    case TWO_HANDS_LIFT_POSE -> {
+                        rightArm.xRot = -Mth.PI * 0.75f;
+                        rightArm.zRot = Mth.PI * 0.125f;
+                        leftArm.xRot = -Mth.PI * 0.75f;
+                        leftArm.zRot = -Mth.PI * 0.125f;
+                    }
+                    default -> {/*DO Nothing*/}
+                }
                 ci.cancel();
             }
         }

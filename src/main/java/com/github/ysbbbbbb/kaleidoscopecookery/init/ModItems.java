@@ -239,7 +239,8 @@ public final class ModItems {
     public static final Item COOKED_MEATBALL = new Item(new Item.Properties().food(ModFoods.COOKED_MEATBALL));
 
     // 特殊
-    public static final Item COLD_CUT_HAM_SLICES = new LiftBlockItem(ModBlocks.COLD_CUT_HAM_SLICES, "cold_cut_ham_slices");
+    public static final Item COLD_CUT_HAM_SLICES = new LiftBlockItem(LiftBlockItem.AnimDisplayType.LIFT_POSE, ModBlocks.COLD_CUT_HAM_SLICES, "cold_cut_ham_slices");
+    public static final Item HERCULES_HAM_BAT = new HerculesHamBatItem(ModBlocks.HERCULES_HAM_BAT, "hercules_ham_bat");
 
     public static void registerItems() {
         // 厨具
@@ -469,6 +470,7 @@ public final class ModItems {
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "empty_cup"), EMPTY_CUP);
 
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "cold_cut_ham_slices"), COLD_CUT_HAM_SLICES);
+        Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "hercules_ham_bat"), HERCULES_HAM_BAT);
     }
 }
 

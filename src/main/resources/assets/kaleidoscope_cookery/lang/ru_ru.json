@@ -42,6 +42,10 @@
   "tooltip.kaleidoscope_cookery.transmutation_lunch_bag.line3": "Еда расходуется до полного насыщения.",
   "block.kaleidoscope_cookery.shelf_mushroom_pot_soup": "Суп с грибами в горшочке",
   "tooltip.kaleidoscope_cookery.shelf_mushroom_pot_soup.maxim": "Вкус осени.",
+  "block.kaleidoscope_cookery.hercules_ham_bat": "Геркулесова окорок-бита",
+  "block.kaleidoscope_cookery.pan_seared_monster_meat": "Обжаренное мясо монстра",
+  "tooltip.kaleidoscope_cookery.hercules_ham_bat": "Смехотворно тяжёлая окорок-бита из Края с колоссальным отбрасыванием ценой огромного расхода голода.",
+  "tooltip.kaleidoscope_cookery.pan_seared_monster_meat.maxim": "Обжаренное мясо монстра со странным ароматом Края.",
 
 
   "jei.kaleidoscope_cookery.bamboo_tray.drying": "Сухой (солнечный день): %ss",

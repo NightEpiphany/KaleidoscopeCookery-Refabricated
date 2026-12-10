@@ -42,6 +42,10 @@
   "tooltip.kaleidoscope_cookery.transmutation_lunch_bag.line3": "Consumes food until your hunger is full.",
   "block.kaleidoscope_cookery.shelf_mushroom_pot_soup": "Shelf Mushroom Pot Soup",
   "tooltip.kaleidoscope_cookery.shelf_mushroom_pot_soup.maxim": "Taste of autumn.",
+  "block.kaleidoscope_cookery.hercules_ham_bat": "Hercules Ham Bat",
+  "block.kaleidoscope_cookery.pan_seared_monster_meat": "Pan-Seared Monster Meat",
+  "tooltip.kaleidoscope_cookery.hercules_ham_bat": "A ridiculously heavy End ham bat with tremendous knockback at a steep hunger cost.",
+  "tooltip.kaleidoscope_cookery.pan_seared_monster_meat.maxim": "Pan-seared monster meat with a strange End aroma.",
 
 
   "jei.kaleidoscope_cookery.bamboo_tray.drying": "Dry (clear sky): %ss",
