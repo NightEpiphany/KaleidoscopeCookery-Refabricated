@@ -39,6 +39,13 @@ public class LiftBlockItem extends WithTooltipsBlockItem {
         this.displayType = AnimDisplayType.NONE;
     }
 
+    // 仅用于旧版附属适配性兼容
+    @Deprecated
+    public LiftBlockItem(Block block, Properties properties, String name) {
+        super(block, properties, name);
+        this.displayType = AnimDisplayType.NONE;
+    }
+
     @Override
     public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, List<Component> tooltip, @NonNull TooltipFlag flag) {
         tooltip.add(Component.translatable(getKey()).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
