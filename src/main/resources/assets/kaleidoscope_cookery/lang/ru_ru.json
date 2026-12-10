@@ -46,6 +46,13 @@
   "block.kaleidoscope_cookery.pan_seared_monster_meat": "Обжаренное мясо монстра",
   "tooltip.kaleidoscope_cookery.hercules_ham_bat": "Смехотворно тяжёлая окорок-бита из Края с колоссальным отбрасыванием ценой огромного расхода голода.",
   "tooltip.kaleidoscope_cookery.pan_seared_monster_meat.maxim": "Обжаренное мясо монстра со странным ароматом Края.",
+  "item.kaleidoscope_cookery.recipe_binder": "Папка рецептов",
+  "tooltip.kaleidoscope_cookery.recipe_binder": "ЛКМ — открыть, прокрутка — сменить рецепт, ЛКМ снова — выбрать",
+  "tooltip.kaleidoscope_cookery.recipe_binder.selected": "Выбрано: %s",
+  "tooltip.kaleidoscope_cookery.recipe_binder.empty": "Рецепт: Нет записей",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.open": "Папка рецептов открывается",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.flip": "Страница рецепта переворачивается",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.close": "Папка рецептов закрывается",
 
 
   "jei.kaleidoscope_cookery.bamboo_tray.drying": "Сухой (солнечный день): %ss",

@@ -1,6 +1,13 @@
 {
   "modmenu.nameTranslation.kaleidoscope_cookery": "Kaleidoskop Kookuriez Refabrikated",
   "modmenu.descriptionTranslation.kaleidoscope_cookery": "Kook all kinda yummy nomz!",
+  "item.kaleidoscope_cookery.recipe_binder": "Recipe list",
+  "tooltip.kaleidoscope_cookery.recipe_binder": "To complicate for a kittten!",
+  "tooltip.kaleidoscope_cookery.recipe_binder.selected": "Picked: %s",
+  "tooltip.kaleidoscope_cookery.recipe_binder.empty": "Recipe: empty",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.open": "Kaa~",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.flip": "Shooowa~",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.close": "Kuu~",
   "block.kaleidoscope_cookery.hercules_ham_bat": "Big monster leg",
   "block.kaleidoscope_cookery.pan_seared_monster_meat": "Hard to chew meat",
   "tooltip.kaleidoscope_cookery.hercules_ham_bat": "Sooooooooooooooo BIG",

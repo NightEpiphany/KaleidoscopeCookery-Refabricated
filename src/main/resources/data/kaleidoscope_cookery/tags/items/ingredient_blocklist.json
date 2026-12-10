@@ -34,6 +34,7 @@
     "minecraft:bowl",
     "minecraft:glass_bottle",
     "kaleidoscope_cookery:recipe_item",
+    "kaleidoscope_cookery:recipe_binder",
     { "id": "kaleidoscope_tavern:empty_bottle", "required":  false }
   ]
 }

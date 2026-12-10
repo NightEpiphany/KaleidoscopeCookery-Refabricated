@@ -70,6 +70,7 @@ public final class ModItems {
     public static final Item FRUIT_BASKET = new FruitBasketItem();
     public static final Item SCARECROW = new ScarecrowItem();
     public static final Item RECIPE_ITEM = new RecipeItem();
+    public static final Item RECIPE_BINDER = new RecipeBinderItem();
     public static final Item TRANSMUTATION_LUNCH_BAG = new TransmutationLunchBagItem();
 
     // 工具
@@ -278,6 +279,7 @@ public final class ModItems {
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "fruit_basket"), FRUIT_BASKET);
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "scarecrow"), SCARECROW);
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "recipe_item"), RECIPE_ITEM);
+        Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "recipe_binder"), RECIPE_BINDER);
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "transmutation_lunch_bag"), TRANSMUTATION_LUNCH_BAG);
 
         // 工具

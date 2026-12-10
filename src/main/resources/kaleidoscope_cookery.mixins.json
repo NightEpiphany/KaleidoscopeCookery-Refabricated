@@ -30,7 +30,9 @@
     "client.ItemRendererMixin",
     "client.LeftClickMixin",
     "client.ModelBakeryMixin",
-    "client.PlayerRendererMixin"
+    "client.PlayerRendererMixin",
+    "client.RecipeBinderInputMixin",
+    "client.RecipeBinderMouseInputMixin"
   ],
   "injectors": {
     "defaultRequire": 1

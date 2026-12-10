@@ -16,6 +16,9 @@ public final class ModSounds {
     public static final SoundEvent ITEM_DOUGH_TRANSFORM = SoundEvent.createFixedRangeEvent(new ResourceLocation(KaleidoscopeCookery.MOD_ID, "item.dough_transform"), 16.0F);
     public static final SoundEvent TRASH_CAN = SoundEvent.createFixedRangeEvent(new ResourceLocation(KaleidoscopeCookery.MOD_ID, "block.trash_can"), 16.0F);
     public static final SoundEvent BLOCK_KITCHEN_SHELF = SoundEvent.createFixedRangeEvent(new ResourceLocation(KaleidoscopeCookery.MOD_ID, "block.kitchen_shelf"), 16.0F);
+    public static final SoundEvent ITEM_RECIPE_BINDER_OPEN = SoundEvent.createFixedRangeEvent(new ResourceLocation(KaleidoscopeCookery.MOD_ID, "item.recipe_binder.open"), 16.0F);
+    public static final SoundEvent ITEM_RECIPE_BINDER_FLIP = SoundEvent.createFixedRangeEvent(new ResourceLocation(KaleidoscopeCookery.MOD_ID, "item.recipe_binder.flip"), 16.0F);
+    public static final SoundEvent ITEM_RECIPE_BINDER_CLOSE = SoundEvent.createFixedRangeEvent(new ResourceLocation(KaleidoscopeCookery.MOD_ID, "item.recipe_binder.close"), 16.0F);
 
     public static void registerSounds() {
         Registry.register(BuiltInRegistries.SOUND_EVENT, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "block.stockpot"), BLOCK_STOCKPOT);
@@ -26,5 +29,8 @@ public final class ModSounds {
         Registry.register(BuiltInRegistries.SOUND_EVENT, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "item.dough_transform"), ITEM_DOUGH_TRANSFORM);
         Registry.register(BuiltInRegistries.SOUND_EVENT, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "block.trash_can"), TRASH_CAN);
         Registry.register(BuiltInRegistries.SOUND_EVENT, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "block.kitchen_shelf"), BLOCK_KITCHEN_SHELF);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "item.recipe_binder.open"), ITEM_RECIPE_BINDER_OPEN);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "item.recipe_binder.flip"), ITEM_RECIPE_BINDER_FLIP);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "item.recipe_binder.close"), ITEM_RECIPE_BINDER_CLOSE);
     }
 }

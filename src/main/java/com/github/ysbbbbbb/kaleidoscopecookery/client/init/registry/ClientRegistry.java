@@ -3,10 +3,12 @@ package com.github.ysbbbbbb.kaleidoscopecookery.client.init.registry;
 import com.github.ysbbbbbb.kaleidoscopecookery.api.event.client.RenderPlayerEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.api.event.client.ViewportEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.FlatulenceEvent;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.event.RecipeBinderClientEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.PotOverlayEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.TipOverlayEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.TrashcanOverlayEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.gui.overlay.KitchenShelfOverlay;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.gui.overlay.RecipeBinderOverlay;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.gui.overlay.SteamerOverlay;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.gui.overlay.TeapotOverlay;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.init.*;
@@ -77,6 +79,7 @@ public final class ClientRegistry {
         ItemProperties.register(ModItems.STOCKPOT_LID, StockpotLidItem.USING_PROPERTY, StockpotLidItem::getTexture);
         ItemProperties.register(ModItems.STEAMER, SteamerItem.HAS_ITEMS, SteamerItem::getTexture);
         ItemProperties.register(ModItems.RECIPE_ITEM, RecipeItem.HAS_RECIPE_PROPERTY, RecipeItem::getTexture);
+        ItemProperties.register(ModItems.RECIPE_BINDER, RecipeBinderItem.RECIPE_BINDER_STATE_PROPERTY, RecipeBinderItem::getTexture);
         ItemProperties.register(ModItems.OIL_POT, OilPotItem.HAS_OIL_PROPERTY, OilPotItem::getTexture);
         ItemProperties.register(ModItems.RAW_DOUGH, RawDoughItem.PULL_PROPERTY, RawDoughItem::getTexture);
         ItemProperties.register(ModItems.TRANSMUTATION_LUNCH_BAG, TransmutationLunchBagItem.HAS_ITEMS_PROPERTY, TransmutationLunchBagItem::getTexture);
@@ -90,6 +93,8 @@ public final class ClientRegistry {
         TeapotOverlay.register();
         SteamerOverlay.register();
         KitchenShelfOverlay.register();
+        RecipeBinderOverlay.register();
+        RecipeBinderClientEvent.register();
         RenderPlayerEvent.register();
         ViewportEvent.register();
     }
