@@ -24,9 +24,6 @@ import static com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery.MOD_ID
 @Environment(EnvType.CLIENT)
 @Mixin(ModelBakery.class)
 public abstract class ModelBakeryMixin {
-
-    @Unique
-    private static final ModelResourceLocation DRAGON_BREATH = new ModelResourceLocation(new ResourceLocation(KaleidoscopeCookery.MOD_ID, "dragon_breath"), "inventory");
     @Unique
     private static final ModelResourceLocation HERCULES_HAM_BAT_GUI = gui("hercules_ham_bat");
     @Unique
@@ -49,7 +46,6 @@ public abstract class ModelBakeryMixin {
 
     @Inject(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/resources/model/ModelBakery;loadTopLevel(Lnet/minecraft/client/resources/model/ModelResourceLocation;)V", shift = At.Shift.AFTER, ordinal = 3))
     private void kaleidoscopeCookery$loadSpecialItemModelAndDependencies(BlockColors blockColors, ProfilerFiller profilerFiller, Map<ResourceLocation, BlockModel> modelResources, Map<ResourceLocation, List<ModelBakery.LoadedJson>> blockStateResources, CallbackInfo ci) {
-        this.loadTopLevel(DRAGON_BREATH);
         this.loadTopLevel(HERCULES_HAM_BAT_GUI);
         this.loadTopLevel(COLD_CUT_HAM_SLICES_GUI);
         this.loadTopLevel(TEAPOT_GUI);

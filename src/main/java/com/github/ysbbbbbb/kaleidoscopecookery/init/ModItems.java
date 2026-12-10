@@ -14,6 +14,7 @@ import net.minecraft.world.item.*;
 
 public final class ModItems {
     // 显示用
+    public static final Item VIS_DRAGON_BREATH = new Item(new Item.Properties());
     public static final Item VIS_HONEY = new Item(new Item.Properties());
     public static final Item VIS_EGG = new Item(new Item.Properties());
     public static final Item VIS_TOMATO_SAUCE = new Item(new Item.Properties());
@@ -449,6 +450,7 @@ public final class ModItems {
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "cooked_meatball"), COOKED_MEATBALL);
 
         // 可见物品
+        Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "dragon_breath"), VIS_DRAGON_BREATH);
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "honey"), VIS_HONEY);
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "egg"), VIS_EGG);
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(KaleidoscopeCookery.MOD_ID, "tomato_sauce_spray"), VIS_TOMATO_SAUCE);
