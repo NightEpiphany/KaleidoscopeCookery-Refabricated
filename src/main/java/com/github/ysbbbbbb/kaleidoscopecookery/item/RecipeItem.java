@@ -83,7 +83,7 @@ public class RecipeItem extends WithTooltipsBlockItem {
 
     @Nullable
     public static RecipeRecord getRecipe(ItemStack stack) {
-        if (stack.isEmpty() || !(stack.getItem() instanceof RecipeItem)) {
+        if (stack.isEmpty()) {
             return null;
         }
         return stack.get(ModDataComponents.RECIPE_RECORD);
@@ -133,23 +133,38 @@ public class RecipeItem extends WithTooltipsBlockItem {
     public @NotNull InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         ItemStack itemInHand = context.getItemInHand();
+        if (hasRecipe(itemInHand)) {
+            return useRecipeOn(context, itemInHand);
+        }
         BlockEntity blockEntity = level.getBlockEntity(context.getClickedPos());
         Player player = context.getPlayer();
         if (blockEntity == null || player == null) {
             return super.useOn(context);
         }
-        if (hasRecipe(itemInHand)) {
-            if (blockEntity instanceof KitchenShelfBlockEntity shelf) {
-                RecipeRecord record = getRecipe(itemInHand);
-                return record != null && shelf.dispenseMatching(record.input(), player.isSecondaryUseActive())
-                        ? InteractionResult.sidedSuccess(level.isClientSide) : InteractionResult.PASS;
-            }
-            return this.onPutRecipe(blockEntity, player, itemInHand);
-        }
         return this.onRecordRecipe(level, player, blockEntity, level.getRecipeManager(), itemInHand);
     }
 
-    private InteractionResult onPutRecipe(BlockEntity blockEntity, Player player, ItemStack itemInHand) {
+    public static InteractionResult useRecipeOn(UseOnContext context, ItemStack recipeStack) {
+        if (!hasRecipe(recipeStack)) {
+            return InteractionResult.PASS;
+        }
+
+        Level level = context.getLevel();
+        BlockEntity blockEntity = level.getBlockEntity(context.getClickedPos());
+        if (blockEntity instanceof KitchenShelfBlockEntity shelf) {
+            RecipeRecord record = getRecipe(recipeStack);
+            return record != null && shelf.dispenseMatching(record.input(), context.isSecondaryUseActive())
+                    ? InteractionResult.sidedSuccess(level.isClientSide) : InteractionResult.PASS;
+        }
+
+        Player player = context.getPlayer();
+        if (level.isClientSide || blockEntity == null || player == null) {
+            return InteractionResult.PASS;
+        }
+        return onPutRecipe(blockEntity, player, recipeStack);
+    }
+
+    private static InteractionResult onPutRecipe(BlockEntity blockEntity, Player player, ItemStack itemInHand) {
         RecipeRecord record = getRecipe(itemInHand);
         if (record == null) {
             return InteractionResult.PASS;
@@ -244,7 +259,7 @@ public class RecipeItem extends WithTooltipsBlockItem {
         return InteractionResult.FAIL;
     }
 
-    private InteractionResult handlePutRecipe(Player player, RecipeRecord record, @Nullable BaseRequirement base, Runnable success) {
+    private static InteractionResult handlePutRecipe(Player player, RecipeRecord record, @Nullable BaseRequirement base, Runnable success) {
         if (base != null) {
             int baseSlot = -1;
             var inventory = player.getInventory().items;
@@ -282,7 +297,7 @@ public class RecipeItem extends WithTooltipsBlockItem {
         return InteractionResult.SUCCESS;
     }
 
-    private InteractionResult missingIngredients(Player player, Reference2IntMap<Item> missing) {
+    private static InteractionResult missingIngredients(Player player, Reference2IntMap<Item> missing) {
         MutableComponent component = Component.translatable("tooltip.kaleidoscope_cookery.recipe_item.missing");
         for (Item item : missing.keySet()) {
             component.append(CommonComponents.SPACE).append(item.getDefaultInstance().getHoverName())

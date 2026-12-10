@@ -46,6 +46,13 @@
   "block.kaleidoscope_cookery.pan_seared_monster_meat": "怪物肉のソテー",
   "tooltip.kaleidoscope_cookery.hercules_ham_bat": "信じられないほど重いエンドのハムバット。莫大なノックバックを持つが、空腹度の消費が激しい。",
   "tooltip.kaleidoscope_cookery.pan_seared_monster_meat.maxim": "奇妙なエンドの香りがする怪物肉のソテー。",
+  "item.kaleidoscope_cookery.recipe_binder": "レシピバインダー",
+  "tooltip.kaleidoscope_cookery.recipe_binder": "左クリックで開く、スクロールでレシピを切り替え、もう一度左クリックで選択",
+  "tooltip.kaleidoscope_cookery.recipe_binder.selected": "選択中：%s",
+  "tooltip.kaleidoscope_cookery.recipe_binder.empty": "レシピ：記録なし",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.open": "レシピバインダーが開く",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.flip": "レシピをめくる",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.close": "レシピバインダーが閉じる",
 
 
   "jei.kaleidoscope_cookery.bamboo_tray.drying": "乾いた （晴れ）: %ss",

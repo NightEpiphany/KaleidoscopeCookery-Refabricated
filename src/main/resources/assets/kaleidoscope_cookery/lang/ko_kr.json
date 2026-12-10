@@ -46,6 +46,13 @@
   "block.kaleidoscope_cookery.pan_seared_monster_meat": "구운 몬스터 고기",
   "tooltip.kaleidoscope_cookery.hercules_ham_bat": "터무니없이 무거운 엔드 햄 배트로, 엄청난 밀쳐내기를 가지지만 허기 소모가 매우 크다.",
   "tooltip.kaleidoscope_cookery.pan_seared_monster_meat.maxim": "기묘한 엔드 향이 나는 구운 몬스터 고기.",
+  "item.kaleidoscope_cookery.recipe_binder": "레시피 바인더",
+  "tooltip.kaleidoscope_cookery.recipe_binder": "좌클릭으로 열기, 스크롤로 레시피 전환, 다시 좌클릭으로 선택",
+  "tooltip.kaleidoscope_cookery.recipe_binder.selected": "선택됨: %s",
+  "tooltip.kaleidoscope_cookery.recipe_binder.empty": "레시피: 기록 없음",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.open": "레시피 바인더 열림",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.flip": "레시피 넘김",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.close": "레시피 바인더 닫힘",
 
 
   "jei.kaleidoscope_cookery.bamboo_tray.drying": "건조한 (맑아): %ss",

@@ -2,6 +2,7 @@ package com.github.ysbbbbbb.kaleidoscopecookery.init;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.FruitBasketItem;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.RecipeBinderItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.RecipeItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.TransmutationLunchBagItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.Quality;
@@ -47,6 +48,24 @@ public final class ModDataComponents {
             DataComponentType.<RecipeItem.RecipeRecord>builder()
                     .persistent(RecipeItem.RecipeRecord.CODEC)
                     .networkSynchronized(RecipeItem.RecipeRecord.STREAM_CODEC)
+                    .build()
+    );
+
+    public static final DataComponentType<RecipeBinderItem.ItemContainer> RECIPE_BINDER_ITEMS = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "recipe_binder_items"),
+            DataComponentType.<RecipeBinderItem.ItemContainer>builder()
+                    .persistent(RecipeBinderItem.ItemContainer.CODEC)
+                    .networkSynchronized(RecipeBinderItem.ItemContainer.STREAM_CODEC)
+                    .build()
+    );
+
+    public static final DataComponentType<Integer> RECIPE_BINDER_SELECTED = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "recipe_binder_selected"),
+            DataComponentType.<Integer>builder()
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT)
                     .build()
     );
 
