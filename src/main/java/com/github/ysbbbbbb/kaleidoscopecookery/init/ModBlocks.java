@@ -5,8 +5,8 @@ import com.github.ysbbbbbb.kaleidoscopecookery.block.crop.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.decoration.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.drink.EmptyCupBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.drink.ClayPotMilkTeaBlock;
-import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteThreeByThreeBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.food.special.ColdCutHamSlicesBlock;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.food.special.HerculesHamBatBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.misc.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.*;
@@ -108,7 +108,7 @@ public final class ModBlocks {
     public static final Block COLD_CUT_HAM_SLICES = new ColdCutHamSlicesBlock(
             ModFoods.COLD_CUT_HAM_SLICES_BLOCK, 8, null);
 
-    public static final Block HERCULES_HAM_BAT = new FoodBiteThreeByThreeBlock(
+    public static final Block HERCULES_HAM_BAT = new HerculesHamBatBlock(
             ModFoods.HERCULES_HAM_BAT_BLOCK, 8, null);
 
     // Candied skewers
