@@ -21,6 +21,7 @@ public final class ModRecipes {
     public static final RecipeSerializer<MillstoneRecipe> MILLSTONE_SERIALIZER = new MillstoneRecipeSerializer();
     public static final RecipeSerializer<TeapotRecipe> TEAPOT_SERIALIZER = new TeapotRecipeSerializer();
     public static final RecipeSerializer<RiceBowlRecipe> RICE_BOWL_SERIALIZER = new RiceBowlRecipeSerializer();
+    public static final RecipeSerializer<ShapelessRemainderRecipe> SHAPELESS_REMAINDER_SERIALIZER = new ShapelessRemainderRecipeSerializer();
 
     public static final RecipeType<BambooTrayRecipe> BAMBOO_TRAY_RECIPE = simple(ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "bamboo_tray"));
     public static final RecipeType<PotRecipe> POT_RECIPE = simple(ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "pot"));
@@ -43,6 +44,7 @@ public final class ModRecipes {
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "millstone"), MILLSTONE_SERIALIZER);
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "teapot"), TEAPOT_SERIALIZER);
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "rice_bowl"), RICE_BOWL_SERIALIZER);
+        Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "shapeless_remainder"), SHAPELESS_REMAINDER_SERIALIZER);
 
         Registry.register(BuiltInRegistries.RECIPE_TYPE, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "bamboo_tray"), BAMBOO_TRAY_RECIPE);
         Registry.register(BuiltInRegistries.RECIPE_TYPE, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "pot"), POT_RECIPE);

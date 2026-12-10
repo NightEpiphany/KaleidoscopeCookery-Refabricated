@@ -10,17 +10,40 @@ import net.minecraft.world.level.block.Block;
 import java.util.List;
 
 public class LiftBlockItem extends WithTooltipsBlockItem {
+
+    private final AnimDisplayType displayType;
+
     @SuppressWarnings("unused")
-    public LiftBlockItem(Block block, Properties properties, String name) {
+    public LiftBlockItem(AnimDisplayType displayType, Block block, Properties properties, String name) {
         super(block, properties, name);
+        this.displayType = displayType;
     }
 
+    public LiftBlockItem(AnimDisplayType displayType, Block block, String name) {
+        super(block, name);
+        this.displayType = displayType;
+    }
+
+    // 仅用于旧版附属适配性兼容
+    @Deprecated
     public LiftBlockItem(Block block, String name) {
         super(block, name);
+        this.displayType = AnimDisplayType.NONE;
     }
+
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable(getKey()).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+    }
+
+    public AnimDisplayType getDisplayType() {
+        return displayType;
+    }
+
+    public enum AnimDisplayType {
+        LIFT_POSE,
+        TWO_HANDS_LIFT_POSE,
+        NONE
     }
 }

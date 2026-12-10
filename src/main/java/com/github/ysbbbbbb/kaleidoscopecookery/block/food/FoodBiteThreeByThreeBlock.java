@@ -1,7 +1,7 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.block.food;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.NinePart;
-import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.food.FoodBiteThreeByThreeBlockEntity;
+import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.food.special.ColdCutHamSlicesBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.FoodBiteAnimateTicks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,8 +16,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -38,7 +36,7 @@ import java.util.List;
 /**
  * 特殊的方块类食物，占地 3x3
  */
-public class FoodBiteThreeByThreeBlock extends FoodBiteBlock implements EntityBlock {
+public class FoodBiteThreeByThreeBlock extends FoodBiteBlock {
     public static final EnumProperty<NinePart> PART = EnumProperty.create("part", NinePart.class);
 
     // 是一个 40x40x2 的形状
@@ -70,14 +68,13 @@ public class FoodBiteThreeByThreeBlock extends FoodBiteBlock implements EntityBl
         );
     }
 
-    private static void handleRemove(Level world, BlockPos pos, BlockState state, @Nullable Player player) {
+    private void handleRemove(Level world, BlockPos pos, BlockState state, @Nullable Player player) {
         if (world.isClientSide) {
             return;
         }
         NinePart part = state.getValue(PART);
         BlockPos centerPos = pos.subtract(new Vec3i(part.getPosX(), 0, part.getPosY()));
-        BlockEntity te = world.getBlockEntity(centerPos);
-        if (!(te instanceof FoodBiteThreeByThreeBlockEntity)) {
+        if (!world.getBlockState(centerPos).is(this)) {
             return;
         }
         for (NinePart offsetPart : NinePart.values()) {
@@ -147,6 +144,7 @@ public class FoodBiteThreeByThreeBlock extends FoodBiteBlock implements EntityBl
                 .setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
+    @SuppressWarnings("DuplicatedCode")
     @Override
     public void setPlacedBy(Level worldIn, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(worldIn, pos, state, placer, stack);
@@ -176,20 +174,7 @@ public class FoodBiteThreeByThreeBlock extends FoodBiteBlock implements EntityBl
         builder.add(bites, FACING, QUALITY, PART, WATERLOGGED);
     }
 
-    @Nullable
-    @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        if (state.getValue(PART).isCenter()) {
-            return new FoodBiteThreeByThreeBlockEntity(pos, state);
-        }
-        return null;
-    }
-
-    @Override
-    public @NotNull RenderShape getRenderShape(BlockState state) {
-        return RenderShape.ENTITYBLOCK_ANIMATED;
-    }
-
+    @SuppressWarnings("DuplicatedCode")
     @Override
     public @NotNull VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
         NinePart value = pState.getValue(PART);

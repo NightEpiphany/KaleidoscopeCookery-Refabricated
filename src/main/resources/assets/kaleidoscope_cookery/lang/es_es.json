@@ -42,6 +42,10 @@
   "tooltip.kaleidoscope_cookery.transmutation_lunch_bag.line3": "Consume comida hasta llenar el hambre.",
   "block.kaleidoscope_cookery.shelf_mushroom_pot_soup": "Sopa de Champiñones de Estante",
   "tooltip.kaleidoscope_cookery.shelf_mushroom_pot_soup.maxim": "Sabor de otoño.",
+  "block.kaleidoscope_cookery.hercules_ham_bat": "Jamón-mazo de Hércules",
+  "block.kaleidoscope_cookery.pan_seared_monster_meat": "Carne de monstruo a la plancha",
+  "tooltip.kaleidoscope_cookery.hercules_ham_bat": "Un jamón-mazo del End ridículamente pesado con un retroceso enorme a cambio de un gran coste de hambre.",
+  "tooltip.kaleidoscope_cookery.pan_seared_monster_meat.maxim": "Carne de monstruo a la plancha con un extraño aroma del End.",
 
 
   "jei.kaleidoscope_cookery.bamboo_tray.drying": "Seco (cielo despejado): %ss",

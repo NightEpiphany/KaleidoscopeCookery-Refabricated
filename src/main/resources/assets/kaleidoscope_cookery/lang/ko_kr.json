@@ -42,6 +42,10 @@
   "tooltip.kaleidoscope_cookery.transmutation_lunch_bag.line3": "허기가 가득 찰 때까지 음식을 먹습니다.",
   "block.kaleidoscope_cookery.shelf_mushroom_pot_soup": "선반 버섯 냄비국",
   "tooltip.kaleidoscope_cookery.shelf_mushroom_pot_soup.maxim": "가을의 맛.",
+  "block.kaleidoscope_cookery.hercules_ham_bat": "헤라클레스 햄 배트",
+  "block.kaleidoscope_cookery.pan_seared_monster_meat": "구운 몬스터 고기",
+  "tooltip.kaleidoscope_cookery.hercules_ham_bat": "터무니없이 무거운 엔드 햄 배트로, 엄청난 밀쳐내기를 가지지만 허기 소모가 매우 크다.",
+  "tooltip.kaleidoscope_cookery.pan_seared_monster_meat.maxim": "기묘한 엔드 향이 나는 구운 몬스터 고기.",
 
 
   "jei.kaleidoscope_cookery.bamboo_tray.drying": "건조한 (맑아): %ss",

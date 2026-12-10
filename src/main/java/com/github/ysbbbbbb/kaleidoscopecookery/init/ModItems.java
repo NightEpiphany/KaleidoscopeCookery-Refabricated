@@ -53,7 +53,8 @@ public final class ModItems {
     public static final Item TRASH_CAN = new WithTooltipsBlockItem(ModBlocks.TRASH_CAN, new Item.Properties(), "trash_can");
 
     // Feast
-    public static final Item COLD_CUT_HAM_SLICES = new LiftBlockItem(ModBlocks.COLD_CUT_HAM_SLICES, "cold_cut_ham_slices");
+    public static final Item COLD_CUT_HAM_SLICES = new LiftBlockItem(LiftBlockItem.AnimDisplayType.LIFT_POSE, ModBlocks.COLD_CUT_HAM_SLICES, "cold_cut_ham_slices");
+    public static final Item HERCULES_HAM_BAT = new HerculesHamBatItem(ModBlocks.HERCULES_HAM_BAT, "hercules_ham_bat");
 
     // Tools
     public static final Item IRON_KITCHEN_KNIFE = new KitchenKnifeItem(KitchenKnifeItem.KnifeTiers.IRON);
@@ -265,6 +266,7 @@ public final class ModItems {
 
         // Feast
         Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "cold_cut_ham_slices"), COLD_CUT_HAM_SLICES);
+        Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "hercules_ham_bat"), HERCULES_HAM_BAT);
 
         // Tools
         Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "iron_kitchen_knife"), IRON_KITCHEN_KNIFE);

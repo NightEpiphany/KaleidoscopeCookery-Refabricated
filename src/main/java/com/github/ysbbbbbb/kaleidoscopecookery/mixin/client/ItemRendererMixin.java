@@ -14,6 +14,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
@@ -38,26 +39,34 @@ public abstract class ItemRendererMixin {
 
         boolean bl = renderMode == ItemDisplayContext.GUI || renderMode == ItemDisplayContext.GROUND || renderMode == ItemDisplayContext.FIXED;
         if (bl) {
-            if (stack.is(ModItems.COLD_CUT_HAM_SLICES)) {
-                return getItemModelShaper().getModelManager().getModel(ModelResourceLocation.inventory(ResourceLocation.fromNamespaceAndPath(MOD_ID, "cold_cut_ham_slices_in_gui")));
-            }
-            if (stack.is(ModItems.TEAPOT)) {
-                return getItemModelShaper().getModelManager().getModel(ModelResourceLocation.inventory(ResourceLocation.fromNamespaceAndPath(MOD_ID, "teapot_in_gui")));
-            }
-            if (stack.is(ModItems.FRUIT_BASKET)) {
-                return getItemModelShaper().getModelManager().getModel(ModelResourceLocation.inventory(ResourceLocation.fromNamespaceAndPath(MOD_ID, "fruit_basket_in_gui")));
-            }
+            if (stack.is(ModItems.HERCULES_HAM_BAT))
+                return getItemModelShaper().getModelManager().getModel(gui("hercules_ham_bat"));
+            if (stack.is(ModItems.COLD_CUT_HAM_SLICES))
+                return getItemModelShaper().getModelManager().getModel(gui("cold_cut_ham_slices"));
+            if (stack.is(ModItems.TEAPOT))
+                return getItemModelShaper().getModelManager().getModel(gui("teapot"));
+            if (stack.is(ModItems.FRUIT_BASKET))
+                return getItemModelShaper().getModelManager().getModel(gui("fruit_basket"));
         } else {
-            if (stack.is(ModItems.COLD_CUT_HAM_SLICES)) {
-                return getItemModelShaper().getModelManager().getModel(ModelResourceLocation.inventory(ResourceLocation.fromNamespaceAndPath(MOD_ID, "cold_cut_ham_slices_block")));
-            }
-            if (stack.is(ModItems.TEAPOT)) {
-                return getItemModelShaper().getModelManager().getModel(ModelResourceLocation.inventory(ResourceLocation.fromNamespaceAndPath(MOD_ID, "teapot_3d")));
-            }
-            if (stack.is(ModItems.FRUIT_BASKET)) {
-                return getItemModelShaper().getModelManager().getModel(ModelResourceLocation.inventory(ResourceLocation.fromNamespaceAndPath(MOD_ID, "fruit_basket_full")));
-            }
+            if (stack.is(ModItems.HERCULES_HAM_BAT))
+                return getItemModelShaper().getModelManager().getModel(handheld("hercules_ham_bat"));
+            if (stack.is(ModItems.COLD_CUT_HAM_SLICES))
+                return getItemModelShaper().getModelManager().getModel(handheld("cold_cut_ham_slices"));
+            if (stack.is(ModItems.TEAPOT))
+                return getItemModelShaper().getModelManager().getModel(handheld("teapot"));
+            if (stack.is(ModItems.FRUIT_BASKET))
+                return getItemModelShaper().getModelManager().getModel(handheld("fruit_basket"));
         }
         return model;
+    }
+
+    @Unique
+    private static ModelResourceLocation handheld(String name) {
+        return ModelResourceLocation.inventory(ResourceLocation.fromNamespaceAndPath(MOD_ID, name + "_handheld"));
+    }
+
+    @Unique
+    private static ModelResourceLocation gui(String name) {
+        return ModelResourceLocation.inventory(ResourceLocation.fromNamespaceAndPath(MOD_ID, name + "_gui"));
     }
 }

@@ -45,7 +45,8 @@ public final class ModBlockRenderLayerMap {
                 ModBlocks.CANDIED_APPLE_SKEWER_UPRIGHT,
                 ModBlocks.CANDIED_APPLE_SKEWER_SIDE,
                 ModBlocks.CANDIED_CATERPILLAR_SKEWER_UPRIGHT,
-                ModBlocks.CANDIED_CATERPILLAR_SKEWER_SIDE
+                ModBlocks.CANDIED_CATERPILLAR_SKEWER_SIDE,
+                ModBlocks.HERCULES_HAM_BAT
         );
 
         FoodBiteRegistry.FOOD_DATA_MAP.keySet().forEach(id -> {
