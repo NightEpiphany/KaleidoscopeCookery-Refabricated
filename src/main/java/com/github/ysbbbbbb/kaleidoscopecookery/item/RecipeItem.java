@@ -225,7 +225,38 @@ public class RecipeItem extends WithTooltipsBlockItem {
         return super.useOn(context);
     }
 
-    private InteractionResult onPutRecipe(BlockEntity blockEntity, Player player, ItemStack itemInHand) {
+    public static InteractionResult useRecipeOn(UseOnContext context, ItemStack recipeStack) {
+        if (!hasRecipe(recipeStack)) {
+            return InteractionResult.PASS;
+        }
+
+        Level level = context.getLevel();
+        BlockEntity blockEntity = level.getBlockEntity(context.getClickedPos());
+        if (blockEntity instanceof KitchenShelfBlockEntity shelf) {
+            RecipeRecord record = getRecipe(recipeStack);
+            if (record != null) {
+                if (!level.isClientSide()) {
+                    shelf.dispenseMatching(record.input(), context.isSecondaryUseActive());
+                }
+                return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
+            }
+            return InteractionResult.PASS;
+        }
+
+        Player player = context.getPlayer();
+        if (level.isClientSide()) {
+            return blockEntity instanceof PotBlockEntity || blockEntity instanceof StockpotBlockEntity
+                    || blockEntity instanceof TeapotBlockEntity
+                    ? InteractionResult.SUCCESS
+                    : InteractionResult.PASS;
+        }
+        if (blockEntity == null || player == null) {
+            return InteractionResult.PASS;
+        }
+        return onPutRecipe(blockEntity, player, recipeStack);
+    }
+
+    private static InteractionResult onPutRecipe(BlockEntity blockEntity, Player player, ItemStack itemInHand) {
         RecipeRecord record = getRecipe(itemInHand);
         if (record == null) {
             return InteractionResult.PASS;
@@ -321,7 +352,7 @@ public class RecipeItem extends WithTooltipsBlockItem {
     }
 
     @NotNull
-    private InteractionResult handlePutRecipe(Player player, RecipeRecord record, @Nullable BaseRequirement base, Runnable success) {
+    private static InteractionResult handlePutRecipe(Player player, RecipeRecord record, @Nullable BaseRequirement base, Runnable success) {
         if (base != null) {
             int baseSlot = -1;
             var inventory = player.getInventory().getNonEquipmentItems();
@@ -360,7 +391,7 @@ public class RecipeItem extends WithTooltipsBlockItem {
         return InteractionResult.SUCCESS;
     }
 
-    private InteractionResult missingIngredients(Player player, Reference2IntMap<Item> missing) {
+    private static InteractionResult missingIngredients(Player player, Reference2IntMap<Item> missing) {
         MutableComponent component = Component.translatable("tooltip.kaleidoscope_cookery.recipe_item.missing");
         for (Item item : missing.keySet()) {
             component.append(CommonComponents.SPACE).append(item.getDefaultInstance().getHoverName())

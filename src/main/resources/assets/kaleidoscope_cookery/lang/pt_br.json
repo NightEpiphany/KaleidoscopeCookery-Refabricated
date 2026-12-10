@@ -46,6 +46,13 @@
   "block.kaleidoscope_cookery.pan_seared_monster_meat": "Carne de monstro grelhada",
   "tooltip.kaleidoscope_cookery.hercules_ham_bat": "Um presunto-maça do End ridiculamente pesado, com um recuo enorme ao custo de muita fome.",
   "tooltip.kaleidoscope_cookery.pan_seared_monster_meat.maxim": "Carne de monstro grelhada com um estranho aroma do End.",
+  "item.kaleidoscope_cookery.recipe_binder": "Fichário de receitas",
+  "tooltip.kaleidoscope_cookery.recipe_binder": "Clique esquerdo para abrir, rolagem para trocar de receita, clique esquerdo novamente para selecionar",
+  "tooltip.kaleidoscope_cookery.recipe_binder.selected": "Selecionado: %s",
+  "tooltip.kaleidoscope_cookery.recipe_binder.empty": "Receita: Sem registros",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.open": "Fichário de receitas abre",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.flip": "Página de receita vira",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.close": "Fichário de receitas fecha",
 
 
   "jei.kaleidoscope_cookery.bamboo_tray.drying": "Seco (céu limpo): %ss",

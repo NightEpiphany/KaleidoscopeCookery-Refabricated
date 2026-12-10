@@ -51,6 +51,7 @@ public final class ModCreativeTabs {
                     output.accept(OilPotItem.getFullOilPot());
                     output.accept(ModItems.OIL);
                     output.accept(ModItems.RECIPE_ITEM);
+                    output.accept(ModItems.RECIPE_BINDER);
                     output.accept(ModItems.TRANSMUTATION_LUNCH_BAG);
                     output.accept(ModItems.TEA_BANNER);
                     // 原材料

@@ -46,6 +46,13 @@
   "block.kaleidoscope_cookery.pan_seared_monster_meat": "Pan-Seared Monster Meat",
   "tooltip.kaleidoscope_cookery.hercules_ham_bat": "A ridiculously heavy End ham bat with tremendous knockback at a steep hunger cost.",
   "tooltip.kaleidoscope_cookery.pan_seared_monster_meat.maxim": "Pan-seared monster meat with a strange End aroma.",
+  "item.kaleidoscope_cookery.recipe_binder": "Recipe Binder",
+  "tooltip.kaleidoscope_cookery.recipe_binder": "Left-click to open, scroll to switch recipes, left-click again to select",
+  "tooltip.kaleidoscope_cookery.recipe_binder.selected": "Selected: %s",
+  "tooltip.kaleidoscope_cookery.recipe_binder.empty": "Recipe: No records",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.open": "Recipe Binder Opens",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.flip": "Recipe Flips",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.close": "Recipe Binder Closes",
 
 
   "jei.kaleidoscope_cookery.bamboo_tray.drying": "Dry (clear sky): %ss",
