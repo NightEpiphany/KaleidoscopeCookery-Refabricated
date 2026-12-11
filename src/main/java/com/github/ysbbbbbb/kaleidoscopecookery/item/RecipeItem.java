@@ -60,6 +60,7 @@ import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.function.IntPredicate;
 import java.util.function.Predicate;
@@ -466,6 +467,41 @@ public class RecipeItem extends WithTooltipsBlockItem {
                 return soupBase == null ? ItemStack.EMPTY : soupBase.getDisplayStack();
             }
             return type.equals(TEAPOT) ? TeaFluidHelper.getFilledContainer(base) : ItemStack.EMPTY;
+        }
+
+        @SuppressWarnings("deprecation")
+        @Override
+        public boolean equals(Object other) {
+            if (this == other) {
+                return true;
+            }
+            if (!(other instanceof RecipeRecord(
+                    List<ItemStack> input1, ItemStack output1, ResourceLocation type1, boolean recipe,
+                    ResourceLocation base1
+            ))) {
+                return false;
+            }
+            return ItemStack.listMatches(input, input1)
+                    && ItemStack.matches(output, output1)
+                    && type.equals(type1)
+                    && flexRecipe == recipe
+                    && base.equals(base1);
+        }
+
+        @Override
+        public int hashCode() {
+            int result = Objects.hash(type, flexRecipe, base);
+            for (ItemStack stack : input) {
+                result = 31 * result + hashStack(stack);
+            }
+            return 31 * result + hashStack(output);
+        }
+
+        private static int hashStack(ItemStack stack) {
+            if (stack.isEmpty()) {
+                return 0;
+            }
+            return 31 * ItemStack.hashItemAndComponents(stack) + stack.getCount();
         }
 
         public static final Codec<RecipeRecord> CODEC = RecordCodecBuilder.create(instance -> instance.group(

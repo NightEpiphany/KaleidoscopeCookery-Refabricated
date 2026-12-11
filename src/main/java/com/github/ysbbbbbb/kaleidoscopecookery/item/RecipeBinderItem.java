@@ -5,7 +5,6 @@ import com.github.ysbbbbbb.kaleidoscopecookery.client.gui.overlay.RecipeBinderOv
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModDataComponents;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.inventory.tooltip.RecipeBinderTooltip;
-import com.github.ysbbbbbb.kaleidoscopecookery.util.ItemUtils;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.neo.ItemStackHandler;
 import com.mojang.serialization.Codec;
 import net.fabricmc.api.EnvType;
@@ -37,6 +36,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
 
 public class RecipeBinderItem extends Item {
     public static final ResourceLocation RECIPE_BINDER_STATE_PROPERTY =
@@ -136,10 +136,9 @@ public class RecipeBinderItem extends Item {
         }
         ItemStack clicked = slot.getItem();
         if (clicked.isEmpty()) {
-            removeOne(binder).ifPresent(stack -> {
+            if (removeOne(binder, stack -> slot.safeInsert(stack).isEmpty())) {
                 playRemoveOneSound(player);
-                add(binder, slot.safeInsert(stack));
-            });
+            }
         } else if (clicked.getItem().canFitInsideContainerItems() && canAdd(clicked)) {
             int insertCount = add(binder, clicked, true);
             if (insertCount > 0) {
@@ -160,10 +159,9 @@ public class RecipeBinderItem extends Item {
             return false;
         }
         if (other.isEmpty()) {
-            removeOne(binder).ifPresent(stack -> {
+            if (removeOne(binder, access::set)) {
                 playRemoveOneSound(player);
-                access.set(stack);
-            });
+            }
         } else {
             int added = add(binder, other);
             if (added > 0) {
@@ -178,19 +176,23 @@ public class RecipeBinderItem extends Item {
         return !recipe.isEmpty() && recipe.is(ModItems.RECIPE_ITEM) && RecipeItem.hasRecipe(recipe);
     }
 
-    private static Optional<ItemStack> removeOne(ItemStack binder) {
+    private static boolean removeOne(ItemStack binder, Predicate<ItemStack> transfer) {
         if (!hasRecipes(binder)) {
-            return Optional.empty();
+            return false;
         }
         ItemStackHandler items = getRecipes(binder);
-        for (int i = 0; i < items.getSlots(); i++) {
-            ItemStack extracted = items.extractItem(i, items.getSlotLimit(i), false);
-            if (!extracted.isEmpty()) {
-                setRecipes(binder, items);
-                return Optional.of(extracted);
+        for (int slot = 0; slot < items.getSlots(); slot++) {
+            ItemStack extracted = items.extractItem(slot, 1, false);
+            if (extracted.isEmpty()) {
+                continue;
             }
+            if (!transfer.test(extracted)) {
+                return false;
+            }
+            setRecipes(binder, items);
+            return true;
         }
-        return Optional.empty();
+        return false;
     }
 
     private static int add(ItemStack binder, ItemStack recipe) {
@@ -201,14 +203,24 @@ public class RecipeBinderItem extends Item {
         if (recipe.isEmpty() || !recipe.getItem().canFitInsideContainerItems() || !canAdd(recipe)) {
             return 0;
         }
-        int totalCount = recipe.getCount();
         ItemStackHandler items = getRecipes(binder);
-        ItemStack remaining = ItemUtils.insertItemStacked(items, recipe.copy(), simulate);
-        int inserted = totalCount - (remaining.isEmpty() ? 0 : remaining.getCount());
-        if (!simulate && inserted > 0) {
-            setRecipes(binder, items);
+        for (int slot = 0; slot < items.getSlots(); slot++) {
+            ItemStack stored = items.getStackInSlot(slot);
+            if (!stored.isEmpty() && ItemStack.isSameItemSameComponents(stored, recipe)) {
+                return 0;
+            }
         }
-        return inserted;
+
+        for (int slot = 0; slot < items.getSlots(); slot++) {
+            if (items.getStackInSlot(slot).isEmpty()) {
+                if (!simulate) {
+                    items.setStackInSlot(slot, recipe.copyWithCount(1));
+                    setRecipes(binder, items);
+                }
+                return 1;
+            }
+        }
+        return 0;
     }
 
     private void playRemoveOneSound(Entity entity) {
