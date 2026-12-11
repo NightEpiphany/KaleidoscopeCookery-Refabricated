@@ -22,7 +22,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
-public final class ShapelessRemainderRecipe extends NormalCraftingRecipe {
+public class ShapelessRemainderRecipe extends NormalCraftingRecipe {
     private final List<Ingredient> ingredients;
     private final Item remainder;
     private final int remainderCount;

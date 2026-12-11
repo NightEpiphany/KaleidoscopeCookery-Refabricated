@@ -15,7 +15,7 @@ import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.NotNull;
 
-public final class ShapelessRemainderRecipeSerializer {
+public class ShapelessRemainderRecipeSerializer {
     private static final MapCodec<ShapelessRemainderRecipe> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     CraftingBookCategory.CODEC.fieldOf("category").orElse(CraftingBookCategory.MISC)

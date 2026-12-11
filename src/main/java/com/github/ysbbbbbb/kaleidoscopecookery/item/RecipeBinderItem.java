@@ -3,7 +3,6 @@ package com.github.ysbbbbbb.kaleidoscopecookery.item;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModDataComponents;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.inventory.tooltip.RecipeBinderTooltip;
-import com.github.ysbbbbbb.kaleidoscopecookery.util.ItemUtils;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.neo.ItemStackHandler;
 import com.mojang.serialization.Codec;
 import net.minecraft.ChatFormatting;
@@ -34,6 +33,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 
+@SuppressWarnings("BooleanMethodIsAlwaysInverted")
 public class RecipeBinderItem extends Item {
     private static final int MAX_SIZE = 32;
 
@@ -165,7 +165,7 @@ public class RecipeBinderItem extends Item {
         }
         ItemStackHandler recipes = getRecipes(binder);
         for (int slot = 0; slot < recipes.getSlots(); slot++) {
-            ItemStack extracted = recipes.extractItem(slot, recipes.getSlotLimit(slot), false);
+            ItemStack extracted = recipes.extractItem(slot, 1, false);
             if (!extracted.isEmpty()) {
                 setRecipes(binder, recipes);
                 return Optional.of(extracted);
@@ -183,14 +183,24 @@ public class RecipeBinderItem extends Item {
             return 0;
         }
 
-        int originalCount = recipe.getCount();
         ItemStackHandler recipes = getRecipes(binder);
-        ItemStack remaining = ItemUtils.insertItemStacked(recipes, recipe.copy(), simulate);
-        int insertedCount = originalCount - (remaining.isEmpty() ? 0 : remaining.getCount());
-        if (!simulate && insertedCount > 0) {
-            setRecipes(binder, recipes);
+        for (int slot = 0; slot < recipes.getSlots(); slot++) {
+            ItemStack stored = recipes.getStackInSlot(slot);
+            if (!stored.isEmpty() && ItemStack.isSameItemSameComponents(stored, recipe)) {
+                return 0;
+            }
         }
-        return insertedCount;
+
+        for (int slot = 0; slot < recipes.getSlots(); slot++) {
+            if (recipes.getStackInSlot(slot).isEmpty()) {
+                recipes.setStackInSlot(slot, recipe.copyWithCount(1));
+                if (!simulate) {
+                    setRecipes(binder, recipes);
+                }
+                return 1;
+            }
+        }
+        return 0;
     }
 
     private static void playRemoveOneSound(Entity entity) {
@@ -209,6 +219,7 @@ public class RecipeBinderItem extends Item {
         return Optional.of(new RecipeBinderTooltip(getRecipes(stack), getSelectedIndex(stack)));
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void appendHoverText(@NonNull ItemStack stack, @NonNull TooltipContext context,
                                 @NonNull TooltipDisplay display, @NonNull Consumer<Component> tooltip,
