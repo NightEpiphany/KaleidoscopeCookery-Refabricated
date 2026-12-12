@@ -5,6 +5,8 @@ import com.github.ysbbbbbb.kaleidoscopecookery.client.conditions.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.conditions.model.ExtraLoadingItemModel;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.conditions.registry.ExtraModelLoadingProperties;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.FlatulenceEvent;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.event.RecipeBinderClientEvent;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.gui.overlay.RecipeBinderOverlay;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.PotOverlayEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.KitchenShelfOverlay;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.SteamerOverlay;
@@ -90,6 +92,8 @@ public final class ClientRegistry {
         ConditionalItemModelProperties.ID_MAPPER.put(Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "stockpot_lid/using"), StockpotLidCondition.MAP_CODEC);
         ConditionalItemModelProperties.ID_MAPPER.put(Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "steamer/has_item"), SteamerCondition.MAP_CODEC);
         ConditionalItemModelProperties.ID_MAPPER.put(Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "recipe_item/has_recipe"), RecipeItemCondition.MAP_CODEC);
+        ConditionalItemModelProperties.ID_MAPPER.put(Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "recipe_binder/open"), RecipeBinderOpenCondition.MAP_CODEC);
+        ConditionalItemModelProperties.ID_MAPPER.put(Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "recipe_binder/selected"), RecipeBinderSelectedCondition.MAP_CODEC);
         ConditionalItemModelProperties.ID_MAPPER.put(Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "oil_pot/has_oil"), OilPotBlockCondition.MAP_CODEC);
         ConditionalItemModelProperties.ID_MAPPER.put(Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "transmutation_lunch_bag/has_food"), TransmutationLunchBagItemCondition.MAP_CODEC);
         ConditionalItemModelProperties.ID_MAPPER.put(Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "ingredient/special_render"), SpecialRenderCondition.MAP_CODEC);
@@ -104,6 +108,8 @@ public final class ClientRegistry {
         TrashCanOverlay.register();
         SteamerOverlay.register();
         KitchenShelfOverlay.register();
+        RecipeBinderOverlay.register();
+        RecipeBinderClientEvent.register();
     }
 
     private static void registerBlockEntityRenderers() {

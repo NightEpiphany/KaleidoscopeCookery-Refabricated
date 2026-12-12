@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.jspecify.annotations.NonNull;
 
-public final class BambooTrayRecipeSerializer {
+public class BambooTrayRecipeSerializer {
     public static final int DEFAULT_DURATION = 60 * 20;
 
     private static final MapCodec<BambooTrayRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(

@@ -42,6 +42,17 @@
   "tooltip.kaleidoscope_cookery.transmutation_lunch_bag.line3": "Consume comida hasta llenar el hambre.",
   "block.kaleidoscope_cookery.shelf_mushroom_pot_soup": "Sopa de Champiñones de Estante",
   "tooltip.kaleidoscope_cookery.shelf_mushroom_pot_soup.maxim": "Sabor de otoño.",
+  "block.kaleidoscope_cookery.hercules_ham_bat": "Jamón-mazo de Hércules",
+  "block.kaleidoscope_cookery.pan_seared_monster_meat": "Carne de monstruo a la plancha",
+  "tooltip.kaleidoscope_cookery.hercules_ham_bat": "Un jamón-mazo del End ridículamente pesado con un retroceso enorme a cambio de un gran coste de hambre.",
+  "tooltip.kaleidoscope_cookery.pan_seared_monster_meat.maxim": "Carne de monstruo a la plancha con un extraño aroma del End.",
+  "item.kaleidoscope_cookery.recipe_binder": "Carpeta de recetas",
+  "tooltip.kaleidoscope_cookery.recipe_binder": "Clic izquierdo para abrir, rueda para cambiar de receta, clic izquierdo de nuevo para seleccionar",
+  "tooltip.kaleidoscope_cookery.recipe_binder.selected": "Seleccionado: %s",
+  "tooltip.kaleidoscope_cookery.recipe_binder.empty": "Receta: Sin registros",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.open": "Se abre la carpeta de recetas",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.flip": "Se pasa la página de la receta",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.close": "Se cierra la carpeta de recetas",
 
 
   "jei.kaleidoscope_cookery.bamboo_tray.drying": "Seco (cielo despejado): %ss",

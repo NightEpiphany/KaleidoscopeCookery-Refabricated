@@ -69,6 +69,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.function.IntPredicate;
 import java.util.function.Predicate;
@@ -102,6 +103,40 @@ public class RecipeItem extends WithTooltipsBlockItem {
 
     public static boolean hasRecipe(ItemStack stack) {
         return stack.has(ModDataComponents.RECIPE_RECORD);
+    }
+
+    public static InteractionResult useRecipeOn(UseOnContext context, ItemStack recipeStack) {
+        if (!(recipeStack.getItem() instanceof RecipeItem recipeItem) || !hasRecipe(recipeStack)) {
+            return InteractionResult.PASS;
+        }
+
+        Level level = context.getLevel();
+        BlockPos clickedPos = context.getClickedPos();
+        BlockEntity blockEntity = level.getBlockEntity(clickedPos);
+        if (level.getBlockState(clickedPos).getBlock() instanceof KitchenShelfBlock) {
+            if (level.isClientSide()) {
+                return InteractionResult.SUCCESS;
+            }
+            if (blockEntity instanceof KitchenShelfBlockEntity shelf) {
+                RecipeRecord record = getRecipe(recipeStack);
+                if (record != null) {
+                    shelf.dispenseMatching(record.input(), context.isSecondaryUseActive());
+                }
+            }
+            return InteractionResult.CONSUME;
+        }
+
+        Player player = context.getPlayer();
+        if (level.isClientSide()) {
+            return blockEntity instanceof PotBlockEntity || blockEntity instanceof StockpotBlockEntity
+                    || blockEntity instanceof TeapotBlockEntity
+                    ? InteractionResult.SUCCESS
+                    : InteractionResult.PASS;
+        }
+        if (blockEntity == null || player == null) {
+            return InteractionResult.PASS;
+        }
+        return recipeItem.onPutRecipe(blockEntity, player, recipeStack);
     }
 
     public static boolean isAutoBind(ItemStack stack) {
@@ -566,6 +601,42 @@ public class RecipeItem extends WithTooltipsBlockItem {
                 return soupBase == null ? ItemStack.EMPTY : soupBase.getDisplayStack();
             }
             return type.equals(TEAPOT) ? TeaFluidHelper.getFilledContainer(base) : ItemStack.EMPTY;
+        }
+
+        @SuppressWarnings("deprecation")
+        @Override
+        public boolean equals(Object other) {
+            if (this == other) {
+                return true;
+            }
+            if (!(other instanceof RecipeRecord(
+                    List<ItemStack> input1, ItemStack output1, Identifier type1, boolean recipe, boolean bind,
+                    Identifier base1
+            ))) {
+                return false;
+            }
+            return ItemStack.listMatches(input, input1)
+                    && ItemStack.matches(output, output1)
+                    && type.equals(type1)
+                    && flexRecipe == recipe
+                    && autoBind == bind
+                    && base.equals(base1);
+        }
+
+        @Override
+        public int hashCode() {
+            int result = Objects.hash(type, flexRecipe, autoBind, base);
+            for (ItemStack stack : input) {
+                result = 31 * result + hashStack(stack);
+            }
+            return 31 * result + hashStack(output);
+        }
+
+        private static int hashStack(ItemStack stack) {
+            if (stack.isEmpty()) {
+                return 0;
+            }
+            return 31 * ItemStack.hashItemAndComponents(stack) + stack.getCount();
         }
 
         public static final Codec<RecipeRecord> CODEC = RecordCodecBuilder.create(instance -> instance.group(
