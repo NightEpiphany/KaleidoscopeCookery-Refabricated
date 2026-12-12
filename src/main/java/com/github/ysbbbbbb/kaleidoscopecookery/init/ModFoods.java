@@ -744,4 +744,16 @@ public interface ModFoods {
     FoodProperties COLD_CUT_HAM_SLICES_BLOCK = (new FoodProperties.Builder())
             .nutrition(4).saturationModifier(0.8f)
             .alwaysEdible().build();
+
+    FoodProperties PAN_SEARED_MONSTER_MEAT_BLOCK = (new FoodProperties.Builder())
+            .nutrition(2).saturationModifier(0)
+            .alwaysEdible().build();
+
+    FoodProperties PAN_SEARED_MONSTER_MEAT_ITEM = (new FoodProperties.Builder())
+            .nutrition(6).saturationModifier(0)
+            .alwaysEdible().build();
+
+    FoodProperties HERCULES_HAM_BAT_BLOCK = (new FoodProperties.Builder())
+            .nutrition(6).saturationModifier(0)
+            .alwaysEdible().build();
 }

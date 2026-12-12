@@ -42,6 +42,17 @@
   "tooltip.kaleidoscope_cookery.transmutation_lunch_bag.line3": "Consomme de la nourriture jusqu'à ce que votre faim soit rassasiée.",
   "block.kaleidoscope_cookery.shelf_mushroom_pot_soup": "Potée de Champignons de Étagère",
   "tooltip.kaleidoscope_cookery.shelf_mushroom_pot_soup.maxim": "Le goût de l'automne.",
+  "block.kaleidoscope_cookery.hercules_ham_bat": "Jambon-massue d'Hercule",
+  "block.kaleidoscope_cookery.pan_seared_monster_meat": "Viande de monstre poêlée",
+  "tooltip.kaleidoscope_cookery.hercules_ham_bat": "Un jambon-massue de l'End ridiculement lourd, avec un recul énorme au prix d'une faim conséquente.",
+  "tooltip.kaleidoscope_cookery.pan_seared_monster_meat.maxim": "De la viande de monstre poêlée avec un étrange arôme de l'End.",
+  "item.kaleidoscope_cookery.recipe_binder": "Classeur de recettes",
+  "tooltip.kaleidoscope_cookery.recipe_binder": "Clic gauche pour ouvrir, molette pour changer de recette, clic gauche à nouveau pour sélectionner",
+  "tooltip.kaleidoscope_cookery.recipe_binder.selected": "Sélectionné : %s",
+  "tooltip.kaleidoscope_cookery.recipe_binder.empty": "Recette : Aucun enregistrement",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.open": "Ouverture du classeur de recettes",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.flip": "Page de recette tournée",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.close": "Fermeture du classeur de recettes",
 
 
   "jei.kaleidoscope_cookery.bamboo_tray.drying": "Séchage (ciel dégagé) : %ss",

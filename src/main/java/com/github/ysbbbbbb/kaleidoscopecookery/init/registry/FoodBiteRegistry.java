@@ -65,6 +65,7 @@ public final class FoodBiteRegistry {
     public static Identifier FRIED_SPRING_ROLL;
     public static Identifier SPICY_BLOOD_STEW;
     public static Identifier FRUIT_PLATTER;
+    public static Identifier PAN_SEARED_MONSTER_MEAT;
 
     public static Identifier BRAISED_PORK_RIBS;
     public static Identifier COLD_ROASTED_MEAT;
@@ -179,6 +180,10 @@ public final class FoodBiteRegistry {
         FRIED_SPRING_ROLL = INSTANCE.registerFoodData("fried_spring_roll", FoodData
                 .create(3, FRIED_SPRING_ROLL_BLOCK, FRIED_SPRING_ROLL_ITEM, ModConsumables.FRIED_SPRING_ROLL_BLOCK, ModConsumables.FRIED_SPRING_ROLL_ITEM)
                 .setSoundType(SoundType.DECORATED_POT));
+
+        PAN_SEARED_MONSTER_MEAT = INSTANCE.registerFoodData("pan_seared_monster_meat", FoodData
+                .create(3, PAN_SEARED_MONSTER_MEAT_BLOCK, PAN_SEARED_MONSTER_MEAT_ITEM,
+                        ModConsumables.PAN_SEARED_MONSTER_MEAT_BLOCK, ModConsumables.PAN_SEARED_MONSTER_MEAT_ITEM));
 
         FRUIT_PLATTER = INSTANCE.registerFoodData("fruit_platter", FoodData
                 .create(4, FRUIT_PLATTER_BLOCK, FRUIT_PLATTER_ITEM, ModConsumables.FRUIT_PLATTER_BLOCK, ModConsumables.FRUIT_PLATTER_ITEM)

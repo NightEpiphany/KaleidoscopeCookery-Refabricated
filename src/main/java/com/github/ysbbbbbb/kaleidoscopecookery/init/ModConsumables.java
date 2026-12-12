@@ -1055,6 +1055,10 @@ public interface ModConsumables {
     Consumable COLD_CUT_HAM_SLICES_BLOCK = Consumables.defaultFood()
             .build();
 
+    Consumable PAN_SEARED_MONSTER_MEAT_BLOCK = Consumables.defaultFood().build();
+    Consumable PAN_SEARED_MONSTER_MEAT_ITEM = Consumables.defaultFood().build();
+    Consumable HERCULES_HAM_BAT_BLOCK = Consumables.defaultFood().build();
+
     // 瓦罐奶茶，饮用音效与 1.21.1 保持一致
     Consumable CLAY_POT_MILK_TEA = Consumables.defaultDrink()
             .sound(SoundEvents.HONEY_DRINK)

@@ -75,7 +75,10 @@ public final class ModItems {
     public static final Item CLAY_POT_MILK_TEA = registerItemViaBlock(ModBlocks.CLAY_POT_MILK_TEA, ClayPotMilkTeaItem::new);
 
     // Feast
-    public static final Item COLD_CUT_HAM_SLICES = registerItemViaBlock(ModBlocks.COLD_CUT_HAM_SLICES, (block, properties) -> new LiftBlockItem(block, properties, "cold_cut_ham_slices"), new Item.Properties());
+    public static final Item COLD_CUT_HAM_SLICES = registerItemViaBlock(ModBlocks.COLD_CUT_HAM_SLICES,
+            (block, properties) -> new LiftBlockItem(LiftBlockItem.AnimDisplayType.LIFT_POSE, block, properties, "cold_cut_ham_slices"));
+    public static final Item HERCULES_HAM_BAT = registerItemViaBlock(ModBlocks.HERCULES_HAM_BAT,
+            (block, properties) -> new HerculesHamBatItem(block, properties, "hercules_ham_bat"));
 
     // Tools
     public static final Item COPPER_KITCHEN_KNIFE = registerItem("copper_kitchen_knife", p -> new KitchenKnifeItem(p, ToolMaterial.COPPER, 2.5F, -2.4F), new Item.Properties());
@@ -88,6 +91,7 @@ public final class ModItems {
     // Special items
     public static final Item OIL = registerItem("oil", p -> new WithTooltipsItem(p.cookingFuel(ContextIntProviders.COOKING_TIME_COAL), "oil"));
     public static final Item RECIPE_ITEM = registerItem("recipe_item", p -> new RecipeItem(ModBlocks.RECIPE_BLOCK, p.useItemDescriptionPrefix()));
+    public static final Item RECIPE_BINDER = registerItem("recipe_binder", RecipeBinderItem::new, new Item.Properties().stacksTo(1));
     public static final Item KITCHEN_SHOVEL = registerItem("kitchen_shovel", KitchenShovelItem::new);
     public static final Item FRUIT_BASKET = registerItemViaBlock(ModBlocks.FRUIT_BASKET, FruitBasketItem::new);
     public static final Item SCARECROW = registerItem("scarecrow", ScarecrowItem::new);

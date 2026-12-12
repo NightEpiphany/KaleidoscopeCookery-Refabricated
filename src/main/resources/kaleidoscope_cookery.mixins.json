@@ -38,6 +38,8 @@
     "client.CuboidItemModelMixin",
     "client.HumanoidModelMixin",
     "client.LeftClickMixin",
+    "client.RecipeBinderInputMixin",
+    "client.RecipeBinderMouseInputMixin",
     "client.LivingEntityRendererMixin"
   ],
   "injectors": {

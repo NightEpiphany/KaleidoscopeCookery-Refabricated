@@ -9,7 +9,8 @@ import com.github.ysbbbbbb.kaleidoscopecookery.block.crop.TeaTreeBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.decoration.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.drink.EmptyCupBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.drink.ClayPotMilkTeaBlock;
-import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteThreeByThreeBlock;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.food.special.ColdCutHamSlicesBlock;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.food.special.HerculesHamBatBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.misc.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.ChairBlockEntity;
@@ -18,7 +19,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.RecipeBloc
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.TableBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.TeaBannerBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.RedLanternStringAnchorBlockEntity;
-import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.food.FoodBiteThreeByThreeBlockEntity;
+import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.food.special.ColdCutHamSlicesBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.PortHelper;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
@@ -230,13 +231,25 @@ public final class ModBlocks {
     public static final Block TABLE_WARPED = tableReg("table_warped", SoundType.NETHER_WOOD);
 
     //Feast
-    public static final Block COLD_CUT_HAM_SLICES = commonReg("cold_cut_ham_slices", p -> new FoodBiteThreeByThreeBlock(p , ModFoods.COLD_CUT_HAM_SLICES_BLOCK, ModConsumables.COLD_CUT_HAM_SLICES_BLOCK, 8, null), BlockBehaviour.Properties.of()
-            .forceSolidOn()
-            .instabreak()
-            .mapColor(MapColor.WOOD)
-            .sound(SoundType.DECORATED_POT)
-            .pushReaction(PushReaction.POPPED)
-            .noOcclusion());
+    public static final Block COLD_CUT_HAM_SLICES = commonReg("cold_cut_ham_slices",
+            p -> new ColdCutHamSlicesBlock(p, ModFoods.COLD_CUT_HAM_SLICES_BLOCK, ModConsumables.COLD_CUT_HAM_SLICES_BLOCK, 8, null),
+            BlockBehaviour.Properties.of()
+                    .forceSolidOn()
+                    .instabreak()
+                    .mapColor(MapColor.WOOD)
+                    .sound(SoundType.DECORATED_POT)
+                    .pushReaction(PushReaction.POPPED)
+                    .noOcclusion());
+
+    public static final Block HERCULES_HAM_BAT = commonReg("hercules_ham_bat",
+            p -> new HerculesHamBatBlock(p, ModFoods.HERCULES_HAM_BAT_BLOCK, ModConsumables.HERCULES_HAM_BAT_BLOCK, 8, null),
+            BlockBehaviour.Properties.of()
+                    .forceSolidOn()
+                    .instabreak()
+                    .mapColor(MapColor.WOOD)
+                    .sound(SoundType.WOOD)
+                    .pushReaction(PushReaction.POPPED)
+                    .noOcclusion());
 
     public static final Block BAMBOO_TUBE_RICE = commonReg("bamboo_tube_rice", p ->
         StackableFoodBlock.create(p)
@@ -302,7 +315,7 @@ public final class ModBlocks {
     public static final BlockEntityType<OilPotBlockEntity> OIL_POT_BE = FabricBlockEntityTypeBuilder.create(OilPotBlockEntity::new, OIL_POT).build();
     public static final BlockEntityType<com.github.ysbbbbbb.kaleidoscopecookery.blockentity.misc.TrashCanBlockEntity> TRASH_CAN_BE = FabricBlockEntityTypeBuilder.create(com.github.ysbbbbbb.kaleidoscopecookery.blockentity.misc.TrashCanBlockEntity::new, TRASH_CAN).build();
     public static final BlockEntityType<TeapotBlockEntity> TEAPOT_BE = FabricBlockEntityTypeBuilder.create(TeapotBlockEntity::new, TEAPOT).build();
-    public static final BlockEntityType<FoodBiteThreeByThreeBlockEntity> FOOD_BITE_THREE_BY_THREE_BE = FabricBlockEntityTypeBuilder.create(FoodBiteThreeByThreeBlockEntity::new, COLD_CUT_HAM_SLICES).build();
+    public static final BlockEntityType<ColdCutHamSlicesBlockEntity> COLD_CUT_HAM_SLICES_BE = FabricBlockEntityTypeBuilder.create(ColdCutHamSlicesBlockEntity::new, COLD_CUT_HAM_SLICES).build();
     public static final BlockEntityType<BambooTrayBlockEntity> BAMBOO_TRAY_BE = FabricBlockEntityTypeBuilder.create(BambooTrayBlockEntity::new, BAMBOO_TRAY).build();
     public static final BlockEntityType<TeaBannerBlockEntity> TEA_BANNER_BE = FabricBlockEntityTypeBuilder.create(TeaBannerBlockEntity::new, TEA_BANNER).build();
     public static final BlockEntityType<RedLanternStringAnchorBlockEntity> RED_LANTERN_STRING_ANCHOR_BE =
@@ -338,7 +351,7 @@ public final class ModBlocks {
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "oil_pot"), OIL_POT_BE);
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "trash_can"), TRASH_CAN_BE);
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "teapot"), TEAPOT_BE);
-        Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "food_bite_three_by_three"), FOOD_BITE_THREE_BY_THREE_BE);
+        Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "food_bite_three_by_three"), COLD_CUT_HAM_SLICES_BE);
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "bamboo_tray"), BAMBOO_TRAY_BE);
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "tea_banner"), TEA_BANNER_BE);
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "red_lantern_string_anchor"), RED_LANTERN_STRING_ANCHOR_BE);

@@ -1,0 +1,22 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "kaleidoscope_cookery:recipe_binder/open",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "kaleidoscope_cookery:item/recipe_binder_open"
+    },
+    "on_false": {
+      "type": "minecraft:condition",
+      "property": "kaleidoscope_cookery:recipe_binder/selected",
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "kaleidoscope_cookery:item/recipe_binder_selected"
+      },
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "kaleidoscope_cookery:item/recipe_binder_normal"
+      }
+    }
+  }
+}

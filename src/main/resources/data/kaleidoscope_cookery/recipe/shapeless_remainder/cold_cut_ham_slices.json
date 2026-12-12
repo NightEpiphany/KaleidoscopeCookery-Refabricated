@@ -1,0 +1,16 @@
+{
+  "type": "kaleidoscope_cookery:shapeless_remainder",
+  "category": "misc",
+  "ingredients": [
+    "kaleidoscope_cookery:cold_roasted_meat",
+    "kaleidoscope_cookery:cold_roasted_meat",
+    "kaleidoscope_cookery:cold_roasted_meat",
+    "kaleidoscope_cookery:cold_roasted_meat"
+  ],
+  "remainder": "minecraft:bowl",
+  "remainder_count": 3,
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_cookery:cold_cut_ham_slices"
+  }
+}

@@ -42,6 +42,17 @@
   "tooltip.kaleidoscope_cookery.transmutation_lunch_bag.line3": "消耗包内的食物直至饱食度回满",
   "block.kaleidoscope_cookery.shelf_mushroom_pot_soup": "层孔菇瓦罐汤",
   "tooltip.kaleidoscope_cookery.shelf_mushroom_pot_soup.maxim": "秋天的味道，我知道！",
+  "block.kaleidoscope_cookery.hercules_ham_bat": "大力神火腿棒",
+  "block.kaleidoscope_cookery.pan_seared_monster_meat": "香煎怪物肉",
+  "tooltip.kaleidoscope_cookery.hercules_ham_bat": "沉重无比的末地大力神火腿，挥舞时威力惊人但极度消耗体力",
+  "tooltip.kaleidoscope_cookery.pan_seared_monster_meat.maxim": "带着奇异末地气息的香煎怪物肉",
+  "item.kaleidoscope_cookery.recipe_binder": "菜谱夹",
+  "tooltip.kaleidoscope_cookery.recipe_binder": "左键打开菜谱夹，滚轮切换菜谱，再次点击选定",
+  "tooltip.kaleidoscope_cookery.recipe_binder.selected": "已选定：%s",
+  "tooltip.kaleidoscope_cookery.recipe_binder.empty": "菜谱夹：暂无记录的菜谱",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.open": "打开菜谱夹",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.flip": "翻动菜谱",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.close": "合上菜谱夹",
 
 
   "jei.kaleidoscope_cookery.bamboo_tray.drying": "晒干（晴天露天）：%s 秒",

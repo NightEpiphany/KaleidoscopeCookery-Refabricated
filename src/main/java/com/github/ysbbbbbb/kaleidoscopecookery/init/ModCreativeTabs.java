@@ -51,6 +51,7 @@ public final class ModCreativeTabs {
                     output.accept(OilPotItem.getFullOilPot());
                     output.accept(ModItems.OIL);
                     output.accept(ModItems.RECIPE_ITEM);
+                    output.accept(ModItems.RECIPE_BINDER);
                     output.accept(ModItems.TRANSMUTATION_LUNCH_BAG);
                     output.accept(ModItems.TEA_BANNER);
                     // 原材料
@@ -227,6 +228,7 @@ public final class ModCreativeTabs {
                         // 疙瘩汤之前加入厚切火腿片
                         if (foodName.equals(FoodBiteRegistry.DOUGH_DROP_SOUP)) {
                             output.accept(ModItems.COLD_CUT_HAM_SLICES);
+                            output.accept(ModItems.HERCULES_HAM_BAT);
                         }
                         var foodItem = BuiltInRegistries.ITEM.getValue(foodName);
                         output.accept(foodItem);
