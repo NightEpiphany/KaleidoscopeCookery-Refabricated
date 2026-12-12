@@ -19,6 +19,7 @@ public final class ModItemIds {
     public static final ResourceKey<Item> SICKLE = key("sickle");
     public static final ResourceKey<Item> OIL = key("oil");
     public static final ResourceKey<Item> KITCHEN_SHOVEL = key("kitchen_shovel");
+    public static final ResourceKey<Item> RECIPE_BINDER = key("recipe_binder");
     public static final ResourceKey<Item> SCARECROW = key("scarecrow");
     public static final ResourceKey<Item> FARMER_CHEST_PLATE = key("farmer_chest_plate");
     public static final ResourceKey<Item> FARMER_LEGGINGS = key("farmer_leggings");

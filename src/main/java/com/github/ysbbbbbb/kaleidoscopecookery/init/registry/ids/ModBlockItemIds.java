@@ -32,6 +32,7 @@ public final class ModBlockItemIds {
     public static final BlockItemId EIGHT_IMMORTALS_TABLE = id("eight_immortals_table", "eight_immortals_table");
     public static final BlockItemId CLAY_POT_MILK_TEA = id("clay_pot_milk_tea", "clay_pot_milk_tea");
     public static final BlockItemId COLD_CUT_HAM_SLICES = id("cold_cut_ham_slices", "cold_cut_ham_slices");
+    public static final BlockItemId HERCULES_HAM_BAT = id("hercules_ham_bat", "hercules_ham_bat");
     public static final BlockItemId FRUIT_BASKET = id("fruit_basket", "fruit_basket");
     public static final BlockItemId COOK_STOOL_OAK = id("cook_stool_oak", "cook_stool_oak");
     public static final BlockItemId COOK_STOOL_POPLAR = id("cook_stool_poplar", "cook_stool_poplar");

@@ -27,6 +27,8 @@ public class ConditionalItemModelPropertiesMixin {
             "stockpot_lid/using", StockpotLidCondition.MAP_CODEC,
             "steamer/has_item", SteamerCondition.MAP_CODEC,
             "recipe_item/has_recipe", RecipeItemCondition.MAP_CODEC,
+            "recipe_binder/open", RecipeBinderOpenCondition.MAP_CODEC,
+            "recipe_binder/selected", RecipeBinderSelectedCondition.MAP_CODEC,
             "oil_pot/has_oil", OilPotBlockCondition.MAP_CODEC,
             "transmutation_lunch_bag/has_food", TransmutationLunchBagItemCondition.MAP_CODEC,
             "ingredient/special_render", SpecialRenderCondition.MAP_CODEC

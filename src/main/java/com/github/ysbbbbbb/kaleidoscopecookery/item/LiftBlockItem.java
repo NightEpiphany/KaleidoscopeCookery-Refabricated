@@ -12,18 +12,37 @@ import org.jspecify.annotations.NonNull;
 import java.util.function.Consumer;
 
 public class LiftBlockItem extends WithTooltipsBlockItem {
-    public LiftBlockItem(Block block, Properties properties, String name) {
+    private final AnimDisplayType displayType;
+
+    public LiftBlockItem(AnimDisplayType displayType, Block block, Properties properties, String name) {
         super(block, properties, name);
+        this.displayType = displayType;
+    }
+
+    @Deprecated
+    public LiftBlockItem(Block block, Properties properties, String name) {
+        this(AnimDisplayType.NONE, block, properties, name);
+    }
+
+    public AnimDisplayType getDisplayType() {
+        return this.displayType;
     }
 
     @Deprecated
     public LiftBlockItem(Block block, String name) {
         super(block, name);
+        this.displayType = AnimDisplayType.NONE;
     }
 
 
     @Override
     public void appendHoverText(@NonNull ItemStack stack, @NonNull TooltipContext tooltip, @NonNull TooltipDisplay tooltipDisplay, @NonNull Consumer<Component> consumer, @NonNull TooltipFlag tooltipFlag) {
         consumer.accept(Component.translatable(getKey()).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+    }
+
+    public enum AnimDisplayType {
+        LIFT_POSE,
+        TWO_HANDS_LIFT_POSE,
+        NONE
     }
 }

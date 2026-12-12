@@ -42,6 +42,17 @@
   "tooltip.kaleidoscope_cookery.transmutation_lunch_bag.line3": "消耗袋內的食物直到飽食度回滿",
   "block.kaleidoscope_cookery.shelf_mushroom_pot_soup": "層孔菇瓦罐湯",
   "tooltip.kaleidoscope_cookery.shelf_mushroom_pot_soup.maxim": "秋天的味道，我知道！",
+  "block.kaleidoscope_cookery.hercules_ham_bat": "海克力斯火腿棒",
+  "block.kaleidoscope_cookery.pan_seared_monster_meat": "香煎怪物肉",
+  "tooltip.kaleidoscope_cookery.hercules_ham_bat": "一根荒謬地沉重的終界火腿棒，擊退力極強，但飢餓消耗極大。",
+  "tooltip.kaleidoscope_cookery.pan_seared_monster_meat.maxim": "帶有奇異終界香氣的香煎怪物肉。",
+  "item.kaleidoscope_cookery.recipe_binder": "食譜夾",
+  "tooltip.kaleidoscope_cookery.recipe_binder": "左鍵開啟，滾輪切換食譜，再次左鍵選取",
+  "tooltip.kaleidoscope_cookery.recipe_binder.selected": "已選取：%s",
+  "tooltip.kaleidoscope_cookery.recipe_binder.empty": "食譜：無紀錄",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.open": "食譜夾開啟",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.flip": "食譜翻頁",
+  "subtitles.kaleidoscope_cookery.item.recipe_binder.close": "食譜夾關閉",
 
 
   "jei.kaleidoscope_cookery.bamboo_tray.drying": "曬乾（晴天露天）：%s 秒",

@@ -1,11 +1,13 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.client.init.registry;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.FlatulenceEvent;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.event.RecipeBinderClientEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.PotOverlayEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.KitchenShelfOverlay;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.SteamerOverlay;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.TeapotOverlayEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.TrashCanOverlay;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.gui.overlay.RecipeBinderOverlay;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ModClientTooltip;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ModEntitiesRender;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ModParticleFactoryRegistry;
@@ -94,6 +96,8 @@ public final class ClientRegistry {
         TrashCanOverlay.register();
         SteamerOverlay.register();
         KitchenShelfOverlay.register();
+        RecipeBinderOverlay.register();
+        RecipeBinderClientEvent.register();
         EndSoulBeamRenderer.register();
     }
 
@@ -112,7 +116,7 @@ public final class ClientRegistry {
         register(ModBlocks.STEAMER_BE, SteamerBlockEntityRender::new);
         register(ModBlocks.TRASH_CAN_BE, TrashCanBlockEntityRender::new);
         register(ModBlocks.TEAPOT_BE, TeapotBlockEntityRender::new);
-        register(ModBlocks.FOOD_BITE_THREE_BY_THREE_BE, FoodBiteThreeByThreeBlockEntityRender::new);
+        register(ModBlocks.COLD_CUT_HAM_SLICES_BE, ColdCutHamSlicesBlockEntityRender::new);
         register(ModBlocks.BAMBOO_TRAY_BE, BambooTrayBlockEntityRender::new);
         register(ModBlocks.TEA_BANNER_BE, TeaBannerBlockEntityRenderer::new);
         register(ModBlocks.RED_LANTERN_STRING_ANCHOR_BE, RedLanternStringAnchorBlockEntityRenderer::new);
