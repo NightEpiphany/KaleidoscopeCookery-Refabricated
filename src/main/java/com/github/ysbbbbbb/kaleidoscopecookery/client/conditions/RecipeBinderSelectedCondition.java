@@ -13,7 +13,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 @Environment(EnvType.CLIENT)
-public final class RecipeBinderSelectedCondition implements ConditionalItemModelProperty {
+public class RecipeBinderSelectedCondition implements ConditionalItemModelProperty {
     public static final MapCodec<RecipeBinderSelectedCondition> MAP_CODEC = MapCodec.unit(new RecipeBinderSelectedCondition());
 
     @Override
