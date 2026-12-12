@@ -2,7 +2,7 @@ package com.github.ysbbbbbb.kaleidoscopecookery.client.render.block;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteThreeByThreeBlock;
-import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.food.FoodBiteThreeByThreeBlockEntity;
+import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.food.special.ColdCutHamSlicesBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.model.ColdCutHamSlicesModel;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.render.renderstate.FoodBiteThreeByThreeBlockEntityRenderState;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -28,12 +28,12 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 @Environment(EnvType.CLIENT)
-public class FoodBiteThreeByThreeBlockEntityRender implements BlockEntityRenderer<FoodBiteThreeByThreeBlockEntity, FoodBiteThreeByThreeBlockEntityRenderState> {
+public class ColdCutHamSlicesBlockEntityRender implements BlockEntityRenderer<ColdCutHamSlicesBlockEntity, FoodBiteThreeByThreeBlockEntityRenderState> {
     private static final Identifier COLD_CUT_HAM_SLICES_TEXTURE = Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "textures/block/cold_cut_ham_slices.png");
 
     private final ColdCutHamSlicesModel coldCutHamSlicesModel;
 
-    public FoodBiteThreeByThreeBlockEntityRender(BlockEntityRendererProvider.Context context) {
+    public ColdCutHamSlicesBlockEntityRender(BlockEntityRendererProvider.Context context) {
         this.coldCutHamSlicesModel = new ColdCutHamSlicesModel(context.bakeLayer(ColdCutHamSlicesModel.LAYER_LOCATION));
     }
 
@@ -43,7 +43,7 @@ public class FoodBiteThreeByThreeBlockEntityRender implements BlockEntityRendere
     }
 
     @Override
-    public void extractRenderState(@NonNull FoodBiteThreeByThreeBlockEntity blockEntity, @NonNull FoodBiteThreeByThreeBlockEntityRenderState state, float partialTicks, @NonNull Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
+    public void extractRenderState(@NonNull ColdCutHamSlicesBlockEntity blockEntity, @NonNull FoodBiteThreeByThreeBlockEntityRenderState state, float partialTicks, @NonNull Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
         state.blockState = blockEntity.getBlockState();
     }
@@ -83,7 +83,7 @@ public class FoodBiteThreeByThreeBlockEntityRender implements BlockEntityRendere
         return true;
     }
 
-    public AABB getRenderBoundingBox(FoodBiteThreeByThreeBlockEntity blockEntity) {
+    public AABB getRenderBoundingBox(ColdCutHamSlicesBlockEntity blockEntity) {
         BlockPos pos = blockEntity.getBlockPos();
         return getAABB(pos.offset(-3, 0, -3), pos.offset(3, 1, 3));
     }

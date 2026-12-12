@@ -224,6 +224,7 @@ public final class ModCreativeTabs {
                         // 疙瘩汤之前加入厚切火腿片
                         if (foodName.equals(FoodBiteRegistry.DOUGH_DROP_SOUP)) {
                             output.accept(ModItems.COLD_CUT_HAM_SLICES);
+                            output.accept(ModItems.HERCULES_HAM_BAT);
                         }
                         var foodItem = BuiltInRegistries.ITEM.getValue(foodName);
                         output.accept(foodItem);

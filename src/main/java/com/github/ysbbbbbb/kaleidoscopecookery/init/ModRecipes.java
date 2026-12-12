@@ -23,6 +23,7 @@ public final class ModRecipes {
     public static final RecipeSerializer<TeapotRecipe> TEAPOT_SERIALIZER = new RecipeSerializer<>(TeapotRecipeSerializer.codec(), TeapotRecipeSerializer.streamCodec());
     public static final RecipeSerializer<BambooTrayRecipe> BAMBOO_TRAY_SERIALIZER = new RecipeSerializer<>(BambooTrayRecipeSerializer.codec(), BambooTrayRecipeSerializer.streamCodec());
     public static final RecipeSerializer<RiceBowlRecipe> RICE_BOWL_SERIALIZER  = new RecipeSerializer<>(RiceBowlRecipeSerializer.codec(), RiceBowlRecipeSerializer.streamCodec());
+    public static final RecipeSerializer<ShapelessRemainderRecipe> SHAPELESS_REMAINDER_SERIALIZER = new RecipeSerializer<>(ShapelessRemainderRecipeSerializer.codec(), ShapelessRemainderRecipeSerializer.streamCodec());
 
 
     public static final RecipeType<PotRecipe> POT_RECIPE = simple(Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "pot"));
@@ -57,6 +58,7 @@ public final class ModRecipes {
         RecipeSynchronization.synchronizeRecipeSerializer(ModRecipes.TEAPOT_SERIALIZER);
         RecipeSynchronization.synchronizeRecipeSerializer(ModRecipes.RICE_BOWL_SERIALIZER);
         RecipeSynchronization.synchronizeRecipeSerializer(ModRecipes.BAMBOO_TRAY_SERIALIZER);
+        RecipeSynchronization.synchronizeRecipeSerializer(ModRecipes.SHAPELESS_REMAINDER_SERIALIZER);
     }
 
     public static void registerRecipes() {
@@ -70,6 +72,7 @@ public final class ModRecipes {
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "teapot"), TEAPOT_SERIALIZER);
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "bamboo_tray"), BAMBOO_TRAY_SERIALIZER);
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "rice_bowl"), RICE_BOWL_SERIALIZER);
+        Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "shapeless_remainder"), SHAPELESS_REMAINDER_SERIALIZER);
 
 
         Registry.register(BuiltInRegistries.RECIPE_TYPE, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "pot"), POT_RECIPE);
