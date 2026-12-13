@@ -62,6 +62,7 @@ import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
@@ -521,6 +522,50 @@ public class RecipeItem extends WithTooltipsBlockItem {
                 return soupBase == null ? ItemStack.EMPTY : soupBase.getDisplayStack();
             }
             return type.equals(TEAPOT) ? getFilledContainer(base) : ItemStack.EMPTY;
+        }
+
+        @Override
+        public boolean equals(Object other) {
+            if (this == other) {
+                return true;
+            }
+            if (!(other instanceof RecipeRecord(
+                    List<ItemStack> input1, ItemStack output1, ResourceLocation type1, boolean recipe,
+                    ResourceLocation base1
+            ))) {
+                return false;
+            }
+            if (input.size() != input1.size()
+                    || !ItemStack.matches(output, output1)
+                    || !Objects.equals(type, type1)
+                    || flexRecipe != recipe
+                    || !Objects.equals(base, base1)) {
+                return false;
+            }
+            for (int i = 0; i < input.size(); i++) {
+                if (!ItemStack.matches(input.get(i), input1.get(i))) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        @Override
+        public int hashCode() {
+            int result = Objects.hash(type, flexRecipe, base);
+            for (ItemStack stack : input) {
+                result = 31 * result + hashStack(stack);
+            }
+            return 31 * result + hashStack(output);
+        }
+
+        private static int hashStack(ItemStack stack) {
+            if (stack.isEmpty()) {
+                return 0;
+            }
+            int itemHash = Item.getId(stack.getItem());
+            int tagHash = Objects.hashCode(stack.getTag());
+            return 31 * (31 * itemHash + tagHash) + stack.getCount();
         }
 
         public static RecipeRecord pot(ItemLike output, ItemLike... input) {
