@@ -76,7 +76,7 @@ dependencies {
 	compileOnly("mezz.jei:jei-${providers.gradleProperty("jei_version").get()}")
 	compileOnly("maven.modrinth:kaleidoscope-tavern-refabricated:${providers.gradleProperty("kaleidoscope_tavern_version").get()}-fabric+mc26.3")
 	// Mezz config
-	compileOnly("maven.modrinth:7tEfOcA7:2jLYB6UC")
+	compileOnly("maven.modrinth:7tEfOcA7:rwxkWbVa")
 	implementation("eu.pb4:trinkets:${providers.gradleProperty("trinkets_version").get()}")
 	testImplementation("net.fabricmc:fabric-loader-junit:${providers.gradleProperty("loader_version").get()}")
 	// Yyz backpack
