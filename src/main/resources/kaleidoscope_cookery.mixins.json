@@ -31,16 +31,18 @@
     "VillagerMixin",
     "accessor.DispenserBlockAccessor",
     "accessor.LootTableAccessor",
-    "accessor.PoiTypesAccessor"
+    "accessor.PoiTypesAccessor",
+    "accessor.VariantAccessor$PigAccess",
+    "accessor.VariantAccessor$WolfAccess"
   ],
   "client": [
     "client.CameraMixin",
     "client.CuboidItemModelMixin",
     "client.HumanoidModelMixin",
     "client.LeftClickMixin",
+    "client.LivingEntityRendererMixin",
     "client.RecipeBinderInputMixin",
-    "client.RecipeBinderMouseInputMixin",
-    "client.LivingEntityRendererMixin"
+    "client.RecipeBinderMouseInputMixin"
   ],
   "injectors": {
     "defaultRequire": 1
