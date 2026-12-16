@@ -24,8 +24,6 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.ModVillager;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.BowlFoodBlockItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.PlateBlockItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.TeacupItem;
-import com.github.ysbbbbbb.kaleidoscopecookery.mixin.accessor.GiveGiftToHeroAccessor;
-import com.google.common.collect.ImmutableMap;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.event.IKCEvent;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
@@ -35,19 +33,15 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.world.entity.npc.villager.VillagerProfession;
+import net.minecraft.world.entity.ai.behavior.GiveGiftToHero;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.HashMap;
-import java.util.Map;
 
 public final class CommonRegistry {
 
@@ -78,13 +72,7 @@ public final class CommonRegistry {
     }
 
     private static void addVillagerGift() {
-        Map<ResourceKey<VillagerProfession>, ResourceKey<LootTable>> existingGifts =
-                GiveGiftToHeroAccessor.kaleidoscopeCookery$getGifts();
-        Map<ResourceKey<VillagerProfession>, ResourceKey<LootTable>> gifts =
-                HashMap.newHashMap(existingGifts.size() + 1);
-        gifts.putAll(existingGifts);
-        gifts.put(ModVillager.CHEF, ModVillager.CHEF_GIFT_LOOT_KEY);
-        GiveGiftToHeroAccessor.kaleidoscopeCookery$setGifts(ImmutableMap.copyOf(gifts));
+        GiveGiftToHero.GIFTS.put(ModVillager.CHEF, ModVillager.CHEF_GIFT_LOOT_KEY);
     }
 
     @Deprecated(forRemoval = true)

@@ -28,7 +28,6 @@
     "ShulkerBulletMixin",
     "ThrowableProjectileMixin",
     "VillagerMixin",
-    "accessor.GiveGiftToHeroAccessor",
     "accessor.VariantAccessor$PigAccess",
     "accessor.VariantAccessor$WolfAccess"
   ],
