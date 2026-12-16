@@ -28,7 +28,9 @@
     "ShulkerBulletMixin",
     "ThrowableProjectileMixin",
     "VillagerMixin",
-    "accessor.GiveGiftToHeroAccessor"
+    "accessor.GiveGiftToHeroAccessor",
+    "accessor.VariantAccessor$PigAccess",
+    "accessor.VariantAccessor$WolfAccess"
   ],
   "client": [
     "client.CameraMixin",
@@ -37,9 +39,9 @@
     "client.HumanoidModelMixin",
     "client.ItemModelsMixin",
     "client.LeftClickMixin",
+    "client.LivingEntityRendererMixin",
     "client.RecipeBinderInputMixin",
-    "client.RecipeBinderMouseInputMixin",
-    "client.LivingEntityRendererMixin"
+    "client.RecipeBinderMouseInputMixin"
   ],
   "injectors": {
     "defaultRequire": 1
