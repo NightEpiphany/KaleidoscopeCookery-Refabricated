@@ -1,9 +1,16 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.event.effect;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModEffects;
+import com.github.ysbbbbbb.kaleidoscopecookery.mixin.accessor.VariantAccessor;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.animal.chicken.Chicken;
+import net.minecraft.world.entity.animal.cow.Cow;
+import net.minecraft.world.entity.animal.pig.Pig;
+import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.monster.MagmaCube;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.monster.Zoglin;
@@ -13,6 +20,8 @@ import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.monster.zombie.ZombifiedPiglin;
 import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.variant.SpawnContext;
+import net.minecraft.world.entity.variant.VariantUtils;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -64,6 +73,18 @@ public class VitalityEvent {
 
                 case AgeableMob mob when !mob.isBaby() -> {
                     if (type.create(level, EntitySpawnReason.EVENT) instanceof AgeableMob ageableMob) {
+                        if (mob instanceof Pig pig && ageableMob instanceof Pig && ageableMob instanceof VariantAccessor.PigAccess babyPigAccess) {
+                            babyPigAccess.kaleidoscopeCookery$setVariant(pig.getVariant());
+                        }
+                        if (mob instanceof Cow cow && ageableMob instanceof Cow babyCow) {
+                            babyCow.setVariant(cow.getVariant());
+                        }
+                        if (mob instanceof Chicken chicken && ageableMob instanceof Chicken babyChicken) {
+                            babyChicken.setVariant(chicken.getVariant());
+                        }
+                        if (mob instanceof Wolf wolf && ageableMob instanceof Wolf babyWolf && babyWolf instanceof VariantAccessor.WolfAccess babyWolfAccess && wolf instanceof VariantAccessor.WolfAccess wolfAccess) {
+                            babyWolfAccess.kaleidoscopeCookery$setVariant(wolfAccess.kaleidoscopeCookery$getVariant());
+                        }
                         ageableMob.setBaby(true);
                         ageableMob.setPos(pos);
                         level.addFreshEntity(ageableMob);

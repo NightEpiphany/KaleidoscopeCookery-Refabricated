@@ -10,6 +10,7 @@
     "BlockMixin",
     "CropBlockMixin",
     "DataComponentHolderMixin",
+    "DispenserBlockMixin",
     "EnderManMixin",
     "EntityMixin",
     "FallingBlockEntityMixin",
@@ -26,16 +27,17 @@
     "ShulkerBulletMixin",
     "ThrowableProjectileMixin",
     "VillagerMixin",
-    "DispenserBlockMixin"
+    "accessor.VariantAccessor$PigAccess",
+    "accessor.VariantAccessor$WolfAccess"
   ],
   "client": [
     "client.CameraMixin",
     "client.CuboidItemModelMixin",
     "client.HumanoidModelMixin",
     "client.LeftClickMixin",
+    "client.LivingEntityRendererMixin",
     "client.RecipeBinderInputMixin",
-    "client.RecipeBinderMouseInputMixin",
-    "client.LivingEntityRendererMixin"
+    "client.RecipeBinderMouseInputMixin"
   ],
   "injectors": {
     "defaultRequire": 1
