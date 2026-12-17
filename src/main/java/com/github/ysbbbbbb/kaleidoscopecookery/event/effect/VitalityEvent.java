@@ -1,7 +1,12 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.event.effect;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModEffects;
-import io.github.fabricators_of_create.porting_lib.entity.events.LivingDeathEvent;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -10,23 +15,22 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 
-@SuppressWarnings("deprecation")
 public class VitalityEvent {
+    private static final DustParticleOptions CONVERSION_DUST = new DustParticleOptions(new Vector3f(0.12F, 0.95F, 0.15F), 1.1F);
+
     public static void register() {
-        LivingDeathEvent.DEATH.register(VitalityEvent::onLivingDeath);
+        ServerLivingEntityEvents.AFTER_DEATH.register(VitalityEvent::onLivingDeath);
     }
-    public static void onLivingDeath(LivingDeathEvent event) {
-        Level level = event.getEntity().level();
-        if (level.isClientSide()) {
+
+    private static void onLivingDeath(LivingEntity entity, DamageSource damageSource) {
+        Level level = entity.level();
+        if (!(level instanceof ServerLevel serverLevel)) {
             return;
         }
 
-        // FIXME：可能存在其他 mod 取消 LivingDeathEvent 事件，导致幼年实体刷出
-        // TODO：是否添加粒子效果和音效？
-
-        Entity entity = event.getEntity();
-        if (event.getSource().getEntity() instanceof LivingEntity living && living.hasEffect(ModEffects.VITALITY.get())) {
+        if (damageSource.getEntity() instanceof LivingEntity living && living.hasEffect(ModEffects.VITALITY.get())) {
             EntityType<?> type = entity.getType();
             Vec3 pos = entity.position();
 
@@ -35,7 +39,7 @@ public class VitalityEvent {
                 if (type.create(level) instanceof AgeableMob ageableMob) {
                     ageableMob.setBaby(true);
                     ageableMob.setPos(pos);
-                    level.addFreshEntity(ageableMob);
+                    spawnWithConversionEffect(serverLevel, ageableMob);
                 }
                 return;
             }
@@ -47,7 +51,7 @@ public class VitalityEvent {
                     Villager villager = new Villager(EntityType.VILLAGER, level);
                     villager.setBaby(true);
                     villager.setPos(pos);
-                    level.addFreshEntity(villager);
+                    spawnWithConversionEffect(serverLevel, villager);
                     return;
                 }
 
@@ -55,9 +59,23 @@ public class VitalityEvent {
                 if (type.create(level) instanceof Zombie zombie) {
                     zombie.setBaby(true);
                     zombie.setPos(pos);
-                    level.addFreshEntity(zombie);
+                    spawnWithConversionEffect(serverLevel, zombie);
                 }
             }
         }
+    }
+
+    private static void spawnWithConversionEffect(ServerLevel level, Entity replacement) {
+        if (!level.addFreshEntity(replacement)) {
+            return;
+        }
+
+        Vec3 center = replacement.getBoundingBox().getCenter();
+        double horizontalSpread = Math.max(0.15, replacement.getBbWidth() * 0.45);
+        double verticalSpread = Math.max(0.1, replacement.getBbHeight() * 0.35);
+        level.sendParticles(CONVERSION_DUST, center.x, center.y, center.z,
+                28, horizontalSpread, verticalSpread, horizontalSpread, 0.02);
+        level.playSound(null, center.x, center.y, center.z,
+                SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.5F, 1.4F);
     }
 }
