@@ -4,8 +4,16 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.ModEffects;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import com.github.ysbbbbbb.kaleidoscopecookery.mixin.accessor.VariantAccessor;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.axolotl.Axolotl;
 import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.entity.animal.cow.Cow;
@@ -31,22 +39,19 @@ import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.monster.zombie.ZombifiedPiglin;
 import net.minecraft.world.entity.npc.villager.Villager;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 public class VitalityEvent {
+    private static final DustParticleOptions CONVERSION_DUST = new DustParticleOptions(0x65E64D, 1.0F);
+
     public static void register() {
         ServerLivingEntityEvents.AFTER_DEATH.register(VitalityEvent::onLivingDeath);
     }
 
     private static void onLivingDeath(LivingEntity entity, DamageSource damageSource) {
-        Level level = entity.level();
-        if (level.isClientSide() || entity.is(TagMod.VITALITY_EXCLUDED)) {
+        if (!(entity.level() instanceof ServerLevel level) || entity.is(TagMod.VITALITY_EXCLUDED)) {
             return;
         }
-
-        // FIXME：可能存在其他 mod 取消 LivingDeathEvent 事件，导致幼年实体刷出
-        // TODO：是否添加粒子效果和音效？
 
         if (damageSource.getEntity() instanceof LivingEntity living && living.hasEffect(ModEffects.VITALITY)) {
             EntityType<?> type = entity.getType();
@@ -84,7 +89,7 @@ public class VitalityEvent {
                     // 防止青蛙无限复制
                     Tadpole tadpole = new Tadpole(EntityType.TADPOLE, level);
                     tadpole.setPos(pos);
-                    level.addFreshEntity(tadpole);
+                    spawnWithConversionEffect(level, tadpole);
                 }
 
                 case ArmorStand armorStand when !armorStand.isSmall() -> {
@@ -93,7 +98,7 @@ public class VitalityEvent {
                         smaller.setPos(pos);
                         smallArmorStandAccess.kaleidoscopeCookery$setSmall(true);
                         smaller.setArmorStandPose(armorStand.getArmorStandPose());
-                        level.addFreshEntity(smaller);
+                        spawnWithConversionEffect(level, smaller);
                     }
                 }
 
@@ -152,7 +157,7 @@ public class VitalityEvent {
                         }
                         ageableMob.setBaby(true);
                         ageableMob.setPos(pos);
-                        level.addFreshEntity(ageableMob);
+                        spawnWithConversionEffect(level, ageableMob);
                     }
                 }
 
@@ -160,11 +165,11 @@ public class VitalityEvent {
                     if (type.create(level, EntitySpawnReason.EVENT) instanceof Zoglin zoglin) {
                         zoglin.setBaby(true);
                         zoglin.setPos(pos);
-                        level.addFreshEntity(zoglin);
+                        spawnWithConversionEffect(level, zoglin);
                     } else if (type.create(level, EntitySpawnReason.EVENT) instanceof Hoglin hoglin) {
                         hoglin.setBaby(true);
                         hoglin.setPos(pos);
-                        level.addFreshEntity(hoglin);
+                        spawnWithConversionEffect(level, hoglin);
                     }
                 }
 
@@ -172,7 +177,7 @@ public class VitalityEvent {
                     if (type.create(level, EntitySpawnReason.EVENT) instanceof Piglin piglin) {
                         piglin.setBaby(true);
                         piglin.setPos(pos);
-                        level.addFreshEntity(piglin);
+                        spawnWithConversionEffect(level, piglin);
                     }
                 }
 
@@ -180,7 +185,7 @@ public class VitalityEvent {
                     if (type.create(level, EntitySpawnReason.EVENT) instanceof ZombifiedPiglin zombifiedPiglin) {
                         zombifiedPiglin.setBaby(true);
                         zombifiedPiglin.setPos(pos);
-                        level.addFreshEntity(zombifiedPiglin);
+                        spawnWithConversionEffect(level, zombifiedPiglin);
                     }
                 }
 
@@ -191,7 +196,7 @@ public class VitalityEvent {
                         Villager villager = new Villager(EntityType.VILLAGER, level);
                         villager.setBaby(true);
                         villager.setPos(pos);
-                        level.addFreshEntity(villager);
+                        spawnWithConversionEffect(level, villager);
                         return;
                     }
 
@@ -199,12 +204,26 @@ public class VitalityEvent {
                     if (type.create(level, EntitySpawnReason.EVENT) instanceof Zombie zombie) {
                         zombie.setBaby(true);
                         zombie.setPos(pos);
-                        level.addFreshEntity(zombie);
+                        spawnWithConversionEffect(level, zombie);
                     }
                 }
                 default -> {
                 }
             }
         }
+    }
+
+    private static void spawnWithConversionEffect(ServerLevel level, Entity replacement) {
+        if (!level.addFreshEntity(replacement)) {
+            return;
+        }
+
+        Vec3 center = replacement.getBoundingBox().getCenter();
+        double horizontalSpread = Math.max(0.15, replacement.getBbWidth() * 0.45);
+        double verticalSpread = Math.max(0.1, replacement.getBbHeight() * 0.35);
+        level.sendParticles(CONVERSION_DUST, center.x, center.y, center.z,
+                28, horizontalSpread, verticalSpread, horizontalSpread, 0.02);
+        level.playSound(null, center.x, center.y, center.z,
+                SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.5F, 1.4F);
     }
 }
