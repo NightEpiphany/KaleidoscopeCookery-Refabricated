@@ -1,16 +1,27 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.event.effect;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModEffects;
+import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import com.github.ysbbbbbb.kaleidoscopecookery.mixin.accessor.VariantAccessor;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.animal.axolotl.Axolotl;
 import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.entity.animal.cow.Cow;
+import net.minecraft.world.entity.animal.cow.MushroomCow;
+import net.minecraft.world.entity.animal.equine.Horse;
+import net.minecraft.world.entity.animal.equine.Llama;
+import net.minecraft.world.entity.animal.feline.Cat;
+import net.minecraft.world.entity.animal.fox.Fox;
+import net.minecraft.world.entity.animal.frog.Frog;
+import net.minecraft.world.entity.animal.frog.Tadpole;
+import net.minecraft.world.entity.animal.panda.Panda;
 import net.minecraft.world.entity.animal.pig.Pig;
+import net.minecraft.world.entity.animal.rabbit.Rabbit;
+import net.minecraft.world.entity.animal.sheep.Sheep;
 import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.monster.MagmaCube;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.monster.Zoglin;
@@ -20,8 +31,6 @@ import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.monster.zombie.ZombifiedPiglin;
 import net.minecraft.world.entity.npc.villager.Villager;
-import net.minecraft.world.entity.variant.SpawnContext;
-import net.minecraft.world.entity.variant.VariantUtils;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -32,7 +41,7 @@ public class VitalityEvent {
 
     private static void onLivingDeath(LivingEntity entity, DamageSource damageSource) {
         Level level = entity.level();
-        if (level.isClientSide()) {
+        if (level.isClientSide() || entity.is(TagMod.VITALITY_EXCLUDED)) {
             return;
         }
 
@@ -71,19 +80,75 @@ public class VitalityEvent {
                     }
                 }
 
+                case Frog _ -> {
+                    // 防止青蛙无限复制
+                    Tadpole tadpole = new Tadpole(EntityType.TADPOLE, level);
+                    tadpole.setPos(pos);
+                    level.addFreshEntity(tadpole);
+                }
+
+                case ArmorStand armorStand when !armorStand.isSmall() -> {
+                    if (type.create(level, EntitySpawnReason.EVENT) instanceof ArmorStand smaller
+                            && smaller instanceof VariantAccessor.ArmorStandAccess smallArmorStandAccess) {
+                        smaller.setPos(pos);
+                        smallArmorStandAccess.kaleidoscopeCookery$setSmall(true);
+                        smaller.setArmorStandPose(armorStand.getArmorStandPose());
+                        level.addFreshEntity(smaller);
+                    }
+                }
+
                 case AgeableMob mob when !mob.isBaby() -> {
                     if (type.create(level, EntitySpawnReason.EVENT) instanceof AgeableMob ageableMob) {
-                        if (mob instanceof Pig pig && ageableMob instanceof Pig && ageableMob instanceof VariantAccessor.PigAccess babyPigAccess) {
+                        if (mob instanceof Pig pig && ageableMob instanceof Pig
+                                && ageableMob instanceof VariantAccessor.PigAccess babyPigAccess) {
                             babyPigAccess.kaleidoscopeCookery$setVariant(pig.getVariant());
+                        }
+                        if (mob instanceof Sheep sheep && ageableMob instanceof Sheep babySheep) {
+                            babySheep.setColor(sheep.getColor());
+                        }
+                        if (mob instanceof Panda panda && ageableMob instanceof Panda babyPanda) {
+                            babyPanda.setMainGene(panda.getMainGene());
+                            babyPanda.setHiddenGene(panda.getHiddenGene());
+                        }
+                        if (mob instanceof Axolotl axolotl && ageableMob instanceof Axolotl
+                                && ageableMob instanceof VariantAccessor.AxolotlAccess babyAxolotlAccess) {
+                            babyAxolotlAccess.kaleidoscopeCookery$setVariant(axolotl.getVariant());
+                        }
+                        if (mob instanceof Llama llama && ageableMob instanceof Llama
+                                && ageableMob instanceof VariantAccessor.LlamaAccess babyLlamaAccess) {
+                            babyLlamaAccess.kaleidoscopeCookery$setVariant(llama.getVariant());
+                        }
+                        if (mob instanceof Rabbit rabbit && ageableMob instanceof Rabbit
+                                && ageableMob instanceof VariantAccessor.RabbitAccess bunnyAccess) {
+                            bunnyAccess.kaleidoscopeCookery$setVariant(rabbit.getVariant());
                         }
                         if (mob instanceof Cow cow && ageableMob instanceof Cow babyCow) {
                             babyCow.setVariant(cow.getVariant());
                         }
+                        if (mob instanceof MushroomCow cow && ageableMob instanceof MushroomCow
+                                && ageableMob instanceof VariantAccessor.MushroomCowAccess babyCowAccess) {
+                            babyCowAccess.kaleidoscopeCookery$setVariant(cow.getVariant());
+                        }
+                        if (mob instanceof Fox fox && ageableMob instanceof Fox
+                                && ageableMob instanceof VariantAccessor.FoxAccess babyFoxAccess) {
+                            babyFoxAccess.kaleidoscopeCookery$setVariant(fox.getVariant());
+                        }
+                        if (mob instanceof Horse horse && ageableMob instanceof Horse babyHorse
+                                && babyHorse instanceof VariantAccessor.HorseAccess babyHorseAccess
+                                && horse instanceof VariantAccessor.HorseAccess horseAccess) {
+                            babyHorseAccess.kaleidoscopeCookery$setVariantAndMarkings(horseAccess.kaleidoscopeCookery$getVariant(), horseAccess.kaleidoscopeCookery$getMarkings());
+                        }
                         if (mob instanceof Chicken chicken && ageableMob instanceof Chicken babyChicken) {
                             babyChicken.setVariant(chicken.getVariant());
                         }
-                        if (mob instanceof Wolf wolf && ageableMob instanceof Wolf babyWolf && babyWolf instanceof VariantAccessor.WolfAccess babyWolfAccess && wolf instanceof VariantAccessor.WolfAccess wolfAccess) {
+                        if (mob instanceof Wolf wolf && ageableMob instanceof Wolf babyWolf
+                                && babyWolf instanceof VariantAccessor.WolfAccess babyWolfAccess
+                                && wolf instanceof VariantAccessor.WolfAccess wolfAccess) {
                             babyWolfAccess.kaleidoscopeCookery$setVariant(wolfAccess.kaleidoscopeCookery$getVariant());
+                        }
+                        if (mob instanceof Cat cat && ageableMob instanceof Cat
+                                && ageableMob instanceof VariantAccessor.CatAccess kittenAccess) {
+                            kittenAccess.kaleidoscopeCookery$setVariant(cat.getVariant());
                         }
                         ageableMob.setBaby(true);
                         ageableMob.setPos(pos);
