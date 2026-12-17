@@ -18,7 +18,7 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.NonNull;
 
-public final class HerculesHamBatItem extends LiftBlockItem {
+public class HerculesHamBatItem extends LiftBlockItem {
     private static final int COOLDOWN_TICKS = 10 * 20;
     private static final int HUNGER_DURATION_TICKS = 45 * 20;
     private static final int HUNGER_AMPLIFIER = 2;

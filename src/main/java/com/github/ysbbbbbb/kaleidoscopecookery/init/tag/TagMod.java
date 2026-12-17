@@ -161,6 +161,10 @@ public interface TagMod {
     @Deprecated
     TagKey<EntityType<?>> MILLSTONE_BINDABLE = entityTag("millstone_bindable");
     /**
+     * 不会被生机效果影响的生物
+     */
+    TagKey<EntityType<?>> VITALITY_EXCLUDED = entityTag("vitality_excluded");
+    /**
      * 可以促进本模组水稻生长的水生生物
      */
     TagKey<EntityType<?>> RICE_GROWTH_BOOSTER = entityTag("rice_growth_booster");
