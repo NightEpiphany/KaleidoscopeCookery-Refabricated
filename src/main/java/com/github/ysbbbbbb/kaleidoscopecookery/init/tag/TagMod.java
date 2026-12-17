@@ -165,6 +165,10 @@ public interface TagMod {
      */
     TagKey<EntityType<?>> RICE_GROWTH_BOOSTER = entityTag("rice_growth_booster");
     /**
+     * 不会被生机效果影响的生物
+     */
+    TagKey<EntityType<?>> VITALITY_EXCLUDED = entityTag("vitality_excluded");
+    /**
      * 饱腹代偿效果抵御效果较差的伤害来源
      */
     TagKey<DamageType> SATIATED_SHIELD_WEAKNESS = damageTypeTag("satiated_shield_weakness");
