@@ -28,7 +28,15 @@
     "ShulkerBulletMixin",
     "ThrowableProjectileMixin",
     "VillagerMixin",
+    "accessor.VariantAccessor$ArmorStandAccess",
+    "accessor.VariantAccessor$AxolotlAccess",
+    "accessor.VariantAccessor$CatAccess",
+    "accessor.VariantAccessor$FoxAccess",
+    "accessor.VariantAccessor$HorseAccess",
+    "accessor.VariantAccessor$LlamaAccess",
+    "accessor.VariantAccessor$MushroomCowAccess",
     "accessor.VariantAccessor$PigAccess",
+    "accessor.VariantAccessor$RabbitAccess",
     "accessor.VariantAccessor$WolfAccess"
   ],
   "client": [
