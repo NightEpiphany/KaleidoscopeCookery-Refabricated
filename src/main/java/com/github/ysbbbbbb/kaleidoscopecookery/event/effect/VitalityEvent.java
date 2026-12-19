@@ -11,7 +11,16 @@ import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.*;
+import net.minecraft.world.entity.animal.axolotl.Axolotl;
+import net.minecraft.world.entity.animal.horse.Horse;
+import net.minecraft.world.entity.animal.horse.Llama;
+import net.minecraft.world.entity.monster.Zoglin;
 import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.monster.ZombifiedPiglin;
+import net.minecraft.world.entity.monster.hoglin.Hoglin;
+import net.minecraft.world.entity.monster.hoglin.HoglinBase;
+import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -37,10 +46,68 @@ public class VitalityEvent {
             // 如果继承 AgeableMob 且成年
             if (entity instanceof AgeableMob mob && !mob.isBaby()) {
                 if (type.create(level) instanceof AgeableMob ageableMob) {
+                    if (mob instanceof MushroomCow cow && ageableMob instanceof MushroomCow babyCowAccess) {
+                        babyCowAccess.setVariant(cow.getVariant());
+                    }
+                    if (mob instanceof Fox fox && ageableMob instanceof Fox babyFoxAccess) {
+                        babyFoxAccess.setVariant(fox.getVariant());
+                    }
+                    if (mob instanceof Horse horse && ageableMob instanceof Horse babyHorse
+                            && babyHorse instanceof Horse babyHorseAccess
+                            && horse instanceof Horse horseAccess) {
+                        babyHorseAccess.setVariant(horseAccess.getVariant());
+                    }
+                    if (mob instanceof Sheep sheep && ageableMob instanceof Sheep babySheep) {
+                        babySheep.setColor(sheep.getColor());
+                    }
+                    if (mob instanceof Panda panda && ageableMob instanceof Panda babyPanda) {
+                        babyPanda.setMainGene(panda.getMainGene());
+                        babyPanda.setHiddenGene(panda.getHiddenGene());
+                    }
+                    if (mob instanceof Axolotl axolotl && ageableMob instanceof Axolotl babyAxolotlAccess) {
+                        babyAxolotlAccess.setVariant(axolotl.getVariant());
+                    }
+                    if (mob instanceof Llama llama && ageableMob instanceof Llama babyLlamaAccess) {
+                        babyLlamaAccess.setVariant(llama.getVariant());
+                    }
+                    if (mob instanceof Rabbit rabbit && ageableMob instanceof Rabbit bunnyAccess) {
+                        bunnyAccess.setVariant(rabbit.getVariant());
+                    }
+                    if (mob instanceof Cat cat && ageableMob instanceof Cat kittenAccess) {
+                        kittenAccess.setVariant(cat.getVariant());
+                    }
                     ageableMob.setBaby(true);
                     ageableMob.setPos(pos);
                     spawnWithConversionEffect(serverLevel, ageableMob);
                 }
+                return;
+            }
+
+            if (entity instanceof HoglinBase && !entity.isBaby()) {
+                if (entity instanceof Hoglin hoglin) {
+                    hoglin.setBaby(true);
+                    hoglin.setPos(pos);
+                    spawnWithConversionEffect(serverLevel, hoglin);
+                }
+                if (entity instanceof Zoglin zoglin) {
+                    zoglin.setBaby(true);
+                    zoglin.setPos(pos);
+                    spawnWithConversionEffect(serverLevel, zoglin);
+                }
+                return;
+            }
+
+            if (entity instanceof Piglin piglin && !entity.isBaby()) {
+                piglin.setBaby(true);
+                piglin.setPos(pos);
+                spawnWithConversionEffect(serverLevel, piglin);
+                return;
+            }
+
+            if (entity instanceof ZombifiedPiglin zombifiedPiglin && !entity.isBaby()) {
+                zombifiedPiglin.setBaby(true);
+                zombifiedPiglin.setPos(pos);
+                spawnWithConversionEffect(serverLevel, zombifiedPiglin);
                 return;
             }
 
