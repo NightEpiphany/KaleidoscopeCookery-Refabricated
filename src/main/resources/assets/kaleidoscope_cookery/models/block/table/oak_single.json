@@ -1,6 +1,7 @@
 {
   "parent": "kaleidoscope_cookery:block/table/single",
   "textures": {
-    "particle": "kaleidoscope_cookery:block/table/oak"
+    "table": "kaleidoscope_cookery:block/table/oak",
+    "particle": "kaleidoscope_cookery:block/furniture_particle/oak"
   }
 }
