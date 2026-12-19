@@ -1,6 +1,7 @@
 {
   "parent": "kaleidoscope_cookery:block/table/middle_rot",
   "textures": {
-    "particle": "kaleidoscope_cookery:block/table/pale_oak"
+    "table": "kaleidoscope_cookery:block/table/pale_oak",
+    "particle": "kaleidoscope_cookery:block/furniture_particle/pale_oak"
   }
 }
