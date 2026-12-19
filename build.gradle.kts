@@ -59,7 +59,7 @@ dependencies {
 	implementation("maven.modrinth:farmers-delight-refabricated:${providers.gradleProperty("fdrf_version").get()}") {
 		exclude(group = "net.fabricmc")
 	}
-	implementation("maven.modrinth:rrv:${providers.gradleProperty("rrv_version").get()}") {
+	compileOnly("maven.modrinth:rrv:${providers.gradleProperty("rrv_version").get()}") {
 		exclude(group = "net.fabricmc.fabric-api")
 		exclude(group = "eu.pb4")
 	}
@@ -74,10 +74,10 @@ dependencies {
     // Apple skin
 	implementation("maven.modrinth:EsAfCjCV:isur8gjV")
 	implementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${providers.gradleProperty("forge_config_api_version").get()}")
-	compileOnly("mezz.jei:jei-${providers.gradleProperty("jei_version").get()}")
-	compileOnly("maven.modrinth:kaleidoscope-tavern-refabricated:${providers.gradleProperty("kaleidoscope_tavern_version").get()}-fabric+mc26.3")
+	implementation("mezz.jei:jei-${providers.gradleProperty("jei_version").get()}")
+	implementation ("maven.modrinth:kaleidoscope-tavern-refabricated:${providers.gradleProperty("kaleidoscope_tavern_version").get()}-fabric+mc${providers.gradleProperty("minecraft_version").get()}")
 	// Mezz config
-	compileOnly("maven.modrinth:7tEfOcA7:rwxkWbVa")
+	implementation("maven.modrinth:7tEfOcA7:eIOqHf2u")
 	implementation("eu.pb4:trinkets:${providers.gradleProperty("trinkets_version").get()}")
 	testImplementation("net.fabricmc:fabric-loader-junit:${providers.gradleProperty("loader_version").get()}")
 	// Yyz backpack
