@@ -1,6 +1,7 @@
 {
   "parent": "kaleidoscope_cookery:block/cook_stool/cook_stool",
   "textures": {
-    "particle": "kaleidoscope_cookery:block/cook_stool/cherry"
+    "stool": "kaleidoscope_cookery:block/cook_stool/cherry",
+    "particle": "kaleidoscope_cookery:block/furniture_particle/cherry"
   }
 }

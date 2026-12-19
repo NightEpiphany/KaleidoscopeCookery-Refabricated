@@ -1,6 +1,7 @@
 {
   "parent": "kaleidoscope_cookery:block/chair/chair",
   "textures": {
-    "particle": "kaleidoscope_cookery:block/chair/mangrove"
+    "chair": "kaleidoscope_cookery:block/chair/mangrove",
+    "particle": "kaleidoscope_cookery:block/furniture_particle/mangrove"
   }
 }
