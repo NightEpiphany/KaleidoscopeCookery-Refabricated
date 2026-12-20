@@ -60,6 +60,7 @@ public class SteamerBlockEntity extends BaseBlockEntity implements ISteamer {
     // 0-3 是下层蒸笼，4-7 是上层蒸笼
     private final NonNullList<ItemStack> items = NonNullList.withSize(8, ItemStack.EMPTY);
     private final int[] cookingProgress = new int[8];
+    // 正数为蒸制所需时长，0 表示空槽，-1 表示已蒸熟。
     private final int[] cookingTime = new int[8];
 
     private int litLevel = 0;
@@ -112,7 +113,7 @@ public class SteamerBlockEntity extends BaseBlockEntity implements ISteamer {
         if (level.getGameTime() % 5 == 0) {
             updateLitLevel(level);
 
-            // 如果有蒸熟的，且进度为 -1，那么释放蒸汽粒子
+            // 有蒸熟的食物时释放蒸汽粒子
             for (int i = 0; i < this.items.size(); i++) {
                 if (this.cookingTime[i] == -1) {
                     this.makeRipeParticles(level, worldPosition);
@@ -216,7 +217,7 @@ public class SteamerBlockEntity extends BaseBlockEntity implements ISteamer {
         boolean hasCooking = false;
         for (int i = 0; i < steamer.items.size(); i++) {
             ItemStack stack = steamer.items.get(i);
-            if (stack.isEmpty()) {
+            if (stack.isEmpty() || steamer.cookingTime[i] <= 0) {
                 continue;
             }
             hasCooking = true;
@@ -246,7 +247,7 @@ public class SteamerBlockEntity extends BaseBlockEntity implements ISteamer {
         boolean hasCooking = false;
 
         for (int i = 0; i < steamer.items.size(); i++) {
-            if (steamer.cookingProgress[i] > 0) {
+            if (steamer.cookingTime[i] > 0 && steamer.cookingProgress[i] > 0) {
                 hasCooking = true;
                 steamer.cookingProgress[i] = Math.clamp(steamer.cookingProgress[i] - 2, 0, steamer.cookingTime[i]);
             }
