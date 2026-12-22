@@ -124,6 +124,7 @@ public final class ModItems {
     public static final Item SAKURA_FUBUKI_TEA_BAG = registerItem(ModItemIds.SAKURA_FUBUKI_TEA_BAG);
     public static final Item BARLEY_TEA_BAG = registerItem(ModItemIds.BARLEY_TEA_BAG);
     public static final Item BUTTER_TEA_BAG = registerItem(ModItemIds.BUTTER_TEA_BAG);
+    public static final Item SNOWCAP_TEA_BAG = registerItem(ModItemIds.SNOWCAP_TEA_BAG);
 
     // Cook stools
     public static final Item COOK_STOOL_OAK = registerItemViaBlock(ModBlockItemIds.COOK_STOOL_OAK, ModBlocks.COOK_STOOL_OAK);

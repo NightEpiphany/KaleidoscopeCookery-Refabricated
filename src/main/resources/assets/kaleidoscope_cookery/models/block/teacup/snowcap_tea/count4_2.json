@@ -1,0 +1,212 @@
+{
+  "format_version": "26.3",
+  "texture_size": [32, 32],
+  "textures": {
+    "0": "kaleidoscope_cookery:block/teacup/snowcap_tea",
+    "particle": "kaleidoscope_cookery:block/teacup/snowcap_tea"
+  },
+  "elements": [
+    {
+      "name": "Tray",
+      "from": [1, 0, 1],
+      "to": [15, 1, 15],
+      "faces": {
+        "north": {"uv": [0.5, 0.5, 7.5, 1], "texture": "#0"},
+        "east": {"uv": [0.5, 0.5, 7.5, 1], "texture": "#0"},
+        "south": {"uv": [0.5, 0.5, 7.5, 1], "texture": "#0"},
+        "west": {"uv": [0.5, 0.5, 7.5, 1], "texture": "#0"},
+        "up": {"uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0"},
+        "down": {"uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Cut ice foot",
+      "from": [2.5, 1, 2.5],
+      "to": [6.5, 2, 6.5],
+      "faces": {
+        "north": {"uv": [11, 6, 13, 6.5], "texture": "#0"},
+        "east": {"uv": [11, 6, 13, 6.5], "texture": "#0"},
+        "south": {"uv": [11, 6, 13, 6.5], "texture": "#0"},
+        "west": {"uv": [11, 6, 13, 6.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Snow-rimmed ice cup",
+      "from": [2.0, 2, 2.0],
+      "to": [7.0, 6, 7.0],
+      "faces": {
+        "north": {"uv": [8, 0.5, 10.5, 4.5], "texture": "#0"},
+        "east": {"uv": [8, 0.5, 10.5, 4.5], "texture": "#0"},
+        "south": {"uv": [8, 0.5, 10.5, 4.5], "texture": "#0"},
+        "west": {"uv": [8, 0.5, 10.5, 4.5], "texture": "#0"},
+        "up": {"uv": [13.5, 6, 16, 8.5], "texture": "#0"},
+        "down": {"uv": [8, 6, 10.5, 8.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Cut ice foot",
+      "from": [9.5, 1, 2.5],
+      "to": [13.5, 2, 6.5],
+      "faces": {
+        "north": {"uv": [11, 6, 13, 6.5], "texture": "#0"},
+        "east": {"uv": [11, 6, 13, 6.5], "texture": "#0"},
+        "south": {"uv": [11, 6, 13, 6.5], "texture": "#0"},
+        "west": {"uv": [11, 6, 13, 6.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Snow-rimmed ice cup",
+      "from": [9.0, 2, 2.0],
+      "to": [14.0, 6, 7.0],
+      "faces": {
+        "north": {"uv": [8, 0.5, 10.5, 4.5], "texture": "#0"},
+        "east": {"uv": [8, 0.5, 10.5, 4.5], "texture": "#0"},
+        "south": {"uv": [8, 0.5, 10.5, 4.5], "texture": "#0"},
+        "west": {"uv": [8, 0.5, 10.5, 4.5], "texture": "#0"},
+        "up": {"uv": [13.5, 6, 16, 8.5], "texture": "#0"},
+        "down": {"uv": [8, 6, 10.5, 8.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Cut ice foot",
+      "from": [2.5, 1, 9.5],
+      "to": [6.5, 2, 13.5],
+      "faces": {
+        "north": {"uv": [11, 6, 13, 6.5], "texture": "#0"},
+        "east": {"uv": [11, 6, 13, 6.5], "texture": "#0"},
+        "south": {"uv": [11, 6, 13, 6.5], "texture": "#0"},
+        "west": {"uv": [11, 6, 13, 6.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Ice wall",
+      "from": [2.0, 2, 9.0],
+      "to": [3.0, 6, 14.0],
+      "faces": {
+        "north": {"uv": [11, 0.5, 11.5, 2.5], "texture": "#0"},
+        "east": {"uv": [14, 0.5, 15.5, 2.5], "texture": "#0"},
+        "south": {"uv": [11, 0.5, 11.5, 2.5], "texture": "#0"},
+        "west": {"uv": [11, 0.5, 13.5, 2.5], "texture": "#0"},
+        "up": {"uv": [11, 3, 11.5, 5.5], "texture": "#0"},
+        "down": {"uv": [8, 6, 8.5, 8.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Ice wall",
+      "from": [3.0, 2, 9.0],
+      "to": [6.0, 6, 10.0],
+      "faces": {
+        "north": {"uv": [11.5, 0.5, 13, 2.5], "texture": "#0"},
+        "south": {"uv": [14, 0.5, 15.5, 2.5], "texture": "#0"},
+        "up": {"uv": [11.5, 3, 13, 3.5], "texture": "#0"},
+        "down": {"uv": [8.5, 6, 10, 6.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Ice wall",
+      "from": [6.0, 2, 9.0],
+      "to": [7.0, 6, 14.0],
+      "faces": {
+        "north": {"uv": [13, 0.5, 13.5, 2.5], "texture": "#0"},
+        "east": {"uv": [11, 0.5, 13.5, 2.5], "texture": "#0"},
+        "south": {"uv": [13, 0.5, 13.5, 2.5], "texture": "#0"},
+        "west": {"uv": [14, 0.5, 15.5, 2.5], "texture": "#0"},
+        "up": {"uv": [13, 3, 13.5, 5.5], "texture": "#0"},
+        "down": {"uv": [10, 6, 10.5, 8.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Ice wall",
+      "from": [3.0, 2, 13.0],
+      "to": [6.0, 6, 14.0],
+      "faces": {
+        "north": {"uv": [14, 0.5, 15.5, 2.5], "texture": "#0"},
+        "south": {"uv": [11.5, 0.5, 13, 2.5], "texture": "#0"},
+        "up": {"uv": [11.5, 5, 13, 5.5], "texture": "#0"},
+        "down": {"uv": [8.5, 8, 10, 8.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Hollow base",
+      "from": [3.0, 2, 10.0],
+      "to": [6.0, 3, 13.0],
+      "faces": {
+        "up": {"uv": [11.5, 3.5, 13, 5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Cut ice foot",
+      "from": [9.5, 1, 9.5],
+      "to": [13.5, 2, 13.5],
+      "faces": {
+        "north": {"uv": [11, 6, 13, 6.5], "texture": "#0"},
+        "east": {"uv": [11, 6, 13, 6.5], "texture": "#0"},
+        "south": {"uv": [11, 6, 13, 6.5], "texture": "#0"},
+        "west": {"uv": [11, 6, 13, 6.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Ice wall",
+      "from": [9.0, 2, 9.0],
+      "to": [10.0, 6, 14.0],
+      "faces": {
+        "north": {"uv": [11, 0.5, 11.5, 2.5], "texture": "#0"},
+        "east": {"uv": [14, 0.5, 15.5, 2.5], "texture": "#0"},
+        "south": {"uv": [11, 0.5, 11.5, 2.5], "texture": "#0"},
+        "west": {"uv": [11, 0.5, 13.5, 2.5], "texture": "#0"},
+        "up": {"uv": [11, 3, 11.5, 5.5], "texture": "#0"},
+        "down": {"uv": [8, 6, 8.5, 8.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Ice wall",
+      "from": [10.0, 2, 9.0],
+      "to": [13.0, 6, 10.0],
+      "faces": {
+        "north": {"uv": [11.5, 0.5, 13, 2.5], "texture": "#0"},
+        "south": {"uv": [14, 0.5, 15.5, 2.5], "texture": "#0"},
+        "up": {"uv": [11.5, 3, 13, 3.5], "texture": "#0"},
+        "down": {"uv": [8.5, 6, 10, 6.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Ice wall",
+      "from": [13.0, 2, 9.0],
+      "to": [14.0, 6, 14.0],
+      "faces": {
+        "north": {"uv": [13, 0.5, 13.5, 2.5], "texture": "#0"},
+        "east": {"uv": [11, 0.5, 13.5, 2.5], "texture": "#0"},
+        "south": {"uv": [13, 0.5, 13.5, 2.5], "texture": "#0"},
+        "west": {"uv": [14, 0.5, 15.5, 2.5], "texture": "#0"},
+        "up": {"uv": [13, 3, 13.5, 5.5], "texture": "#0"},
+        "down": {"uv": [10, 6, 10.5, 8.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Ice wall",
+      "from": [10.0, 2, 13.0],
+      "to": [13.0, 6, 14.0],
+      "faces": {
+        "north": {"uv": [14, 0.5, 15.5, 2.5], "texture": "#0"},
+        "south": {"uv": [11.5, 0.5, 13, 2.5], "texture": "#0"},
+        "up": {"uv": [11.5, 5, 13, 5.5], "texture": "#0"},
+        "down": {"uv": [8.5, 8, 10, 8.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Hollow base",
+      "from": [10.0, 2, 10.0],
+      "to": [13.0, 3, 13.0],
+      "faces": {
+        "up": {"uv": [11.5, 3.5, 13, 5], "texture": "#0"}
+      }
+    }
+  ],
+  "groups": [
+    {"name": "Wooden tea tray", "origin": [8, 1, 8], "color": 0, "children": [0]},
+    {"name": "Snowcap tea 1", "origin": [4.5, 1, 4.5], "color": 1, "children": [1, 2]},
+    {"name": "Snowcap tea 2", "origin": [11.5, 1, 4.5], "color": 2, "children": [3, 4]},
+    {"name": "Empty ice cup 3", "origin": [4.5, 1, 11.5], "color": 3, "children": [5, 6, 7, 8, 9, 10]},
+    {"name": "Empty ice cup 4", "origin": [11.5, 1, 11.5], "color": 4, "children": [11, 12, 13, 14, 15, 16]}
+  ]
+}

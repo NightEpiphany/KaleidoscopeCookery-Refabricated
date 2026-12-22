@@ -1,6 +1,7 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.datagen.recipe;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.datagen.builder.TeapotBuilder;
+import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.TeacupRegistry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -57,6 +58,14 @@ public class TeapotRecipeProvider extends ModRecipeProvider {
                 .setIngredient(Items.PINK_PETALS)
                 .setResult(TeacupRegistry.getItem(TeacupRegistry.SAKURA_FUBUKI))
                 .setTime(240)
+                .save(consumer);
+
+        TeapotBuilder.builder()
+                .setTeaFluid(Fluids.WATER)
+                .setIngredient(ModItems.SNOWCAP_TEA_BAG)
+                .setIngredientCount(1)
+                .setResult(TeacupRegistry.getItem(TeacupRegistry.SNOWCAP_TEA))
+                .setTime(2400)
                 .save(consumer);
     }
 }

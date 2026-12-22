@@ -33,6 +33,7 @@ public final class ModItemIds {
     public static final ResourceKey<Item> SAKURA_FUBUKI_TEA_BAG = key("sakura_fubuki_tea_bag");
     public static final ResourceKey<Item> BARLEY_TEA_BAG = key("barley_tea_bag");
     public static final ResourceKey<Item> BUTTER_TEA_BAG = key("butter_tea_bag");
+    public static final ResourceKey<Item> SNOWCAP_TEA_BAG = key("snowcap_tea_bag");
     public static final ResourceKey<Item> TOMATO = key("tomato");
     public static final ResourceKey<Item> RED_CHILI = key("red_chili");
     public static final ResourceKey<Item> GREEN_CHILI = key("green_chili");

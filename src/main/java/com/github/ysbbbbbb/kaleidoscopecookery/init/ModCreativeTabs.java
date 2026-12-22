@@ -245,6 +245,7 @@ public final class ModCreativeTabs {
                     output.accept(ModItems.BILUOCHUN_TEA_BAG);
                     output.accept(ModItems.OOLONG_TEA_BAG);
                     output.accept(ModItems.SAKURA_FUBUKI_TEA_BAG);
+                    output.accept(ModItems.SNOWCAP_TEA_BAG);
                     output.accept(ModItems.BARLEY_TEA_BAG);
                     output.accept(ModItems.BUTTER_TEA_BAG);
                     output.accept(ModItems.CLAY_POT_MILK_TEA);

@@ -299,6 +299,15 @@ public class ShapedRecipeProvider extends ModRecipeProvider {
                 .unlockedBy("has_ingot_copper", has(Items.COPPER_INGOT))
                 .save(consumer);
 
+        this.shaped(RecipeCategory.FOOD, ModItems.SNOWCAP_TEA_BAG)
+                .pattern("LLL")
+                .pattern("LCL")
+                .pattern("LLL")
+                .define('C', Items.ICE_BALL)
+                .define('L', ModItems.DRIED_TEA_LEAVES)
+                .unlockedBy("has_dried_tea_leaves", has(ModItems.DRIED_TEA_LEAVES))
+                .save(consumer);
+
         this.shaped(RecipeCategory.MISC, ModItems.TRASH_CAN)
                 .pattern("III")
                 .pattern("ICI")

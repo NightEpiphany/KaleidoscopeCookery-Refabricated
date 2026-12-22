@@ -156,6 +156,15 @@ public class StockpotRecipeProvider extends ModRecipeProvider {
                 .save(consumer, "four_joy_meatball_soup");
 
         StockpotRecipeBuilder.builder()
+                .addInput(TagCommon.RAW_FISHES_SALMON, TagCommon.RAW_FISHES_SALMON,
+                        TagCommon.CROPS_LETTUCE, TagCommon.CROPS_LETTUCE, Items.ICE_CRYSTAL)
+                .setSoupBase(ModSoupBases.MILK)
+                .setFinishedTexture(modLoc("stockpot/ice_crystal_salmon_hotpot"))
+                .setFinishedBubbleColor(0xD9F5FF)
+                .setResult(FoodBiteRegistry.getItem(FoodBiteRegistry.ICE_CRYSTAL_SALMON_HOTPOT), 1)
+                .save(consumer, "ice_crystal_salmon_hotpot");
+
+        StockpotRecipeBuilder.builder()
                 .addInput(TagCommon.CROPS_CHILI_PEPPER, TagCommon.CROPS_CHILI_PEPPER,
                         TagCommon.RAW_CHICKEN, TagCommon.RAW_CHICKEN, TagCommon.RAW_CHICKEN)
                 .setSoupBase(ModSoupBases.LAVA)
@@ -326,6 +335,14 @@ public class StockpotRecipeProvider extends ModRecipeProvider {
                 .addInput(ModItems.RAW_MEATBALL)
                 .setResult(FoodBiteRegistry.getItem(FoodBiteRegistry.FOUR_JOY_MEATBALL_SOUP), 1)
                 .save(consumer, "four_joy_meatball_soup");
+
+        FlexStockpotRecipeBuilder.builder()
+                .addInput(TagCommon.RAW_FISHES_SALMON, TagCommon.CROPS_LETTUCE, Items.ICE_CRYSTAL)
+                .setSoupBase(ModSoupBases.MILK)
+                .setFinishedTexture(modLoc("stockpot/ice_crystal_salmon_hotpot"))
+                .setFinishedBubbleColor(0xD9F5FF)
+                .setResult(FoodBiteRegistry.getItem(FoodBiteRegistry.ICE_CRYSTAL_SALMON_HOTPOT), 1)
+                .save(consumer, "ice_crystal_salmon_hotpot");
 
         FlexStockpotRecipeBuilder.builder()
                 .addInput(TagCommon.CROPS_CHILI_PEPPER, TagCommon.RAW_CHICKEN)

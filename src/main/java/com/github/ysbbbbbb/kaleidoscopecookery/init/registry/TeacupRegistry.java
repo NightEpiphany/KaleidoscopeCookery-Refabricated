@@ -26,6 +26,7 @@ public final class TeacupRegistry {
     public static final Identifier BILUOCHUN = id("biluochun");
     public static final Identifier OOLONG = id("oolong");
     public static final Identifier SAKURA_FUBUKI = id("sakura_fubuki");
+    public static final Identifier SNOWCAP_TEA = id("snowcap_tea");
     public static final Identifier FLOWER_TEA = id("flower_tea");
     public static final Identifier BUTTER_TEA = id("butter_tea");
     public static final Identifier MYSTERY_TEA = id("mystery_tea");
@@ -56,6 +57,10 @@ public final class TeacupRegistry {
         registerTeacupData(BILUOCHUN, TeacupData.create(4).addEffect(() ->
                 new MobEffectInstance(ModEffects.PROJECTILE_DODGE, 6 * 60 * 20))
         );
+
+        registerTeacupData(SNOWCAP_TEA, TeacupData.create(4)
+                .addEffect(() -> new MobEffectInstance(MobEffects.SPEED, 6 * 60 * 20))
+                .setAnimateTick(FoodBiteAnimateTicks.SNOWCAP_TEA_ANIMATE_TICK));
 
         registerTeacupData(OOLONG, TeacupData.create(4)
                 .addEffect(() -> new MobEffectInstance(MobEffects.SLOW_FALLING, 6 * 60 * 20))

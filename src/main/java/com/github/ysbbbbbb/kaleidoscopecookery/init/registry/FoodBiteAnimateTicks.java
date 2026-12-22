@@ -49,6 +49,19 @@ public final class FoodBiteAnimateTicks {
         }
     };
 
+    public static final AnimateTick SNOWCAP_TEA_ANIMATE_TICK = new AnimateTick() {
+        @Override
+        public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+            if (random.nextInt(20) == 0) {
+                level.addParticle(ParticleTypes.SNOWFLAKE,
+                        pos.getX() + 0.25 + random.nextDouble() * 0.5,
+                        pos.getY() + 0.75,
+                        pos.getZ() + 0.25 + random.nextDouble() * 0.5,
+                        0, 0, 0);
+            }
+        }
+    };
+
     public static final AnimateTick POT_SOUP_ANIMATE_TICK = new AnimateTick() {
         @Override
         public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {

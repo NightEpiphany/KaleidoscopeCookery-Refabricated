@@ -1,0 +1,53 @@
+{
+  "format_version": "26.3",
+  "texture_size": [32, 32],
+  "textures": {
+    "0": "kaleidoscope_cookery:block/teacup/snowcap_tea",
+    "particle": "kaleidoscope_cookery:block/teacup/snowcap_tea"
+  },
+  "elements": [
+    {
+      "name": "Tray",
+      "from": [1, 0, 1],
+      "to": [15, 1, 15],
+      "faces": {
+        "north": {"uv": [0.5, 0.5, 7.5, 1], "texture": "#0"},
+        "east": {"uv": [0.5, 0.5, 7.5, 1], "texture": "#0"},
+        "south": {"uv": [0.5, 0.5, 7.5, 1], "texture": "#0"},
+        "west": {"uv": [0.5, 0.5, 7.5, 1], "texture": "#0"},
+        "up": {"uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0"},
+        "down": {"uv": [0.5, 0.5, 7.5, 7.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Cut ice foot",
+      "from": [6, 1, 6],
+      "to": [10, 2, 10],
+      "rotation": {"angle": 22.5, "axis": "y", "origin": [8, 1, 8]},
+      "faces": {
+        "north": {"uv": [11, 6, 13, 6.5], "texture": "#0"},
+        "east": {"uv": [11, 6, 13, 6.5], "texture": "#0"},
+        "south": {"uv": [11, 6, 13, 6.5], "texture": "#0"},
+        "west": {"uv": [11, 6, 13, 6.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Snow-rimmed ice cup",
+      "from": [5.5, 2, 5.5],
+      "to": [10.5, 6, 10.5],
+      "rotation": {"angle": 22.5, "axis": "y", "origin": [8, 1, 8]},
+      "faces": {
+        "north": {"uv": [8, 0.5, 10.5, 4.5], "texture": "#0"},
+        "east": {"uv": [8, 0.5, 10.5, 4.5], "texture": "#0"},
+        "south": {"uv": [8, 0.5, 10.5, 4.5], "texture": "#0"},
+        "west": {"uv": [8, 0.5, 10.5, 4.5], "texture": "#0"},
+        "up": {"uv": [13.5, 6, 16, 8.5], "texture": "#0"},
+        "down": {"uv": [8, 6, 10.5, 8.5], "texture": "#0"}
+      }
+    }
+  ],
+  "groups": [
+    {"name": "Wooden tea tray", "origin": [8, 1, 8], "color": 0, "children": [0]},
+    {"name": "Snowcap tea 1", "origin": [8, 1, 8], "color": 1, "children": [1, 2]}
+  ]
+}

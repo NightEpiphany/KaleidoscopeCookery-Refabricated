@@ -1,0 +1,17 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "finished_bubble_color": 14284287,
+  "finished_texture": "kaleidoscope_cookery:stockpot/ice_crystal_salmon_hotpot",
+  "ingredients": [
+    "#c:foods/raw_salmon",
+    "#c:foods/raw_salmon",
+    "#c:crops/lettuce",
+    "#c:crops/lettuce",
+    "minecraft:ice_crystal"
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_cookery:ice_crystal_salmon_hotpot"
+  },
+  "soup_base": "kaleidoscope_cookery:milk"
+}

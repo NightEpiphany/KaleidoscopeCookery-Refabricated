@@ -612,6 +612,15 @@ public interface ModFoods {
             .nutrition(13).saturationModifier(0.615F)
             .alwaysEdible().build();
 
+    // 冰晶鲑鱼锅
+    FoodProperties ICE_CRYSTAL_SALMON_HOTPOT_BLOCK = (new FoodProperties.Builder())
+            .nutrition(4).saturationModifier(0.667F)
+            .alwaysEdible().build();
+
+    FoodProperties ICE_CRYSTAL_SALMON_HOTPOT_ITEM = (new FoodProperties.Builder())
+            .nutrition(12).saturationModifier(0.667F)
+            .alwaysEdible().build();
+
     // 椒麻鸡
     FoodProperties NUMBING_SPICY_CHICKEN_BLOCK = (new FoodProperties.Builder())
             .nutrition(3).saturationModifier(0.667F)

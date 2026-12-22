@@ -62,6 +62,7 @@ public final class FoodBiteRegistry {
     public static Identifier STUFFED_TIGER_SKIN_PEPPER;
     public static Identifier SPICY_RABBIT_HEAD;
     public static Identifier FOUR_JOY_MEATBALL_SOUP;
+    public static Identifier ICE_CRYSTAL_SALMON_HOTPOT;
     public static Identifier NUMBING_SPICY_CHICKEN;
     public static Identifier FRIED_CATERPILLAR;
     public static Identifier FRIED_SPRING_ROLL;
@@ -218,6 +219,13 @@ public final class FoodBiteRegistry {
                 .create(4, FOUR_JOY_MEATBALL_SOUP_BLOCK, FOUR_JOY_MEATBALL_SOUP_ITEM, ModConsumables.FOUR_JOY_MEATBALL_SOUP_BLOCK, ModConsumables.FOUR_JOY_MEATBALL_SOUP_ITEM)
                 .setSoundType(BlockSoundSets.DECORATED_POT)
                 .bowlAABB());
+
+        ICE_CRYSTAL_SALMON_HOTPOT = INSTANCE.registerFoodData("ice_crystal_salmon_hotpot", FoodData
+                .create(3, ICE_CRYSTAL_SALMON_HOTPOT_BLOCK, ICE_CRYSTAL_SALMON_HOTPOT_ITEM,
+                        ModConsumables.ICE_CRYSTAL_SALMON_HOTPOT_BLOCK, ModConsumables.ICE_CRYSTAL_SALMON_HOTPOT_ITEM)
+                .setSoundType(BlockSoundSets.DECORATED_POT)
+                .bowlAABB()
+                .potSoupAnimateTick());
 
         NUMBING_SPICY_CHICKEN = INSTANCE.registerFoodData("numbing_spicy_chicken", FoodData
                 .create(3, NUMBING_SPICY_CHICKEN_BLOCK, NUMBING_SPICY_CHICKEN_ITEM, ModConsumables.NUMBING_SPICY_CHICKEN_BLOCK, ModConsumables.NUMBING_SPICY_CHICKEN_ITEM)
