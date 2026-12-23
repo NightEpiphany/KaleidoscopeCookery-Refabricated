@@ -56,11 +56,9 @@ public class KitchenShovelItem extends ShovelItem {
         Player player = context.getPlayer();
         ItemStack stack = context.getItemInHand();
 
-        if (level.getBlockEntity(clickedPos) instanceof PotBlockEntity potBlockEntity
-            && player != null && player.isSecondaryUseActive()
-            && potBlockEntity.getStatus() == PotBlockEntity.FINISHED
-            && !potBlockEntity.hasCarrier()) {
-            potBlockEntity.takeOutProduct(level, player, stack);
+        if (player != null && player.isSecondaryUseActive()
+                && level.getBlockEntity(clickedPos) instanceof PotBlockEntity pot
+                && pot.takeOutProduct(level, player, stack)) {
             return InteractionResult.SUCCESS;
         }
 
