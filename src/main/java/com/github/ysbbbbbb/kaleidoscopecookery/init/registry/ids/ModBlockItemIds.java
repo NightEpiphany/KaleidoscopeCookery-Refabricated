@@ -47,6 +47,7 @@ public final class ModBlockItemIds {
     public static final BlockItemId COOK_STOOL_JUNGLE = id("cook_stool_jungle", "cook_stool_jungle");
     public static final BlockItemId COOK_STOOL_MANGROVE = id("cook_stool_mangrove", "cook_stool_mangrove");
     public static final BlockItemId COOK_STOOL_WARPED = id("cook_stool_warped", "cook_stool_warped");
+    public static final BlockItemId COOK_STOOL_ICE = id("cook_stool_ice", "cook_stool_ice");
     public static final BlockItemId CHAIR_OAK = id("chair_oak", "chair_oak");
     public static final BlockItemId CHAIR_POPLAR = id("chair_poplar", "chair_poplar");
     public static final BlockItemId CHAIR_PALE_OAK = id("chair_pale_oak", "chair_pale_oak");
@@ -60,6 +61,7 @@ public final class ModBlockItemIds {
     public static final BlockItemId CHAIR_JUNGLE = id("chair_jungle", "chair_jungle");
     public static final BlockItemId CHAIR_MANGROVE = id("chair_mangrove", "chair_mangrove");
     public static final BlockItemId CHAIR_WARPED = id("chair_warped", "chair_warped");
+    public static final BlockItemId CHAIR_ICE = id("chair_ice", "chair_ice");
     public static final BlockItemId TABLE_OAK = id("table_oak", "table_oak");
     public static final BlockItemId TABLE_POPLAR = id("table_poplar", "table_poplar");
     public static final BlockItemId TABLE_PALE_OAK = id("table_pale_oak", "table_pale_oak");
@@ -73,6 +75,7 @@ public final class ModBlockItemIds {
     public static final BlockItemId TABLE_JUNGLE = id("table_jungle", "table_jungle");
     public static final BlockItemId TABLE_MANGROVE = id("table_mangrove", "table_mangrove");
     public static final BlockItemId TABLE_WARPED = id("table_warped", "table_warped");
+    public static final BlockItemId TABLE_ICE = id("table_ice", "table_ice");
     public static final BlockItemId RECIPE_ITEM = id("recipe_block", "recipe_item");
     public static final BlockItemId TOMATO_SEED = id("tomato_crop", "tomato_seed");
     public static final BlockItemId CHILI_SEED = id("chili_crop", "chili_seed");

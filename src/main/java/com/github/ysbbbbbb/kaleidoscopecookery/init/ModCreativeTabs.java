@@ -97,6 +97,7 @@ public final class ModCreativeTabs {
                     output.accept(ModItems.COOK_STOOL_JUNGLE);
                     output.accept(ModItems.COOK_STOOL_MANGROVE);
                     output.accept(ModItems.COOK_STOOL_WARPED);
+                    output.accept(ModItems.COOK_STOOL_ICE);
                     // 椅子
                     output.accept(ModItems.CHAIR_OAK);
                     output.accept(ModItems.CHAIR_PALE_OAK);
@@ -111,6 +112,7 @@ public final class ModCreativeTabs {
                     output.accept(ModItems.CHAIR_JUNGLE);
                     output.accept(ModItems.CHAIR_MANGROVE);
                     output.accept(ModItems.CHAIR_WARPED);
+                    output.accept(ModItems.CHAIR_ICE);
                     // 桌子
                     output.accept(ModItems.TABLE_OAK);
                     output.accept(ModItems.TABLE_PALE_OAK);
@@ -125,6 +127,7 @@ public final class ModCreativeTabs {
                     output.accept(ModItems.TABLE_JUNGLE);
                     output.accept(ModItems.TABLE_MANGROVE);
                     output.accept(ModItems.TABLE_WARPED);
+                    output.accept(ModItems.TABLE_ICE);
                     output.accept(ModItems.LONG_BENCH);
                     output.accept(ModItems.EIGHT_IMMORTALS_TABLE);
                     output.accept(ModItems.RED_LANTERN);

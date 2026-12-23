@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "kaleidoscope_cookery:block/cook_stool/ice",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "kaleidoscope_cookery:block/cook_stool/ice"
+    },
+    "facing=south": {
+      "model": "kaleidoscope_cookery:block/cook_stool/ice",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "kaleidoscope_cookery:block/cook_stool/ice",
+      "y": 270
+    }
+  }
+}

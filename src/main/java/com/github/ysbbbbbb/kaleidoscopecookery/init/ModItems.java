@@ -140,6 +140,7 @@ public final class ModItems {
     public static final Item COOK_STOOL_JUNGLE = registerItemViaBlock(ModBlockItemIds.COOK_STOOL_JUNGLE, ModBlocks.COOK_STOOL_JUNGLE);
     public static final Item COOK_STOOL_MANGROVE = registerItemViaBlock(ModBlockItemIds.COOK_STOOL_MANGROVE, ModBlocks.COOK_STOOL_MANGROVE);
     public static final Item COOK_STOOL_WARPED = registerItemViaBlock(ModBlockItemIds.COOK_STOOL_WARPED, ModBlocks.COOK_STOOL_WARPED);
+    public static final Item COOK_STOOL_ICE = registerItemViaBlock(ModBlockItemIds.COOK_STOOL_ICE, ModBlocks.COOK_STOOL_ICE);
 
     // Chairs
     public static final Item CHAIR_OAK = registerItemViaBlock(ModBlockItemIds.CHAIR_OAK, ModBlocks.CHAIR_OAK);
@@ -155,6 +156,7 @@ public final class ModItems {
     public static final Item CHAIR_JUNGLE = registerItemViaBlock(ModBlockItemIds.CHAIR_JUNGLE, ModBlocks.CHAIR_JUNGLE);
     public static final Item CHAIR_MANGROVE = registerItemViaBlock(ModBlockItemIds.CHAIR_MANGROVE, ModBlocks.CHAIR_MANGROVE);
     public static final Item CHAIR_WARPED = registerItemViaBlock(ModBlockItemIds.CHAIR_WARPED, ModBlocks.CHAIR_WARPED);
+    public static final Item CHAIR_ICE = registerItemViaBlock(ModBlockItemIds.CHAIR_ICE, ModBlocks.CHAIR_ICE);
 
     // Tables
     public static final Item TABLE_OAK = registerItemViaBlock(ModBlockItemIds.TABLE_OAK, ModBlocks.TABLE_OAK);
@@ -170,6 +172,7 @@ public final class ModItems {
     public static final Item TABLE_JUNGLE = registerItemViaBlock(ModBlockItemIds.TABLE_JUNGLE, ModBlocks.TABLE_JUNGLE);
     public static final Item TABLE_MANGROVE = registerItemViaBlock(ModBlockItemIds.TABLE_MANGROVE, ModBlocks.TABLE_MANGROVE);
     public static final Item TABLE_WARPED = registerItemViaBlock(ModBlockItemIds.TABLE_WARPED, ModBlocks.TABLE_WARPED);
+    public static final Item TABLE_ICE = registerItemViaBlock(ModBlockItemIds.TABLE_ICE, ModBlocks.TABLE_ICE);
 
     // Food items
     public static final Item TOMATO = registerItem(ModItemIds.TOMATO, p -> new Item(p.food(ModFoods.TOMATO, ModConsumables.TOMATO).compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));

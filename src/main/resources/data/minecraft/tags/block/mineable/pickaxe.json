@@ -2,6 +2,9 @@
   "values": [
     "kaleidoscope_cookery:stove",
     "kaleidoscope_cookery:pot",
-    "kaleidoscope_cookery:millstone"
+    "kaleidoscope_cookery:millstone",
+    "kaleidoscope_cookery:cook_stool_ice",
+    "kaleidoscope_cookery:chair_ice",
+    "kaleidoscope_cookery:table_ice"
   ]
 }

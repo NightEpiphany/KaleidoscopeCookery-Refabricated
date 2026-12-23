@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": "minecraft:packed_ice_brick_slab",
+    "W": "minecraft:packed_ice_brick_wall"
+  },
+  "pattern": [
+    "SSS",
+    "W W"
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_cookery:table_ice"
+  }
+}

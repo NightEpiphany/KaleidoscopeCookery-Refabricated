@@ -1,0 +1,7 @@
+{
+  "parent": "kaleidoscope_cookery:block/chair/chair",
+  "textures": {
+    "chair": "kaleidoscope_cookery:block/chair/ice",
+    "particle": "kaleidoscope_cookery:block/furniture_particle/ice"
+  }
+}

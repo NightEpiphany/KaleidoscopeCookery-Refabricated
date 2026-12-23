@@ -202,6 +202,7 @@ public final class ModBlocks {
     public static final Block COOK_STOOL_JUNGLE = stoolReg(ModBlockItemIds.COOK_STOOL_JUNGLE.block());
     public static final Block COOK_STOOL_MANGROVE = stoolReg(ModBlockItemIds.COOK_STOOL_MANGROVE.block());
     public static final Block COOK_STOOL_WARPED = stoolReg(ModBlockItemIds.COOK_STOOL_WARPED.block(), BlockSoundSets.NETHER_WOOD);
+    public static final Block COOK_STOOL_ICE = commonReg(ModBlockItemIds.COOK_STOOL_ICE.block(), CookStoolBlock::new, iceFurnitureProperties());
 
     // Chairs
     public static final Block CHAIR_OAK = chairReg(ModBlockItemIds.CHAIR_OAK.block());
@@ -217,6 +218,7 @@ public final class ModBlocks {
     public static final Block CHAIR_JUNGLE = chairReg(ModBlockItemIds.CHAIR_JUNGLE.block());
     public static final Block CHAIR_MANGROVE = chairReg(ModBlockItemIds.CHAIR_MANGROVE.block());
     public static final Block CHAIR_WARPED = chairReg(ModBlockItemIds.CHAIR_WARPED.block(), BlockSoundSets.NETHER_WOOD);
+    public static final Block CHAIR_ICE = commonReg(ModBlockItemIds.CHAIR_ICE.block(), ChairBlock::new, iceFurnitureProperties());
 
     // Tables
     public static final Block TABLE_OAK = tableReg(ModBlockItemIds.TABLE_OAK.block());
@@ -232,6 +234,7 @@ public final class ModBlocks {
     public static final Block TABLE_JUNGLE = tableReg(ModBlockItemIds.TABLE_JUNGLE.block());
     public static final Block TABLE_MANGROVE = tableReg(ModBlockItemIds.TABLE_MANGROVE.block());
     public static final Block TABLE_WARPED = tableReg(ModBlockItemIds.TABLE_WARPED.block(), BlockSoundSets.NETHER_WOOD);
+    public static final Block TABLE_ICE = commonReg(ModBlockItemIds.TABLE_ICE.block(), TableBlock::new, iceFurnitureProperties());
 
     //Feast
     public static final Block COLD_CUT_HAM_SLICES = commonReg(ModBlockItemIds.COLD_CUT_HAM_SLICES.block(), p -> new ColdCutHamSlicesBlock(p , ModFoods.COLD_CUT_HAM_SLICES_BLOCK, ModConsumables.COLD_CUT_HAM_SLICES_BLOCK, 8, null), BlockBehaviour.Properties.of()
@@ -325,13 +328,13 @@ public final class ModBlocks {
     public static final BlockEntityType<ChairBlockEntity> CHAIR_BE = FabricBlockEntityTypeBuilder.create(ChairBlockEntity::new,
             CHAIR_OAK, CHAIR_SPRUCE, CHAIR_ACACIA, CHAIR_BAMBOO,
             CHAIR_BIRCH, CHAIR_CHERRY, CHAIR_CRIMSON, CHAIR_DARK_OAK,
-            CHAIR_JUNGLE, CHAIR_MANGROVE, CHAIR_WARPED, CHAIR_PALE_OAK, CHAIR_POPLAR
+            CHAIR_JUNGLE, CHAIR_MANGROVE, CHAIR_WARPED, CHAIR_PALE_OAK, CHAIR_POPLAR, CHAIR_ICE
     ).build();
 
     public static final BlockEntityType<TableBlockEntity> TABLE_BE = FabricBlockEntityTypeBuilder.create(TableBlockEntity::new,
             TABLE_OAK, TABLE_SPRUCE, TABLE_ACACIA, TABLE_BAMBOO,
             TABLE_BIRCH, TABLE_CHERRY, TABLE_CRIMSON, TABLE_DARK_OAK,
-            TABLE_JUNGLE, TABLE_MANGROVE, TABLE_WARPED, TABLE_PALE_OAK, TABLE_POPLAR
+            TABLE_JUNGLE, TABLE_MANGROVE, TABLE_WARPED, TABLE_PALE_OAK, TABLE_POPLAR, TABLE_ICE
     ).build();
 
     public static void registerBlocks() {
@@ -363,6 +366,10 @@ public final class ModBlocks {
     }
     private static Block commonReg(ResourceKey<Block> key, Function<BlockBehaviour.Properties, Block> function, BlockBehaviour.Properties properties) {
         return register(key, function, properties);
+    }
+
+    private static BlockBehaviour.Properties iceFurnitureProperties() {
+        return BlockBehaviour.Properties.ofFullCopy(Blocks.CHISELED_PACKED_ICE).noOcclusion();
     }
 
     private static Block stoolReg(ResourceKey<Block> key) {

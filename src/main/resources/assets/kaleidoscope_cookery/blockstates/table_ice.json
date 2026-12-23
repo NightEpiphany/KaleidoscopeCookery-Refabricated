@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "axis=x,position=0": {
+      "model": "kaleidoscope_cookery:block/table/ice_single"
+    },
+    "axis=x,position=1": {
+      "model": "kaleidoscope_cookery:block/table/ice_right"
+    },
+    "axis=x,position=2": {
+      "model": "kaleidoscope_cookery:block/table/ice_middle"
+    },
+    "axis=x,position=3": {
+      "model": "kaleidoscope_cookery:block/table/ice_left"
+    },
+    "axis=z,position=0": {
+      "model": "kaleidoscope_cookery:block/table/ice_single"
+    },
+    "axis=z,position=1": {
+      "model": "kaleidoscope_cookery:block/table/ice_right_rot"
+    },
+    "axis=z,position=2": {
+      "model": "kaleidoscope_cookery:block/table/ice_middle_rot"
+    },
+    "axis=z,position=3": {
+      "model": "kaleidoscope_cookery:block/table/ice_left_rot"
+    }
+  }
+}

@@ -76,6 +76,7 @@ public class BlockLootTables extends BlockLootSubProvider {
         dropSelf(ModBlocks.COOK_STOOL_JUNGLE);
         dropSelf(ModBlocks.COOK_STOOL_MANGROVE);
         dropSelf(ModBlocks.COOK_STOOL_WARPED);
+        dropSelf(ModBlocks.COOK_STOOL_ICE);
 
         dropSelf(ModBlocks.CHAIR_OAK);
         dropSelf(ModBlocks.CHAIR_SPRUCE);
@@ -88,6 +89,7 @@ public class BlockLootTables extends BlockLootSubProvider {
         dropSelf(ModBlocks.CHAIR_JUNGLE);
         dropSelf(ModBlocks.CHAIR_MANGROVE);
         dropSelf(ModBlocks.CHAIR_WARPED);
+        dropSelf(ModBlocks.CHAIR_ICE);
 
         dropSelf(ModBlocks.TABLE_OAK);
         dropSelf(ModBlocks.TABLE_SPRUCE);
@@ -100,6 +102,7 @@ public class BlockLootTables extends BlockLootSubProvider {
         dropSelf(ModBlocks.TABLE_JUNGLE);
         dropSelf(ModBlocks.TABLE_MANGROVE);
         dropSelf(ModBlocks.TABLE_WARPED);
+        dropSelf(ModBlocks.TABLE_ICE);
 
         dropSelf(ModBlocks.STOCKPOT);
         dropSelf(ModBlocks.FRUIT_BASKET);

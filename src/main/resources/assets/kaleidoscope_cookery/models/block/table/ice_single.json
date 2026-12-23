@@ -1,0 +1,7 @@
+{
+  "parent": "kaleidoscope_cookery:block/table/single",
+  "textures": {
+    "table": "kaleidoscope_cookery:block/table/ice",
+    "particle": "kaleidoscope_cookery:block/furniture_particle/ice"
+  }
+}

@@ -60,6 +60,23 @@ public class DecorationRecipeProvider extends ModRecipeProvider {
         addTable(ModItems.TABLE_PALE_OAK, Blocks.PALE_OAK_FENCE, Blocks.PALE_OAK_SLAB).save(consumer);
         addTable(ModItems.TABLE_POPLAR, Blocks.POPLAR_FENCE, Blocks.POPLAR_SLAB).save(consumer);
 
+        iceFurniture(ModItems.COOK_STOOL_ICE)
+                .pattern("SSS")
+                .pattern("S S")
+                .save(consumer);
+        iceFurniture(ModItems.CHAIR_ICE)
+                .pattern("C  ")
+                .pattern("SSS")
+                .pattern("W W")
+                .define('C', Blocks.CHISELED_PACKED_ICE)
+                .define('W', Blocks.PACKED_ICE_BRICK_WALL)
+                .save(consumer);
+        iceFurniture(ModItems.TABLE_ICE)
+                .pattern("SSS")
+                .pattern("W W")
+                .define('W', Blocks.PACKED_ICE_BRICK_WALL)
+                .save(consumer);
+
         this.shaped(RecipeCategory.DECORATIONS, ModItems.KITCHEN_SHELF)
                 .pattern(" B ")
                 .pattern("BCB")
@@ -76,6 +93,12 @@ public class DecorationRecipeProvider extends ModRecipeProvider {
                 .define('R', ModItems.RED_LANTERN)
                 .unlockedBy("has_red_lantern", has(ModItems.RED_LANTERN))
                 .save(consumer);
+    }
+
+    private ShapedRecipeBuilder iceFurniture(Item result) {
+        return this.shaped(RecipeCategory.DECORATIONS, result)
+                .define('S', Blocks.PACKED_ICE_BRICK_SLAB)
+                .unlockedBy("has_packed_ice_brick_slab", has(Blocks.PACKED_ICE_BRICK_SLAB));
     }
 
     private ShapedRecipeBuilder addCookStool(Item result, Block wood) {
