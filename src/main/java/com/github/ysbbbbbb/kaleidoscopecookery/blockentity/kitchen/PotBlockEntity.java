@@ -540,8 +540,12 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
                 user.hurt(level.damageSources().inFire(), 1);
                 ModTrigger.EVENT.trigger(user, ModEventTriggerType.HURT_WHEN_TAKEOUT_FROM_POT);
             }
-            if (this.carrier != null && this.carrier.items().findFirst().isPresent())
-                this.sendActionBarMessage(user, "need_carrier", this.carrier.items().findFirst().get().value().getDefaultInstance().getItemName());
+            if (!this.requiresServingContainer()) {
+                this.sendActionBarMessage(user, "need_kitchen_shovel");
+            } else if (this.carrier != null) {
+                this.carrier.items().findFirst().ifPresent(item ->
+                        this.sendActionBarMessage(user, "need_carrier", item.value().getDefaultInstance().getItemName()));
+            }
         }
         return false;
     }

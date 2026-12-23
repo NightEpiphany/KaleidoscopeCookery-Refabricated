@@ -93,19 +93,19 @@ public class PotBlock extends HorizontalDirectionalBlock implements EntityBlock,
     }
 
     @Override
-    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
+    public void onPlace(@NonNull BlockState state, Level level, @NonNull BlockPos pos, @NonNull BlockState oldState, boolean isMoving) {
         if (!level.isClientSide() && !oldState.is(this) && level.hasNeighborSignal(pos) != state.getValue(POWERED)) {
             level.scheduleTick(pos, this, 1);
         }
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    protected void tick(@NonNull BlockState state, @NonNull ServerLevel level, @NonNull BlockPos pos, @NonNull RandomSource random) {
         this.updatePoweredState(state, level, pos, false);
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
+    protected void neighborChanged(@NonNull BlockState state, Level level, @NonNull BlockPos pos, @NonNull Block block,
                                    @Nullable Orientation orientation, boolean isMoving) {
         if (!level.isClientSide()) {
             this.updatePoweredState(state, level, pos, true);
@@ -124,8 +124,8 @@ public class PotBlock extends HorizontalDirectionalBlock implements EntityBlock,
     }
 
     @Override
-    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,
-                                InsideBlockEffectApplier effectApplier, boolean movedByPiston) {
+    protected void entityInside(@NonNull BlockState state, Level level, @NonNull BlockPos pos, @NonNull Entity entity,
+                                @NonNull InsideBlockEffectApplier effectApplier, boolean movedByPiston) {
         if (level.isClientSide() || !(entity instanceof ItemEntity itemEntity) || itemEntity.isRemoved()
                 || !(level.getBlockEntity(pos) instanceof PotBlockEntity pot)) {
             return;
@@ -173,8 +173,9 @@ public class PotBlock extends HorizontalDirectionalBlock implements EntityBlock,
         if ((itemInHand.isEmpty() || itemInHand.is(TagMod.INGREDIENT_CONTAINER)) && pot.removeIngredient(level, player)) {
             return InteractionResult.SUCCESS;
         }
-        // 再检查成品取出逻辑
-        if (pot.takeOutProduct(level, player, player.getMainHandItem())) {
+        // 锅铲普通右键翻炒，潜行盛菜由 KitchenShovelItem.useOn 处理。
+        boolean isShovel = itemInHand.is(TagMod.KITCHEN_SHOVEL);
+        if (!isShovel && pot.takeOutProduct(level, player, itemInHand)) {
             return InteractionResult.SUCCESS;
         }
         // 然后检查热源
@@ -192,7 +193,7 @@ public class PotBlock extends HorizontalDirectionalBlock implements EntityBlock,
             }
         }
         // 如果拿着锅铲，那么开始执行锅铲逻辑
-        if (itemInHand.is(TagMod.KITCHEN_SHOVEL)) {
+        if (isShovel) {
             if (level.getRandom().nextDouble() < DURABILITY_COST_PROBABILITY) {
                 itemInHand.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
             }
@@ -261,12 +262,12 @@ public class PotBlock extends HorizontalDirectionalBlock implements EntityBlock,
     }
 
     @Override
-    public boolean hasAnalogOutputSignal(BlockState state) {
+    public boolean hasAnalogOutputSignal(@NonNull BlockState state) {
         return true;
     }
 
     @Override
-    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+    public int getAnalogOutputSignal(BlockState state, @NonNull Level level, @NonNull BlockPos pos, @NonNull Direction direction) {
         if (!state.getValue(HAS_OIL) || !(level.getBlockEntity(pos) instanceof PotBlockEntity pot)) {
             return 0;
         }

@@ -2,6 +2,7 @@ package com.github.ysbbbbbb.kaleidoscopecookery.client.render.block;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.PotBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.render.renderstate.PotBlockEntityRenderState;
+import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.PotRecipe;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModDataComponents;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -26,10 +27,12 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.Collections;
 
 @Environment(EnvType.CLIENT)
 public class PotBlockEntityRender implements BlockEntityRenderer<PotBlockEntity, PotBlockEntityRenderState> {
+    private static final double ITEM_LAYER_OFFSET = 0.025;
+
     private final ItemModelResolver itemModelResolver;
 
     public PotBlockEntityRender(BlockEntityRendererProvider.Context context) {
@@ -46,23 +49,36 @@ public class PotBlockEntityRender implements BlockEntityRenderer<PotBlockEntity,
         BlockEntityRenderer.super.extractRenderState(blockEntity, blockEntityRenderState, f, vec3, crumblingOverlay);
         blockEntityRenderState.data = blockEntity.animationData;
         blockEntityRenderState.seed = blockEntity.getSeed();
-        blockEntityRenderState.status = blockEntity.getStatus();
-        int posLong = (int) blockEntity.getBlockPos().asLong();
-        blockEntityRenderState.inputs = new ArrayList<>(blockEntity.getInputs().size());
-        blockEntityRenderState.output = new ItemStackRenderState();
         blockEntityRenderState.rotation = blockEntity.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING).get2DDataValue() * 90;
-        for (var index = 0; index < blockEntity.getInputs().size(); index++) {
+        int status = blockEntity.getStatus();
+        // 焦糊了菜会变黑
+        if (status == PotBlockEntity.BURNT) {
+            blockEntityRenderState.lightCoords = OverlayTexture.u(Math.clamp(blockEntity.getCurrentTick() / 25, 0, 16));
+        }
+
+        int posLong = (int) blockEntity.getBlockPos().asLong();
+        if ((status == PotBlockEntity.FINISHED || status == PotBlockEntity.BURNT) && !blockEntity.requiresServingContainer()) {
+            // 锅铲出锅的成品按份数堆叠，烧焦时只显示一份。
+            ItemStack result = blockEntity.getResult();
+            int count = Math.min(result.getCount(), status == PotBlockEntity.BURNT ? 1 : PotRecipe.RECIPES_SIZE);
+            ItemStackRenderState output = new ItemStackRenderState();
+            this.itemModelResolver.updateForTopItem(output, result, ItemDisplayContext.FIXED, blockEntity.getLevel(), null, posLong - 1);
+            blockEntityRenderState.items = Collections.nCopies(count, output);
+            return;
+        }
+
+        // 烹饪中或需要另备盛具时，锅中只显示原料。
+        var inputs = blockEntity.getInputs();
+        blockEntityRenderState.items = new ArrayList<>(inputs.size());
+        for (int index = 0; index < inputs.size(); index++) {
             ItemStackRenderState itemStackRenderState = new ItemStackRenderState();
-            ItemStack itemStack = blockEntity.getInputs().get(index);
+            ItemStack itemStack = inputs.get(index);
             if (itemStack.is(TagMod.SPECIAL)) {
                 itemStack.set(ModDataComponents.SPECIAL_RENDER, true);
             }
             this.itemModelResolver.updateForTopItem(itemStackRenderState, itemStack, ItemDisplayContext.FIXED, blockEntity.getLevel(), null, posLong + index);
-            blockEntityRenderState.inputs.add(itemStackRenderState);
+            blockEntityRenderState.items.add(itemStackRenderState);
         }
-        this.itemModelResolver.updateForTopItem(blockEntityRenderState.output, blockEntity.getResult(), ItemDisplayContext.FIXED, blockEntity.getLevel(), null, posLong - 1);
-        blockEntityRenderState.hasCarrier = blockEntity.requiresServingContainer();
-        blockEntityRenderState.currentTick = blockEntity.getCurrentTick();
     }
 
     @Override
@@ -78,9 +94,9 @@ public class PotBlockEntityRender implements BlockEntityRenderer<PotBlockEntity,
             data.preSeed = blockEntityRenderState.seed;
             if (time > 1000) {
                 data.timestamp = System.currentTimeMillis();
-                data.randomHeights = new float[9];
-                for (int i = 0; i < 9; i++) {
-                    data.randomHeights[i] = 0.25f + source.nextFloat() * 1;
+                data.randomHeights = new float[PotRecipe.RECIPES_SIZE];
+                for (int i = 0; i < data.randomHeights.length; i++) {
+                    data.randomHeights[i] = 0.25f + source.nextFloat();
                 }
             }
         }
@@ -91,59 +107,21 @@ public class PotBlockEntityRender implements BlockEntityRenderer<PotBlockEntity,
         poseStack.rotateDegrees(Axis.XN, 90);
         poseStack.scale(0.5f, 0.5f, 0.5f);
 
-        // 烹饪中或需要另备盛具时，锅中只显示原料。
-        boolean showInputs = blockEntityRenderState.status != PotBlockEntity.FINISHED && blockEntityRenderState.status != PotBlockEntity.BURNT;
-        if (showInputs || blockEntityRenderState.hasCarrier) {
-            List<ItemStackRenderState> items = blockEntityRenderState.inputs;
-            for (int i = 0; i < items.size(); i++) {
-                ItemStackRenderState item = items.get(i);
-                if (!item.isEmpty()) {
-                    poseStack.pushPose();
-
-                    int count = 90 + source.nextInt(90);
-                    poseStack.rotateDegrees(Axis.ZN, i * count);
-                    if (time < 1000) {
-                        poseStack.translate(0, 0, data.randomHeights[i] * Mth.sin(Mth.PI * time / 1000f));
-                        poseStack.rotateDegrees(Axis.XN, 720f / 1000 * time);
-                    }
-                    // 焦糊程度，菜变黑
-                    if (blockEntityRenderState.status == PotBlockEntity.BURNT) {
-                        int tick = blockEntityRenderState.currentTick;
-                        int burntLevel = Mth.clamp(tick / 25, 0, 16);
-                        blockEntityRenderState.lightCoords = OverlayTexture.u(burntLevel);
-                    }
-
-                    item.submit(
-                            poseStack,
-                            submitNodeCollector,
-                            blockEntityRenderState.lightCoords,
-                            OverlayTexture.NO_OVERLAY,
-                            0
-                    );
-
-                    poseStack.popPose();
-                    poseStack.translate(0, 0, 0.025);
-                }
+        for (int i = 0; i < blockEntityRenderState.items.size(); i++) {
+            ItemStackRenderState item = blockEntityRenderState.items.get(i);
+            if (item.isEmpty()) {
+                continue;
             }
-        } else {
-            // 可以直接用锅铲取出的菜，烹饪结束后显示成品。
-            poseStack.pushPose();
 
-            poseStack.rotateDegrees(Axis.ZN, 0);
+            poseStack.pushPose();
+            poseStack.rotateDegrees(Axis.ZN, i * (90 + source.nextInt(90)));
             if (time < 1000) {
-                poseStack.translate(0, 0, data.randomHeights[0] * Mth.sin(Mth.PI * time / 1000f));
+                poseStack.translate(0, 0, data.randomHeights[i] * Mth.sin(Mth.PI * time / 1000f));
                 poseStack.rotateDegrees(Axis.XN, 720f / 1000 * time);
             }
-            // 焦糊程度，菜变黑
-            if (blockEntityRenderState.status == PotBlockEntity.BURNT) {
-                int tick = blockEntityRenderState.currentTick;
-                int burntLevel = Mth.clamp(tick / 25, 0, 16);
-                blockEntityRenderState.lightCoords = OverlayTexture.u(burntLevel);
-            }
-
-            blockEntityRenderState.output.submit(poseStack, submitNodeCollector, blockEntityRenderState.lightCoords, OverlayTexture.NO_OVERLAY, 0);
-
+            item.submit(poseStack, submitNodeCollector, blockEntityRenderState.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             poseStack.popPose();
+            poseStack.translate(0, 0, ITEM_LAYER_OFFSET);
         }
 
         poseStack.popPose();
