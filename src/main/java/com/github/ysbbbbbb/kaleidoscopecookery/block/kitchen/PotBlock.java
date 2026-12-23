@@ -173,8 +173,9 @@ public class PotBlock extends HorizontalDirectionalBlock implements EntityBlock,
         if ((itemInHand.isEmpty() || itemInHand.is(TagMod.INGREDIENT_CONTAINER)) && pot.removeIngredient(level, player)) {
             return InteractionResult.SUCCESS;
         }
-        // 再检查成品取出逻辑
-        if (pot.takeOutProduct(level, player, player.getMainHandItem())) {
+        // 锅铲普通右键翻炒，潜行盛菜由 KitchenShovelItem.useOn 处理。
+        boolean isShovel = itemInHand.is(TagMod.KITCHEN_SHOVEL);
+        if (!isShovel && pot.takeOutProduct(level, player, itemInHand)) {
             return InteractionResult.SUCCESS;
         }
         // 然后检查热源
@@ -192,7 +193,7 @@ public class PotBlock extends HorizontalDirectionalBlock implements EntityBlock,
             }
         }
         // 如果拿着锅铲，那么开始执行锅铲逻辑
-        if (itemInHand.is(TagMod.KITCHEN_SHOVEL)) {
+        if (isShovel) {
             if (level.getRandom().nextDouble() < DURABILITY_COST_PROBABILITY) {
                 itemInHand.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
             }
