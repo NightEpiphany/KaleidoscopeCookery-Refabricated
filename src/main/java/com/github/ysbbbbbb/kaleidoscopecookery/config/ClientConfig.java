@@ -24,10 +24,10 @@ public class ClientConfig {
         builder.comment("Whether to show food effect tooltips when hovering over food items.");
         SHOW_FOOD_EFFECT_TOOLTIPS = builder.define("ShowFoodEffectTooltips", true);
 
-        builder.comment("Show custom lifting animation in 3rd person.");
+        builder.comment("Show the custom one-handed lifting animation in third person.");
         SHOW_LIFT_POSE = builder.define("ShowLiftPose", true);
 
-        builder.comment("Show custom two hands lifting animation in 3rd person.");
+        builder.comment("Show the custom two-handed lifting animation in third person.");
         SHOW_TWO_HANDS_LIFT_POSE = builder.define("ShowTwoHandsLiftPose", true);
 
         builder.pop();
