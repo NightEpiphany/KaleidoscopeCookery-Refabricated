@@ -77,6 +77,8 @@ dependencies {
 	implementation("maven.modrinth:s3dmwKy5:WNtSATXw")
 	// Terra blender
 	implementation("maven.modrinth:kkmrDlKT:NIXt6lha")
+	// Patchouli
+	implementation("vazkii.patchouli:patchouli-fabric:26.1-94")
 	implementation("eu.pb4:trinkets:${providers.gradleProperty("trinkets_version").get()}")
 	implementation("maven.modrinth:EsAfCjCV:zLlqqiTA")
 }
