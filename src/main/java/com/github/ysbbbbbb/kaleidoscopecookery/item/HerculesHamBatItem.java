@@ -28,7 +28,8 @@ public class HerculesHamBatItem extends LiftBlockItem {
     private static final UUID MAINHAND_SPEED_MODIFIER_UUID = UUID.fromString("8a2b1c4d-5e6f-47a8-9b0c-1d2e3f4a5b6c");
     private static final UUID OFFHAND_SPEED_MODIFIER_UUID = UUID.fromString("7b3c2d5e-6f7a-48b9-ac1d-2e3f4a5b6c7d");
 
-    private static final int COOLDOWN_TICKS = 10 * 20;
+    private static final int COOLDOWN_TICKS = 8 * 20;
+    private static final float SATURATION_COST = 5.0F;
     private static final int HUNGER_DURATION_TICKS = 45 * 20;
     private static final int HUNGER_AMPLIFIER = 2; // 饥饿 III
     private static final int FOOD_COST = 5;
@@ -81,13 +82,13 @@ public class HerculesHamBatItem extends LiftBlockItem {
             level.playSound(null, target.getX(), target.getY(), target.getZ(),
                     SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 1.0F, 0.7F);
 
-            // 消耗所有饱和度、5 饱食度，并获得饥饿 III 效果 45s
+            // 消耗 5 饱和度与 5 饱食度
             FoodData foodData = player.getFoodData();
-            foodData.setSaturation(0.0F);
+            foodData.setSaturation(Math.max(0.0F, foodData.getSaturationLevel() - SATURATION_COST));
             foodData.setFoodLevel(Math.max(0, foodData.getFoodLevel() - FOOD_COST));
             player.addEffect(new MobEffectInstance(MobEffects.HUNGER, HUNGER_DURATION_TICKS, HUNGER_AMPLIFIER));
 
-            // 10s 冷却时间
+            // 8s 冷却时间
             player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
         }
         return super.hurtEnemy(stack, target, attacker);

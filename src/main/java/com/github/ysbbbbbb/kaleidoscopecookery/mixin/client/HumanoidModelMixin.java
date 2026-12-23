@@ -1,5 +1,6 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.mixin.client;
 
+import com.github.ysbbbbbb.kaleidoscopecookery.config.ClientConfig;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.LiftBlockItem;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -40,14 +41,20 @@ public abstract class HumanoidModelMixin<T extends LivingEntity> extends Ageable
                     instanceof LiftBlockItem lift) {
                 switch (lift.getDisplayType()) {
                     case LIFT_POSE -> {
-                        rightArm.xRot = -Mth.PI;
-                        rightArm.zRot = -Mth.PI * 0.025f;
+                        if (ClientConfig.SHOW_LIFT_POSE.get()) {
+                            rightArm.xRot = -Mth.PI;
+                            rightArm.zRot = -Mth.PI * 0.025f;
+                        }
                     }
                     case TWO_HANDS_LIFT_POSE -> {
-                        rightArm.xRot = -Mth.PI * 0.75f;
-                        rightArm.zRot = Mth.PI * 0.125f;
-                        leftArm.xRot = -Mth.PI * 0.75f;
-                        leftArm.zRot = -Mth.PI * 0.125f;
+                        if (ClientConfig.SHOW_TWO_HANDS_LIFT_POSE.get()) {
+                            rightArm.xRot = -Mth.PI * 0.5f;
+                            rightArm.yRot = -24.0f * Mth.DEG_TO_RAD;
+                            rightArm.zRot = 0.0f;
+                            leftArm.xRot = -Mth.PI * 0.5f;
+                            leftArm.yRot = 24.0f * Mth.DEG_TO_RAD;
+                            leftArm.zRot = 0.0f;
+                        }
                     }
                     default -> {/*DO Nothing*/}
                 }
@@ -65,14 +72,20 @@ public abstract class HumanoidModelMixin<T extends LivingEntity> extends Ageable
                     instanceof LiftBlockItem lift) {
                 switch (lift.getDisplayType()) {
                     case LIFT_POSE -> {
-                        leftArm.xRot = -Mth.PI * 0.5f;
-                        leftArm.zRot = Mth.PI * 0.025f;
+                        if (ClientConfig.SHOW_LIFT_POSE.get()) {
+                            leftArm.xRot = -Mth.PI * 0.5f;
+                            leftArm.zRot = Mth.PI * 0.025f;
+                        }
                     }
                     case TWO_HANDS_LIFT_POSE -> {
-                        rightArm.xRot = -Mth.PI * 0.75f;
-                        rightArm.zRot = Mth.PI * 0.125f;
-                        leftArm.xRot = -Mth.PI * 0.75f;
-                        leftArm.zRot = -Mth.PI * 0.125f;
+                        if (ClientConfig.SHOW_TWO_HANDS_LIFT_POSE.get()) {
+                            rightArm.xRot = -Mth.PI * 0.5f;
+                            rightArm.yRot = -24.0f * Mth.DEG_TO_RAD;
+                            rightArm.zRot = 0.0f;
+                            leftArm.xRot = -Mth.PI * 0.5f;
+                            leftArm.yRot = 24.0f * Mth.DEG_TO_RAD;
+                            leftArm.zRot = 0.0f;
+                        }
                     }
                     default -> {/*DO Nothing*/}
                 }
