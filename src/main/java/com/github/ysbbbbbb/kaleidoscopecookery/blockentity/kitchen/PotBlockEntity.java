@@ -729,6 +729,12 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
         return carrier != null;
     }
 
+    @SuppressWarnings("all")
+    public boolean requiresServingContainer() {
+        // 未指定盛具的配方默认用锅铲取菜，锅铲本身不算盛具。
+        return hasCarrier() && !this.carrier.acceptsItem(ModItems.KITCHEN_SHOVEL.builtInRegistryHolder());
+    }
+
     public ItemStack getResult() {
         return result;
     }
