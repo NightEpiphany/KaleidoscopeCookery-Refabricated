@@ -80,6 +80,8 @@ dependencies {
 	implementation("maven.modrinth:7tEfOcA7:KqcEYBc0")
 	implementation("eu.pb4:trinkets:${providers.gradleProperty("trinkets_version").get()}")
 	testImplementation("net.fabricmc:fabric-loader-junit:${providers.gradleProperty("loader_version").get()}")
+	// Patchouli
+	compileOnly("vazkii.patchouli:patchouli-fabric:26.1-94")
 	// Yyz backpack
 	compileOnly("maven.modrinth:zO7tsTJN:9yivy8jG")
 }
