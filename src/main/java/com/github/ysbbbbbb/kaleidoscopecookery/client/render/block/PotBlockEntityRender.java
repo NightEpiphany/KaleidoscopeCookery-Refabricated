@@ -48,7 +48,7 @@ public class PotBlockEntityRender implements BlockEntityRenderer<PotBlockEntity,
         blockEntityRenderState.seed = blockEntity.getSeed();
         blockEntityRenderState.status = blockEntity.getStatus();
         int posLong = (int) blockEntity.getBlockPos().asLong();
-        blockEntityRenderState.inputs = new ArrayList<>();
+        blockEntityRenderState.inputs = new ArrayList<>(blockEntity.getInputs().size());
         blockEntityRenderState.output = new ItemStackRenderState();
         blockEntityRenderState.rotation = blockEntity.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING).get2DDataValue() * 90;
         for (var index = 0; index < blockEntity.getInputs().size(); index++) {
@@ -61,7 +61,7 @@ public class PotBlockEntityRender implements BlockEntityRenderer<PotBlockEntity,
             blockEntityRenderState.inputs.add(itemStackRenderState);
         }
         this.itemModelResolver.updateForTopItem(blockEntityRenderState.output, blockEntity.getResult(), ItemDisplayContext.FIXED, blockEntity.getLevel(), null, posLong - 1);
-        blockEntityRenderState.hasCarrier = blockEntity.hasCarrier();
+        blockEntityRenderState.hasCarrier = blockEntity.requiresServingContainer();
         blockEntityRenderState.currentTick = blockEntity.getCurrentTick();
     }
 
@@ -91,7 +91,7 @@ public class PotBlockEntityRender implements BlockEntityRenderer<PotBlockEntity,
         poseStack.rotateDegrees(Axis.XN, 90);
         poseStack.scale(0.5f, 0.5f, 0.5f);
 
-        // 炒菜阶段，或者炒完，但是需要碗才能装的菜，只渲染原材料
+        // 烹饪中或需要另备盛具时，锅中只显示原料。
         boolean showInputs = blockEntityRenderState.status != PotBlockEntity.FINISHED && blockEntityRenderState.status != PotBlockEntity.BURNT;
         if (showInputs || blockEntityRenderState.hasCarrier) {
             List<ItemStackRenderState> items = blockEntityRenderState.inputs;
@@ -126,7 +126,7 @@ public class PotBlockEntityRender implements BlockEntityRenderer<PotBlockEntity,
                 }
             }
         } else {
-            // 结束阶段，并且不需要碗的菜，直接渲染结果
+            // 可以直接用锅铲取出的菜，烹饪结束后显示成品。
             poseStack.pushPose();
 
             poseStack.rotateDegrees(Axis.ZN, 0);
