@@ -109,8 +109,7 @@ dependencies {
     modApi("me.shedaniel.cloth:basic-math:+")
     modImplementation "curse.maven:architectury-api-419699:5786326"
     modImplementation "dev.emi:trinkets:${trinkets_version}"
-    //modCompileOnly "dev.emi:emi-fabric:${emi_version}:api"
-    //modCompileOnly "dev.emi:emi-fabric:${emi_version}"
+    modImplementation "vazkii.patchouli:Patchouli:1.21.1-93-FABRIC"
     modCompileOnly "maven.modrinth:emi:${emi_version}"
     // AppleSkin
     modImplementation "maven.modrinth:EsAfCjCV:b5ZiCjAr"
