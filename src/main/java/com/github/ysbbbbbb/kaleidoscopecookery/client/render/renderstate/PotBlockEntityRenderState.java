@@ -14,9 +14,6 @@ public class PotBlockEntityRenderState extends BlockEntityRenderState {
     public PotBlockEntity.StirFryAnimationData data;
     public long seed;
     public int status;
-    public List<ItemStackRenderState> inputs = Collections.emptyList();
-    public ItemStackRenderState output;
-    public boolean hasCarrier;
-    public int currentTick;
+    public List<ItemStackRenderState> items = Collections.emptyList();
     public int rotation = 0;
 }

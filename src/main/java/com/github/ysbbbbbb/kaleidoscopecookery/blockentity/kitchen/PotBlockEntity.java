@@ -254,7 +254,7 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
         return false;
     }
 
-    private void placeOil(Level level, LivingEntity user, RandomSource random) {
+    private void placeOil(Level level, @Nullable LivingEntity user, RandomSource random) {
         this.currentTick = PUT_INGREDIENT_TIME;
         BlockState state = level.getBlockState(worldPosition);
         level.setBlockAndUpdate(worldPosition, state.setValue(HAS_OIL, true).setValue(SHOW_OIL, true));
@@ -271,7 +271,7 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
 
     public boolean canInsertOil(ItemStack stack) {
         return this.level instanceof ServerLevel && !this.isRemoved()
-                && !this.getBlockState().getValue(HAS_OIL) && stack.is(TagMod.OIL)
+                && this.status == PUT_INGREDIENT && !this.getBlockState().getValue(HAS_OIL) && stack.is(TagMod.OIL)
                 && this.hasHeatSource(this.level);
     }
 
@@ -540,8 +540,12 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
                 user.hurt(level.damageSources().inFire(), 1);
                 ModTrigger.EVENT.trigger(user, ModEventTriggerType.HURT_WHEN_TAKEOUT_FROM_POT);
             }
-            if (this.carrier != null && this.carrier.items().findFirst().isPresent())
-                this.sendActionBarMessage(user, "need_carrier", this.carrier.items().findFirst().get().value().getDefaultInstance().getItemName());
+            if (!this.requiresServingContainer()) {
+                this.sendActionBarMessage(user, "need_kitchen_shovel");
+            } else if (this.carrier != null) {
+                this.carrier.items().findFirst().ifPresent(item ->
+                        this.sendActionBarMessage(user, "need_carrier", item.value().getDefaultInstance().getItemName()));
+            }
         }
         return false;
     }
