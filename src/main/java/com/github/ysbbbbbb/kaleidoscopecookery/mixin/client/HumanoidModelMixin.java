@@ -31,7 +31,6 @@ public abstract class HumanoidModelMixin {
     @Final
     public ModelPart leftArm;
 
-    // Apply after both vanilla arm poses so the second arm cannot undo a two-handed lift.
     @Inject(method = "setupAttackAnimation", at = @At("HEAD"))
     private void kaleidoscopeCookery$applyLiftPose(HumanoidRenderState state, CallbackInfo ci) {
         if (!(state instanceof AvatarRenderState)) {

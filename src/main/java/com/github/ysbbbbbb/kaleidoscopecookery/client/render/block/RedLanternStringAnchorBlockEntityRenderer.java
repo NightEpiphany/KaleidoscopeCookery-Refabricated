@@ -34,7 +34,7 @@ import java.util.List;
 public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRenderer<RedLanternStringAnchorBlockEntity, RedLanternStringAnchorBlockEntityRenderState> {
     private static final Identifier LANTERN_TEXTURE = Identifier.fromNamespaceAndPath(
             KaleidoscopeCookery.MOD_ID, "textures/entity/red_lantern.png");
-    // The pose stack applies sway at the hanging ring, so keep the model bone neutral.
+
     private static final RedLanternModel.State LANTERN_STATE = new RedLanternModel.State(0.0F);
     private static final float ROPE_HALF_WIDTH = 0.05F;
     private static final int FULL_BRIGHT = 0xF000F0;
