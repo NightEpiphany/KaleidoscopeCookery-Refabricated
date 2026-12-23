@@ -57,5 +57,13 @@ public interface ConfigGetter {
         static boolean getShowFoodEffectTooltips() {
             return !FabricLoader.getInstance().isModLoaded(ID) || ClientConfig.SHOW_FOOD_EFFECT_TOOLTIPS.get();
         }
+
+        static boolean getShowLiftPose() {
+            return !FabricLoader.getInstance().isModLoaded(ID) || ClientConfig.SHOW_LIFT_POSE.get();
+        }
+
+        static boolean getShowTwoHandsLiftPose() {
+            return !FabricLoader.getInstance().isModLoaded(ID) || ClientConfig.SHOW_TWO_HANDS_LIFT_POSE.get();
+        }
     }
 }

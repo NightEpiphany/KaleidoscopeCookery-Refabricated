@@ -12,5 +12,8 @@ import java.util.List;
 public class RedLanternStringAnchorBlockEntityRenderState extends BlockEntityRenderState {
     public Vec3 attachOffset = Vec3.ZERO;
     public float time;
+    public float swayZAmplitude;
+    public float gustAmplitude;
+    public float swayXAmplitude;
     public List<RedLanternStringAnchorBlockEntityRenderer.ConnectionRenderState> connections = List.of();
 }

@@ -34,6 +34,8 @@ import java.util.List;
 public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRenderer<RedLanternStringAnchorBlockEntity, RedLanternStringAnchorBlockEntityRenderState> {
     private static final Identifier LANTERN_TEXTURE = Identifier.fromNamespaceAndPath(
             KaleidoscopeCookery.MOD_ID, "textures/entity/red_lantern.png");
+
+    private static final RedLanternModel.State LANTERN_STATE = new RedLanternModel.State(0.0F);
     private static final float ROPE_HALF_WIDTH = 0.05F;
 
     private final RedLanternModel lanternModel;
@@ -63,6 +65,11 @@ public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRen
         Vec3 startWorld = anchor.getWorldAttachPoint();
         state.attachOffset = anchor.getAttachOffset();
         state.time = level.getGameTime() + partialTick;
+        float rainLevel = level.getRainLevel(partialTick);
+        float thunderLevel = level.getThunderLevel(partialTick);
+        state.swayZAmplitude = 2.5F + rainLevel * 5.0F + thunderLevel * 7.5F;
+        state.gustAmplitude = rainLevel * 1.5F + thunderLevel * 3.0F;
+        state.swayXAmplitude = 0.8F + rainLevel * 2.2F + thunderLevel * 3.5F;
         List<ConnectionRenderState> connections = new ArrayList<>(anchor.getOutgoing().size());
         for (RedLanternStringAnchorBlockEntity.OutgoingConnection connection : anchor.getOutgoing()) {
             LanternStringCurve curve = connection.getOrComputeCurve(level, startWorld);
@@ -89,7 +96,7 @@ public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRen
         poseStack.translate(state.attachOffset.x, state.attachOffset.y, state.attachOffset.z);
         for (ConnectionRenderState connection : state.connections) {
             this.renderRope(connection, poseStack, submitNodeCollector);
-            this.renderLanterns(connection.lanternPositions, state.time, poseStack, submitNodeCollector);
+            this.renderLanterns(connection.lanternPositions, state, poseStack, submitNodeCollector);
         }
         poseStack.popPose();
     }
@@ -170,18 +177,21 @@ public class RedLanternStringAnchorBlockEntityRenderer implements BlockEntityRen
                 .setLight(light);
     }
 
-    private void renderLanterns(List<Vec3> positions, float time, PoseStack poseStack,
-                                SubmitNodeCollector submitNodeCollector) {
+    private void renderLanterns(List<Vec3> positions, RedLanternStringAnchorBlockEntityRenderState state,
+                                PoseStack poseStack, SubmitNodeCollector submitNodeCollector) {
         for (int i = 0; i < positions.size(); i++) {
             Vec3 position = positions.get(i);
-            float sway = Mth.sin(time * 0.06F + i * 1.3F) * 2.5F;
+            float swayZ = Mth.sin(state.time * 0.06F + i * 1.3F) * state.swayZAmplitude
+                    + Mth.sin(state.time * 0.13F + i * 2.1F) * state.gustAmplitude;
+            float swayX = Mth.cos(state.time * 0.05F + i * 1.7F) * state.swayXAmplitude;
 
             poseStack.pushPose();
             poseStack.translate(position.x, position.y, position.z);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(sway));
+            poseStack.mulPose(Axis.ZP.rotationDegrees(swayZ));
+            poseStack.mulPose(Axis.XP.rotationDegrees(swayX));
             poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
             poseStack.translate(0.0, -8.5 / 16.0, 0.0);
-            submitNodeCollector.submitModel(this.lanternModel, new RedLanternModel.State(sway), poseStack,
+            submitNodeCollector.submitModel(this.lanternModel, LANTERN_STATE, poseStack,
                     RenderTypes.entityCutout(LANTERN_TEXTURE), LightCoordsUtil.FULL_BRIGHT,
                     OverlayTexture.NO_OVERLAY, 0, null);
             poseStack.popPose();

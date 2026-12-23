@@ -1,11 +1,13 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.init;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
+import com.github.ysbbbbbb.kaleidoscopecookery.compat.patchouli.PatchouliCompat;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.FoodBiteRegistry;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.PlateRegistry;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.TeacupRegistry;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.OilPotItem;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -28,6 +30,9 @@ public final class ModCreativeTabs {
                 .title(Component.translatable("item_group.kaleidoscope_cookery.cookery_main.name"))
                 .icon(() -> BuiltInRegistries.ITEM.getValue(MAIN_ICON_ID).getDefaultInstance())
                 .displayItems((_, output) -> {
+                    if (FabricLoader.getInstance().isModLoaded(PatchouliCompat.ID)) {
+                        PatchouliCompat.addBookToCreativeTab(output);
+                    }
                     // 厨具与杂项
                     output.accept(ModItems.STOVE);
                     output.accept(ModItems.KITCHEN_SHELF);

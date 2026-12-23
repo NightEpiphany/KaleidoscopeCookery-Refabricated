@@ -47,6 +47,7 @@
   },
   "suggests": {
     "forgeconfigapiport": "*",
+    "patchouli": "*",
     "trinkets_updated": "*",
     "farmersdelight": "*"
   }
