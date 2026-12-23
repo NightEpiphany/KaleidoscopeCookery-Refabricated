@@ -46,7 +46,8 @@
     "create": "<=6.0.9-2"
   },
   "suggests": {
-	"forgeconfigapiport": "*",
+    "forgeconfigapiport": "*",
+    "patchouli": "*",
     "trinkets_updated": "*",
     "farmersdelight": "*"
   }
