@@ -35,7 +35,7 @@
     "fabricloader": ">=0.19.5",
     "fabric": "*",
     "fabric-api": ">=0.116.7",
-    "minecraft": "1.21.1",
+    "minecraft": "~1.21.1",
     "forgeconfigapiport": "*",
     "java": ">=21"
   },
