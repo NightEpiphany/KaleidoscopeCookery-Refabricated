@@ -571,6 +571,7 @@
   "patchouli.kaleidoscope_cookery.book.entries.tools_and_furniture.trash_can.pages.0.text": "ゴミ箱の上でジャンプすると中に飛び込めます。中に入ると、敵対的なMobから狙われなくなります。$(br2)アイテムを持って右クリックすると捨てられます。間違えて捨てたら、スニークしながら素手で右クリックして取り戻しましょう。",
   "patchouli.kaleidoscope_cookery.book.landing_text": "森羅物語キッチンの調理器具の使い方から、農作業、お茶の淹れ方、家具、ステータス効果までを解説する実用ガイドです。",
   "patchouli.kaleidoscope_cookery.book.name": "森羅物語キッチンガイド",
+  "patchouli.kaleidoscope_cookery.book.subtitle": "農業から料理へ",
   "resourcePack.kaleidoscope_classic_texture": "森羅物語：クラシックテクスチャ",
   "resourcePack.kaleidoscope_eating_animation": "森羅物語：食事アニメーション",
   "subtitles.kaleidoscope_cookery.block.kitchen_shelf": "キッチン棚ディスペンス",
