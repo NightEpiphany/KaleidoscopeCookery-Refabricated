@@ -571,6 +571,7 @@
   "patchouli.kaleidoscope_cookery.book.entries.tools_and_furniture.trash_can.pages.0.text": "在垃圾桶上方跳跃可以跳进垃圾桶内部，此时会消除敌对生物对玩家的仇恨。$(br2)手持物品对其右键即可将物品丢入其中；空手潜行右键可取回不小心丢入的物品。",
   "patchouli.kaleidoscope_cookery.book.landing_text": "一份详细介绍森罗物语：厨房厨具、耕种、茶饮与各种效果的实用指南。",
   "patchouli.kaleidoscope_cookery.book.name": "森罗物语：厨房指南",
+  "patchouli.kaleidoscope_cookery.book.subtitle": "涵盖种植与烹饪的方方面面",
   "resourcePack.kaleidoscope_classic_texture": "森罗物语：经典材质",
   "resourcePack.kaleidoscope_eating_animation": "森罗物语：进食动画",
   "subtitles.kaleidoscope_cookery.block.kitchen_shelf": "厨架发射物品",
