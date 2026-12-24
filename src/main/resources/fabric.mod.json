@@ -32,15 +32,16 @@
   "mixins": ["kaleidoscope_cookery.mixins.json"],
   "accessWidener": "kaleidoscope_cookery.accessWidener",
   "depends": {
-    "fabricloader": ">=0.19",
+    "fabricloader": ">=0.19.5",
     "fabric": "*",
-    "fabric-api": "*",
+    "fabric-api": ">=0.116.7",
     "minecraft": "1.21.1",
     "forgeconfigapiport": "*",
     "java": ">=21"
   },
   "suggests": {
     "jei": "*",
+    "patchouli": "*",
     "trinkets": "*",
     "farmersdelight": ">1.21.1-3.0.0+refabricated"
   },
