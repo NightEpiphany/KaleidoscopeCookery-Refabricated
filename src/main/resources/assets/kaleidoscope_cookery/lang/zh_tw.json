@@ -571,6 +571,7 @@
   "patchouli.kaleidoscope_cookery.book.entries.tools_and_furniture.trash_can.pages.0.text": "從垃圾桶上方跳進桶裡，敵對生物就會停止追擊你。$(br2)手持物品對著垃圾桶按右鍵即可丟棄物品。若不小心丟錯了，潛行時空手按右鍵就能取回。",
   "patchouli.kaleidoscope_cookery.book.landing_text": "這本實用指南介紹了《森羅物語：廚房》的廚具、耕種方式、茶飲、家具與各種狀態效果。",
   "patchouli.kaleidoscope_cookery.book.name": "森羅物語：廚房指南",
+  "patchouli.kaleidoscope_cookery.book.subtitle": "涵蓋種植與烹飪的方方面面",
   "resourcePack.kaleidoscope_classic_texture": "森羅物語：經典材質",
   "resourcePack.kaleidoscope_eating_animation": "森羅物語：進食動畫",
   "subtitles.kaleidoscope_cookery.block.kitchen_shelf": "廚架發射物品",

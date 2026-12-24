@@ -571,6 +571,7 @@
   "patchouli.kaleidoscope_cookery.book.entries.tools_and_furniture.trash_can.pages.0.text": "쓰레기통 위에서 점프하면 안으로 들어갈 수 있습니다. 안에 들어가면 적대적인 몹이 더 이상 쫓아오지 않습니다.$(br2)아이템을 들고 우클릭하면 버릴 수 있습니다. 실수로 버렸다면 웅크린 채 빈손으로 우클릭해 되찾으세요.",
   "patchouli.kaleidoscope_cookery.book.landing_text": "만화경 요리의 조리 도구 사용법부터 농사, 차 우리기, 가구, 상태 효과까지 두루 소개하는 실용 안내서입니다.",
   "patchouli.kaleidoscope_cookery.book.name": "만화경 요리 안내서",
+  "patchouli.kaleidoscope_cookery.book.subtitle": "농사에서 요리까지",
   "resourcePack.kaleidoscope_classic_texture": "모리 모노가타리: 클래식 텍스처",
   "resourcePack.kaleidoscope_eating_animation": "모리 모노가타리: 식사 애니메이션",
   "subtitles.kaleidoscope_cookery.block.kitchen_shelf": "주방 선반 배출",
