@@ -511,6 +511,13 @@ public class MillstoneBlockEntity extends BaseBlockEntity implements IMillstone 
         return Math.abs(value) % 360;
     }
 
+    /** Ponder 在客户端直接设置展示原料，不经过玩家交互。 */
+    public void onPutItemForPonder(ItemStack putOnItem) {
+        this.input = putOnItem.split(MAX_INPUT_COUNT);
+        this.progress = Math.max(Math.round(this.rotSpeedTick), 1);
+        this.refresh();
+    }
+
     public IngredientStorage getInputStorage() {
         return this.inputStorage;
     }
