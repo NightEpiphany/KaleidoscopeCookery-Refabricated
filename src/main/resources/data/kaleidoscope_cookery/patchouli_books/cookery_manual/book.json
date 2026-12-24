@@ -1,8 +1,17 @@
 {
   "name": "patchouli.kaleidoscope_cookery.book.name",
+  "subtitle": "patchouli.kaleidoscope_cookery.book.subtitle",
   "landing_text": "patchouli.kaleidoscope_cookery.book.landing_text",
   "model": "kaleidoscope_cookery:cookery_manual",
+  "header_color": "532339",
+  "link_color": "166457",
+  "link_hover_color": "A04A13",
+  "macros": {
+    "$(item)": "$(#862645)"
+  },
+  "creative_tab": "kaleidoscope_cookery.cookery_main",
   "show_progress": false,
+  "text_overflow_mode": "resize",
   "i18n": true,
   "use_resource_pack": true,
   "version": 1
