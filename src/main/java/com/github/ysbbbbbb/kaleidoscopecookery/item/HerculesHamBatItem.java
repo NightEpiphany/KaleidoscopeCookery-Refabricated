@@ -1,7 +1,11 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.item;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -16,7 +20,9 @@ import net.minecraft.world.food.FoodData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
 
 public class HerculesHamBatItem extends LiftBlockItem {
@@ -37,14 +43,16 @@ public class HerculesHamBatItem extends LiftBlockItem {
                             MOVEMENT_SPEED_PENALTY, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),
                     EquipmentSlotGroup.OFFHAND)
             .build();
+    private static final DustParticleOptions KNOCKBACK_DUST = new DustParticleOptions(0xED545A, 1.0F);
 
     public HerculesHamBatItem(Block block, Item.Properties properties, String name) {
         super(AnimDisplayType.TWO_HANDS_LIFT_POSE, block,
-                properties.stacksTo(1).attributes(ATTRIBUTES), name);
+                properties.stacksTo(1).attributes(ATTRIBUTES)
+                        .component(DataComponents.WEAPON, new Weapon(0)), name);
     }
 
     @Override
-    public void postHurtEnemy(@NonNull ItemStack stack, @NonNull LivingEntity target, @NonNull LivingEntity attacker) {
+    public void hurtEnemy(@NonNull ItemStack stack, @NonNull LivingEntity target, @NonNull LivingEntity attacker) {
         if (!(attacker instanceof Player player) || player.getCooldowns().isOnCooldown(stack)) {
             return;
         }
@@ -64,5 +72,21 @@ public class HerculesHamBatItem extends LiftBlockItem {
         foodData.setFoodLevel(Math.max(0, foodData.getFoodLevel() - FOOD_COST));
         player.addEffect(new MobEffectInstance(MobEffects.HUNGER, HUNGER_DURATION_TICKS, HUNGER_AMPLIFIER));
         player.getCooldowns().addCooldown(stack, COOLDOWN_TICKS);
+    }
+
+    @Override
+    public void postHurtEnemy(@NonNull ItemStack stack, @NonNull LivingEntity target, @NonNull LivingEntity attacker) {
+        super.postHurtEnemy(stack, target, attacker);
+        if (!(attacker.level() instanceof ServerLevel serverLevel)) {
+            return;
+        }
+        Vec3 center = target.getBoundingBox().getCenter();
+        double horizontalSpread = Math.max(0.155, target.getBbWidth() * 0.45);
+        double verticalSpread = Math.max(0.12, target.getBbHeight() * 0.35);
+        for (ServerPlayer viewer : serverLevel.players()) {
+            boolean overrideLimiter = viewer == attacker;
+            serverLevel.sendParticles(viewer, KNOCKBACK_DUST, overrideLimiter, false,
+                    center.x, center.y, center.z, 28, horizontalSpread, verticalSpread, horizontalSpread, 0.02);
+        }
     }
 }
