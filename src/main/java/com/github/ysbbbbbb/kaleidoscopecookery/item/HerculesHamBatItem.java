@@ -59,9 +59,13 @@ public class HerculesHamBatItem extends LiftBlockItem {
 
         double ratioX = Mth.sin(attacker.getYRot() * Mth.DEG_TO_RAD);
         double ratioZ = -Mth.cos(attacker.getYRot() * Mth.DEG_TO_RAD);
+        Vec3 velocityBeforeKnockback = target.getDeltaMovement();
         target.knockback(KNOCKBACK_STRENGTH, ratioX, ratioZ,
                 player.damageSources().playerAttack(player), 0.0F);
         target.hurtMarked = true;
+        if (!target.getDeltaMovement().equals(velocityBeforeKnockback)) {
+            sendKnockbackParticles(player, target);
+        }
 
         player.level().playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.8F, 0.85F);
@@ -75,9 +79,7 @@ public class HerculesHamBatItem extends LiftBlockItem {
         player.getCooldowns().addCooldown(stack, COOLDOWN_TICKS);
     }
 
-    @Override
-    public void postHurtEnemy(@NonNull ItemStack stack, @NonNull LivingEntity target, @NonNull LivingEntity attacker) {
-        super.postHurtEnemy(stack, target, attacker);
+    private static void sendKnockbackParticles(Player attacker, LivingEntity target) {
         if (!(attacker.level() instanceof ServerLevel serverLevel)) {
             return;
         }
