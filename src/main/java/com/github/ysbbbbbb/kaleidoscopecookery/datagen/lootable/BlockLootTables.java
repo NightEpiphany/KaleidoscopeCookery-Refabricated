@@ -187,13 +187,14 @@ public class BlockLootTables extends BlockLootSubProvider {
 
         // 原版其他几个种子也掉，但是概率较低
         // 甜菜、南瓜、西瓜种子
+        var tea = getSeed(ModItems.TEA_SEED);
         var beetRootSeed = getSeed(Items.BEETROOT_SEEDS, 0.02F);
         var pumpkinSeed = getSeed(Items.PUMPKIN_SEEDS, 0.02F);
         var melonSeed = getSeed(Items.MELON_SEEDS, 0.02F);
 
         LootTable.Builder dropSeed = LootTable.lootTable().withPool(LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1))
-                .add(tomato).add(chili).add(lettuce).add(rice)
+                .add(tomato).add(chili).add(lettuce).add(rice).add(tea)
                 .add(beetRootSeed).add(pumpkinSeed).add(melonSeed));
         ResourceKey<LootTable> id = ResourceKey.create(Registries.LOOT_TABLE, modLoc("straw_hat_seed_drop"));
         output.accept(id, dropSeed);

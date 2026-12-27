@@ -39,7 +39,7 @@ public class StrawHatTrinketsLootCondition implements LootItemCondition {
 
     @Override
     public @NotNull Set<LootContextParam<?>> getReferencedContextParams() {
-        return ImmutableSet.of(LootContextParams.LAST_DAMAGE_PLAYER);
+        return ImmutableSet.of(LootContextParams.THIS_ENTITY);
     }
 
     @Override
