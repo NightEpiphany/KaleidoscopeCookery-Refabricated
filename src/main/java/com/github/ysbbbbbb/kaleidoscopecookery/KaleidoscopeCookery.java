@@ -2,7 +2,6 @@ package com.github.ysbbbbbb.kaleidoscopecookery;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.config.ConfigGetter;
 import com.github.ysbbbbbb.kaleidoscopecookery.config.GeneralConfig;
-import com.github.ysbbbbbb.kaleidoscopecookery.event.ExtraLootTableDrop;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.CommonRegistry;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.TeacupRegistry;
@@ -42,7 +41,5 @@ public final class KaleidoscopeCookery implements ModInitializer {
         ModDataComponents.registerDataComponents();
         CommonRegistry.init();
         NetworkHandler.init();
-        // 注册额外的战利品表事件
-        ExtraLootTableDrop.register();
     }
 }

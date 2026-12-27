@@ -8,8 +8,7 @@ import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -35,17 +34,13 @@ public class AdvanceEntityMatchTool implements LootItemCondition {
 
     @Override
     public @NonNull Set<ContextKey<?>> getReferencedContextParams() {
-        return ImmutableSet.of(LootContextParams.LAST_DAMAGE_PLAYER);
+        return ImmutableSet.of(LootContextParams.ATTACKING_ENTITY);
     }
 
     @Override
     public boolean test(LootContext context) {
-        if (context.hasParameter(LootContextParams.LAST_DAMAGE_PLAYER)) {
-            Player player = context.getParameter(LootContextParams.LAST_DAMAGE_PLAYER);
-            ItemStack stack = player.getItemBySlot(this.slot);
-            return this.predicate.test(stack);
-        }
-        return false;
+        return context.getOptionalParameter(LootContextParams.ATTACKING_ENTITY) instanceof LivingEntity attacker
+                && this.predicate.test(attacker.getItemBySlot(this.slot));
     }
 
     public static Builder toolMatches(EquipmentSlot slot, ItemPredicate builder) {

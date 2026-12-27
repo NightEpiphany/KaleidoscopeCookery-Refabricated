@@ -7,6 +7,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.block.misc.ChiliRistraBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.misc.StrungMushroomsBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModBlocks;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
+import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.FoodBiteRegistry;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.PlateRegistry;
 import com.github.ysbbbbbb.kaleidoscopecookery.loot.AdvanceBlockMatchTool;
@@ -206,15 +207,16 @@ public class BlockLootTables extends BlockLootSubProvider {
         var chili = getSeed(ModItems.CHILI_SEED);
         var lettuce = getSeed(ModItems.LETTUCE_SEED);
         var rice = getSeed(ModItems.WILD_RICE_SEED);
+        var tea = getSeed(ModItems.TEA_SEED);
         var beetRootSeed = getSeed(Items.BEETROOT_SEEDS, 0.02F);
         var pumpkinSeed = getSeed(Items.PUMPKIN_SEEDS, 0.02F);
         var melonSeed = getSeed(Items.MELON_SEEDS, 0.02F);
 
         LootTable.Builder dropSeed = LootTable.lootTable().withPool(LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1))
-                .add(tomato).add(chili).add(lettuce).add(rice)
+                .add(tomato).add(chili).add(lettuce).add(rice).add(tea)
                 .add(beetRootSeed).add(pumpkinSeed).add(melonSeed));
-        ResourceKey<LootTable> id = ResourceKey.create(Registries.LOOT_TABLE, modLoc("straw_hat_seed_drop"));
+        ResourceKey<LootTable> id = ResourceKey.create(Registries.LOOT_TABLE, modLoc("entities/straw_hat_seed_drop"));
         output.accept(id, dropSeed);
     }
 
@@ -223,7 +225,7 @@ public class BlockLootTables extends BlockLootSubProvider {
     }
 
     private LootPoolSingletonContainer.Builder<?> getSeed(ItemLike item, float probability) {
-        ItemPredicate hasHat = ItemPredicate.Builder.item().build();
+        ItemPredicate hasHat = ItemPredicate.Builder.item().of(this.registries.lookupOrThrow(Registries.ITEM), TagMod.STRAW_HAT).build();
         LootItemCondition.Builder hatMatches = AdvanceBlockMatchTool.toolMatches(EquipmentSlot.HEAD, hasHat);
         return LootItem.lootTableItem(item)
                 .when(LootItemRandomChanceCondition.randomChance(probability)).when(hatMatches)
