@@ -1,5 +1,7 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.event;
 
+import com.github.ysbbbbbb.kaleidoscopecookery.compat.trinkets.aglets.StrawHatTrinketsLootCondition;
+import com.github.ysbbbbbb.kaleidoscopecookery.compat.trinkets.init.TrinketsCompatServer;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import com.github.ysbbbbbb.kaleidoscopecookery.loot.AdvanceBlockMatchTool;
@@ -14,12 +16,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.UniformContainerBase;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
@@ -65,10 +67,10 @@ public final class ExtraLootTableDrop {
         if (id.equals(DONKEY)) {
             return createEntityDropPool(ModItems.RAW_DONKEY_MEAT, 2, registries);
         }
-        if (id.equals(HOGLIN) || id.equals(PIGLIN) || id.equals(PIGLIN_BRUTE) || id.equals(ZOGLIN) || id.equals(ZOMBIFIED_PIGLIN)) {
+        if (id.equals(HOGLIN) || id.equals(ZOGLIN) || id.equals(PIGLIN) || id.equals(PIGLIN_BRUTE)) {
             return createEntityDropPool(ModItems.OIL, 2, registries);
         }
-        if (id.equals(PIG)) {
+        if (id.equals(PIG) || id.equals(ZOMBIFIED_PIGLIN)) {
             return createEntityDropPool(ModItems.OIL, 1, registries);
         }
         if (id.equals(GRASS)) {
@@ -78,7 +80,7 @@ public final class ExtraLootTableDrop {
     }
 
     private static LootPool.Builder createEntityDropPool(ItemLike item, int rolls, HolderLookup.Provider registries) {
-        // 仅在玩家主手持厨房刀击杀时追加掉落，保留原版战利品池。
+        // 仅在攻击者主手持厨房刀击杀时追加掉落，保留原版战利品池。
         HolderGetter<Item> itemLookup = registries.lookupOrThrow(Registries.ITEM);
         HolderGetter<Enchantment> enchantmentLookup = registries.lookupOrThrow(Registries.ENCHANTMENT);
         ItemPredicate hasKnife = ItemPredicate.Builder.item().of(itemLookup, TagMod.KITCHEN_KNIFE).build();
@@ -95,30 +97,29 @@ public final class ExtraLootTableDrop {
     private static LootPool.Builder createSeedPool(HolderLookup.Provider registries) {
         HolderGetter<Enchantment> enchantmentLookup = registries.lookupOrThrow(Registries.ENCHANTMENT);
         HolderGetter<Item> itemLookup = registries.lookupOrThrow(Registries.ITEM);
-        // 穿戴草帽破坏矮草丛时有概率掉落作物种子。
-        var tomato = createSeedEntry(ModItems.TOMATO_SEED, enchantmentLookup, itemLookup);
-        var chili = createSeedEntry(ModItems.CHILI_SEED, enchantmentLookup, itemLookup);
-        var lettuce = createSeedEntry(ModItems.LETTUCE_SEED, enchantmentLookup, itemLookup);
-        var rice = createSeedEntry(ModItems.WILD_RICE_SEED, enchantmentLookup, itemLookup);
-        var tea = createSeedEntry(ModItems.TEA_SEED, enchantmentLookup, itemLookup);
-        var empty = EmptyLootItem.emptyItem().setWeight(2);
+        ItemPredicate hasHat = ItemPredicate.Builder.item().of(itemLookup, TagMod.STRAW_HAT).build();
+        LootItemCondition.Builder hatMatches = AdvanceBlockMatchTool.toolMatches(EquipmentSlot.HEAD, hasHat);
+        // 头部和饰品槽共用一次抽取，同时佩戴也只触发一个种子池。
+        if (TrinketsCompatServer.IS_LOADED) {
+            hatMatches = hatMatches.or(StrawHatTrinketsLootCondition.toolMatches(hasHat));
+        }
 
+        var fortune = enchantmentLookup.getOrThrow(Enchantments.FORTUNE);
         return LootPool.lootPool()
+                .when(hatMatches)
                 .setRolls(ContextIntProviders.exactly(1))
-                .add(tomato).add(chili)
-                .add(lettuce).add(rice)
-                .add(tea).add(empty);
+                .add(seed(ModItems.TOMATO_SEED, 0.125F))
+                .add(seed(ModItems.CHILI_SEED, 0.125F))
+                .add(seed(ModItems.LETTUCE_SEED, 0.125F))
+                .add(seed(ModItems.WILD_RICE_SEED, 0.125F))
+                .add(seed(ModItems.TEA_SEED, 0.125F))
+                .add(seed(Items.BEETROOT_SEEDS, 0.02F))
+                .add(seed(Items.PUMPKIN_SEEDS, 0.02F))
+                .add(seed(Items.MELON_SEEDS, 0.02F))
+                .apply(ApplyBonusCount.addUniformBonusCount(fortune, 2));
     }
 
-    private static UniformContainerBase.Builder<?> createSeedEntry(
-            ItemLike item,
-            HolderGetter<Enchantment> enchantments,
-            HolderGetter<Item> items
-    ) {
-        ItemPredicate hasHat = ItemPredicate.Builder.item().of(items, TagMod.STRAW_HAT).build();
-        LootItemCondition.Builder hatMatches = AdvanceBlockMatchTool.toolMatches(EquipmentSlot.HEAD, hasHat);
-        return LootItem.lootTableItem(item)
-                .when(LootItemRandomChanceCondition.randomChance(0.125F)).when(hatMatches)
-                .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE), 2));
+    private static UniformContainerBase.Builder<?> seed(ItemLike item, float chance) {
+        return LootItem.lootTableItem(item).when(LootItemRandomChanceCondition.randomChance(chance));
     }
 }

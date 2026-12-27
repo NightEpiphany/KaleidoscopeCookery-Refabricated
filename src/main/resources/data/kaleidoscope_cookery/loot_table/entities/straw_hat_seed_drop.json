@@ -118,6 +118,34 @@
         },
         {
           "type": "minecraft:item",
+          "name": "kaleidoscope_cookery:tea_seed",
+          "condition": {
+            "type": "minecraft:all_of",
+            "terms": [
+              {
+                "chance": 0.125,
+                "type": "minecraft:random_chance"
+              },
+              {
+                "predicate": {
+                  "items": "#kaleidoscope_cookery:straw_hat"
+                },
+                "slot": "head",
+                "type": "kaleidoscope_cookery:advance_block_match_tool"
+              }
+            ]
+          },
+          "modifier": {
+            "enchantment": "minecraft:fortune",
+            "formula": "minecraft:uniform_bonus_count",
+            "parameters": {
+              "bonusMultiplier": 2
+            },
+            "type": "minecraft:apply_bonus"
+          }
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:beetroot_seeds",
           "condition": {
             "type": "minecraft:all_of",
