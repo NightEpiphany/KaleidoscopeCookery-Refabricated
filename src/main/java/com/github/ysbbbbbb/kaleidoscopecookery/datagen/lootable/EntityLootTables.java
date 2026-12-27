@@ -2,6 +2,7 @@ package com.github.ysbbbbbb.kaleidoscopecookery.datagen.lootable;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
+import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import com.github.ysbbbbbb.kaleidoscopecookery.loot.AdvanceEntityMatchTool;
 import com.google.common.collect.Sets;
 import net.minecraft.advancements.predicates.ItemPredicate;
@@ -36,7 +37,7 @@ public class EntityLootTables extends EntityLootSubProvider {
 
     public void generate(@NonNull BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
 
-        ItemPredicate hasKnife = ItemPredicate.Builder.item().build();
+        ItemPredicate hasKnife = ItemPredicate.Builder.item().of(this.items, TagMod.KITCHEN_KNIFE).build();
         LootItemCondition.Builder toolMatches = AdvanceEntityMatchTool.toolMatches(EquipmentSlot.MAINHAND, hasKnife);
         var count = SetItemCountFunction.setCount(ContextIntProviders.between(1, 2));
         var looting = EnchantedCountIncreaseFunction.lootingMultiplier(this.enchantments, ContextFloatProviders.between(0.0F, 1.0F));
