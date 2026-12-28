@@ -1,5 +1,6 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.block.misc;
 
+import io.github.fabricators_of_create.porting_lib.block.StickToBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
@@ -7,6 +8,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -14,7 +16,7 @@ import net.minecraft.world.level.material.MapColor;
 import org.jetbrains.annotations.NotNull;
 
 
-public class OilBlock extends Block {
+public class OilBlock extends Block implements StickToBlock {
     public OilBlock() {
         super(BlockBehaviour.Properties.of()
                 .mapColor(MapColor.ICE)
@@ -30,7 +32,10 @@ public class OilBlock extends Block {
         return false;
     }
 
-    // TODO: 缺少粘液块不能带动
+    @Override
+    public boolean canStickTo(BlockState state, BlockState other) {
+        return !other.is(Blocks.SLIME_BLOCK) && !other.is(Blocks.HONEY_BLOCK) && StickToBlock.super.canStickTo(state, other);
+    }
 
     @Override
     public void animateTick(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, RandomSource random) {
