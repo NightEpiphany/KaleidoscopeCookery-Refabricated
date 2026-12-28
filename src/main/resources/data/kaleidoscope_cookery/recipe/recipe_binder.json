@@ -18,7 +18,8 @@
     "SB"
   ],
   "result": {
-    "item": "kaleidoscope_cookery:recipe_binder"
+    "count": 1,
+    "id": "kaleidoscope_cookery:recipe_binder"
   },
   "show_notification": true
 }
