@@ -29,10 +29,11 @@ public class ChoppingBoardDispenseBehavior extends OptionalDispenseItemBehavior 
         BlockEntity blockEntity = source.getLevel().getBlockEntity(boardPos);
         if (blockEntity instanceof IChoppingBoard board) {
             // onPutItem consumes the ingredient itself.
-            this.setSuccess(this.knife
+            boolean success = this.knife
                     ? board.onCutItem(source.getLevel(), null, stack)
-                    : board.onPutItem(source.getLevel(), null, stack));
-            if (this.knife && board.hasItemOnBoard())
+                    : board.onPutItem(source.getLevel(), null, stack);
+            this.setSuccess(success);
+            if (success && this.knife && board.hasItemOnBoard())
                 if (stack.getDamageValue() >= stack.getMaxDamage())
                     stack.shrink(1);
                 else
