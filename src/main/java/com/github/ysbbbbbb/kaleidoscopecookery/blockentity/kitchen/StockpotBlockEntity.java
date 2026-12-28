@@ -98,8 +98,9 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
     private int currentTick = -1;
     private int takeoutCount = 0;
     private int syrupUses = 0;
-    // 红石只改变盖子的开合状态，实际放入的锅盖仍保存在锅内。
+    private boolean needsPowerSync = true;
     private ItemStack lidItem = ItemStack.EMPTY;
+
     public StockpotBlockEntity(BlockPos pPos, BlockState pBlockState) {
         super(ModBlocks.STOCKPOT_BE, pPos, pBlockState);
     }
@@ -130,6 +131,16 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
     }
 
     public void tick(Level level) {
+        // 旧存档的供电状态可能已过期，首次服务端 tick 只校准信号，不弹盖。
+        if (this.needsPowerSync) {
+            this.needsPowerSync = false;
+            BlockState state = this.getBlockState();
+            boolean powered = level.hasNeighborSignal(this.worldPosition);
+            if (state.getValue(StockpotBlock.POWERED) != powered) {
+                level.setBlock(this.worldPosition, state.setValue(StockpotBlock.POWERED, powered),
+                        Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            }
+        }
         // 补齐旧存档和直接修改方块实体数据时的方块渲染状态。
         this.syncFinishedState(level);
         // 没放入汤底时，不进行任何 tick
@@ -293,6 +304,16 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
             ModTrigger.EVENT.trigger(user, ModEventTriggerType.USE_LID_ON_STOCKPOT);
         }
         return true;
+    }
+
+    public void ejectLidByRedstone(ServerLevel level, BlockState poweredState) {
+        // 旧存档可能只有扣盖状态，没有保存锅盖物品。
+        ItemStack lid = this.lidItem.isEmpty() ? ModItems.STOCKPOT_LID.getDefaultInstance() : this.lidItem.copy();
+        this.lidItem = ItemStack.EMPTY;
+        level.setBlockAndUpdate(this.worldPosition, poweredState.setValue(StockpotBlock.HAS_LID, false));
+        this.refresh();
+        level.playSound(null, this.worldPosition, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
+        BlockDrop.popResource(level, this.worldPosition, 0.5, lid);
     }
 
     public boolean extractLidFromDispenser(ServerLevel level, DispenserBlockEntity dispenser) {

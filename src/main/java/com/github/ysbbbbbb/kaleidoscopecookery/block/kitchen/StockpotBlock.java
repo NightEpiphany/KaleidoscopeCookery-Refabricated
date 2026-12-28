@@ -63,7 +63,6 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
     public static final BooleanProperty HAS_LID = BooleanProperty.create("has_lid");
     public static final BooleanProperty HAS_BASE = BooleanProperty.create("has_base");
     public static final BooleanProperty HAS_CHAINS = BooleanProperty.create("has_chains");
-    // 保留旧存档中的方块状态属性，红石状态不再影响锅盖。
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     public static final BooleanProperty FINISHED = BooleanProperty.create("finished");
 
@@ -161,6 +160,26 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
         }
 
         return super.updateShape(state, direction, neighborState, levelAccessor, pos, neighborPos);
+    }
+
+    @Override
+    public void neighborChanged(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos,
+                                @NotNull Block block, @NotNull BlockPos fromPos, boolean isMoving) {
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return;
+        }
+        boolean powered = level.hasNeighborSignal(pos);
+        if (powered == state.getValue(POWERED)) {
+            return;
+        }
+
+        // 无盖时也记录信号，只有从断电变为通电时才弹盖。
+        BlockState updated = state.setValue(POWERED, powered);
+        if (powered && state.getValue(HAS_LID) && level.getBlockEntity(pos) instanceof StockpotBlockEntity stockpot) {
+            stockpot.ejectLidByRedstone(serverLevel, updated);
+        } else {
+            level.setBlock(pos, updated, Block.UPDATE_CLIENTS);
+        }
     }
 
     @Override
