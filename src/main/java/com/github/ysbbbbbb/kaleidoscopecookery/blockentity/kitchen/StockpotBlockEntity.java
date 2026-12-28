@@ -376,7 +376,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
             this.hasLidCached = true;
             this.setChanged();
             level.setBlockAndUpdate(worldPosition, blockState.setValue(StockpotBlock.HAS_LID, true));
-            user.playSound(SoundEvents.LANTERN_PLACE, 0.5F, 0.5F);
+            level.playSound(null, worldPosition,SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.5F, 0.5F);
             ModTrigger.EVENT.trigger(user, ModEventTriggerType.USE_LID_ON_STOCKPOT);
             return true;
         }
@@ -394,7 +394,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
             }
             this.setChanged();
             level.setBlockAndUpdate(worldPosition, blockState.setValue(StockpotBlock.HAS_LID, false));
-            user.playSound(SoundEvents.LANTERN_BREAK, 0.5F, 0.5F);
+            level.playSound(null, worldPosition,SoundEvents.LANTERN_BREAK, SoundSource.BLOCKS, 0.5F, 0.5F);
             return true;
         }
 
@@ -544,9 +544,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
             this.refresh();
             if (soupBase instanceof FluidSoupBase fluidSoupBase) {
                 var sound = FluidVariantAttributes.getEmptySound(FluidVariant.of(fluidSoupBase.getFluid()));
-                if (sound != null) {
-                    level.playSound(null, this.worldPosition, sound, SoundSource.BLOCKS, 1, 1);
-                }
+                level.playSound(null, this.worldPosition, sound, SoundSource.BLOCKS, 1, 1);
             }
             return container;
         }
@@ -600,9 +598,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
         bucket.shrink(1);
         if (soupBase instanceof FluidSoupBase fluidSoupBase) {
             var sound = FluidVariantAttributes.getFillSound(FluidVariant.of(fluidSoupBase.getFluid()));
-            if (sound != null) {
-                level.playSound(null, this.worldPosition, sound, SoundSource.BLOCKS, 1, 1);
-            }
+            level.playSound(null, this.worldPosition, sound, SoundSource.BLOCKS, 1, 1);
         }
         return returnedSoupBase;
     }
@@ -951,6 +947,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
         return result;
     }
 
+    @SuppressWarnings("unused")
     public Ingredient getCarrier(Level level) {
         return this.carrier;
     }
