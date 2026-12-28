@@ -1,0 +1,126 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "kaleidoscope_cookery:block/food/su_shan/plate"
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1|2",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "kaleidoscope_cookery:block/food/su_shan/summit"
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1|2",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "kaleidoscope_cookery:block/food/su_shan/summit",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1|2",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "kaleidoscope_cookery:block/food/su_shan/summit",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1|2",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "kaleidoscope_cookery:block/food/su_shan/summit",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "kaleidoscope_cookery:block/food/su_shan/foothills"
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "kaleidoscope_cookery:block/food/su_shan/foothills",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "kaleidoscope_cookery:block/food/su_shan/foothills",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "bites": "0|1",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "kaleidoscope_cookery:block/food/su_shan/foothills",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "bites": "0",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "kaleidoscope_cookery:block/food/su_shan/foreground"
+      }
+    },
+    {
+      "when": {
+        "bites": "0",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "kaleidoscope_cookery:block/food/su_shan/foreground",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "bites": "0",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "kaleidoscope_cookery:block/food/su_shan/foreground",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "bites": "0",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "kaleidoscope_cookery:block/food/su_shan/foreground",
+        "y": 270
+      }
+    }
+  ]
+}

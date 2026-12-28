@@ -39,6 +39,7 @@ public final class FoodBiteRegistry {
     public static Identifier SUSPICIOUS_STIR_FRY;
     public static Identifier SLIME_BALL_MEAL;
     public static Identifier FONDANT_PIE;
+    public static Identifier SU_SHAN;
     public static Identifier DONGPO_PORK;
     public static Identifier FONDANT_SPIDER_EYE;
     public static Identifier CHORUS_FRIED_EGG;
@@ -96,6 +97,11 @@ public final class FoodBiteRegistry {
 
         FONDANT_PIE = INSTANCE.registerFoodData("fondant_pie", FoodData
                 .create(4, FONDANT_PIE_BLOCK, FONDANT_PIE_ITEM, ModConsumables.FONDANT_PIE_BLOCK, ModConsumables.FONDANT_PIE_ITEM));
+
+        SU_SHAN = INSTANCE.registerFoodData("su_shan", FoodData
+                .create(3, SU_SHAN_BLOCK, SU_SHAN_ITEM, ModConsumables.SU_SHAN_BLOCK, ModConsumables.SU_SHAN_ITEM)
+                .setSoundType(BlockSoundSets.DECORATED_POT)
+                .setAABB(Shapes.or(Block.box(1, 0, 1, 15, 2, 15), Block.box(3, 2, 3, 13, 11, 13))));
 
         DONGPO_PORK = INSTANCE.registerFoodData("dongpo_pork", FoodData
                 .create(3, DONGPO_PORK_BLOCK, DONGPO_PORK_ITEM, ModConsumables.DONGPO_PORK_BLOCK, ModConsumables.DONGPO_PORK_ITEM)

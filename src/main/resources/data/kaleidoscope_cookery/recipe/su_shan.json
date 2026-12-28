@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:milk_bucket",
+    "minecraft:honey_bottle",
+    "minecraft:snowball",
+    "minecraft:sweet_berries",
+    "minecraft:pink_petals",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "kaleidoscope_cookery:su_shan"
+  }
+}

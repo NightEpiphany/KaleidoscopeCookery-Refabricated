@@ -246,6 +246,15 @@ public interface ModConsumables {
             )
             .build();
 
+    // 酥山
+    Consumable SU_SHAN_BLOCK = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(TUNDRA_STRIDER, 15 * 20), 1.0F))
+            .build();
+
+    Consumable SU_SHAN_ITEM = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(TUNDRA_STRIDER, 45 * 20), 1.0F))
+            .build();
+
     // 东坡肉
     Consumable DONGPO_PORK_BLOCK = Consumables.defaultFood()
             .onConsume(

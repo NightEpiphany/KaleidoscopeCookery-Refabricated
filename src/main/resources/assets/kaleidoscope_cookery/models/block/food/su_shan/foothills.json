@@ -1,0 +1,68 @@
+{
+  "textures": {
+    "0": "kaleidoscope_cookery:block/su_shan",
+    "particle": "kaleidoscope_cookery:block/porcelain_plate"
+  },
+  "elements": [
+    {
+      "name": "Eastern slope",
+      "from": [9, 2, 3],
+      "to": [13, 4.5, 9],
+      "faces": {
+        "north": {"uv": [5.5, 3.5, 3.5, 5], "texture": "#0"},
+        "east": {"uv": [6.5, 5.5, 3.5, 7], "texture": "#0"},
+        "south": {"uv": [3.5, 3.5, 5.5, 5], "texture": "#0"},
+        "up": {"uv": [3.5, 0, 5.5, 3], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Second peak",
+      "from": [9, 4.5, 4],
+      "to": [12, 6.5, 8],
+      "faces": {
+        "north": {"uv": [14, 2.5, 12.5, 3.5], "texture": "#0"},
+        "east": {"uv": [14.5, 4, 12.5, 5], "texture": "#0"},
+        "south": {"uv": [12.5, 2.5, 14, 3.5], "texture": "#0"},
+        "west": {"uv": [12.5, 4, 14.5, 5], "texture": "#0"},
+        "up": {"uv": [12.5, 0, 14, 2], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Snow curl",
+      "from": [9.65, 6, 5.4],
+      "to": [11.65, 7.65, 7.4],
+      "rotation": {"angle": 22.5, "axis": "z", "origin": [10.65, 6.825, 6.4]},
+      "faces": {
+        "north": {"uv": [12, 0, 11, 1], "texture": "#0"},
+        "east": {"uv": [12, 1.5, 11, 2.5], "texture": "#0"},
+        "south": {"uv": [11, 0, 12, 1], "texture": "#0"},
+        "west": {"uv": [11, 1.5, 12, 2.5], "texture": "#0"},
+        "up": {"uv": [11, 3, 12, 4], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Red berry",
+      "from": [11.5, 4.4, 3],
+      "to": [13, 5.9, 4.5],
+      "rotation": {"angle": 12, "axis": "y", "origin": [12.25, 5.15, 3.75]},
+      "faces": {
+        "north": {"uv": [10.5, 5, 9.5, 6], "texture": "#0"},
+        "east": {"uv": [12, 5, 11, 6], "texture": "#0"},
+        "south": {"uv": [9.5, 5, 10.5, 6], "texture": "#0"},
+        "west": {"uv": [11, 5, 12, 6], "texture": "#0"},
+        "up": {"uv": [12.5, 5.5, 13.5, 6.5], "texture": "#0"},
+        "down": {"uv": [11, 6, 12, 5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Berry sprig",
+      "from": [11, 5.75, 2.5],
+      "to": [14, 5.75, 4.5],
+      "rotation": {"angle": 22.5, "axis": "z", "origin": [12.5, 5.75, 3.5]},
+      "faces": {
+        "up": {"uv": [13, 10.5, 14.5, 11.5], "texture": "#0"},
+        "down": {"uv": [13, 11.5, 14.5, 10.5], "texture": "#0"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "textures": {
+    "0": "kaleidoscope_cookery:block/su_shan",
+    "particle": "kaleidoscope_cookery:block/porcelain_plate"
+  },
+  "elements": [
+    {
+      "name": "Ice bed",
+      "from": [4, 2, 9],
+      "to": [12, 4, 13],
+      "faces": {
+        "east": {"uv": [2, 11.5, 0, 12.5], "texture": "#0"},
+        "south": {"uv": [0, 10, 4, 11], "texture": "#0"},
+        "west": {"uv": [0, 11.5, 2, 12.5], "texture": "#0"},
+        "up": {"uv": [0, 7.5, 4, 9.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Drizzled cream",
+      "from": [4.5, 4, 9],
+      "to": [8.5, 5.75, 12.5],
+      "faces": {
+        "north": {"uv": [9, 10.5, 7, 11.5], "texture": "#0"},
+        "east": {"uv": [9, 9, 7, 10], "texture": "#0"},
+        "south": {"uv": [7, 10.5, 9, 11.5], "texture": "#0"},
+        "west": {"uv": [7, 9, 9, 10], "texture": "#0"},
+        "up": {"uv": [7, 6.5, 9, 8.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Sweet berry",
+      "from": [9, 4, 9.5],
+      "to": [11, 6, 11.5],
+      "rotation": {"angle": -15, "axis": "y", "origin": [10, 5, 10.5]},
+      "faces": {
+        "north": {"uv": [10.5, 5, 9.5, 6], "texture": "#0"},
+        "east": {"uv": [12, 5, 11, 6], "texture": "#0"},
+        "south": {"uv": [9.5, 5, 10.5, 6], "texture": "#0"},
+        "west": {"uv": [11, 5, 12, 6], "texture": "#0"},
+        "up": {"uv": [12.5, 5.5, 13.5, 6.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Wild berry",
+      "from": [8, 4, 11.25],
+      "to": [9.5, 5.5, 12.75],
+      "rotation": {"angle": 15, "axis": "y", "origin": [8.75, 4.75, 12]},
+      "faces": {
+        "north": {"uv": [12, 5, 11, 6], "texture": "#0"},
+        "east": {"uv": [10.5, 5, 9.5, 6], "texture": "#0"},
+        "south": {"uv": [11, 5, 12, 6], "texture": "#0"},
+        "west": {"uv": [9.5, 5, 10.5, 6], "texture": "#0"},
+        "up": {"uv": [9.5, 5, 10.5, 6], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Fresh leaves",
+      "from": [9, 5.92, 9],
+      "to": [12, 5.92, 12],
+      "rotation": {"angle": 22.5, "axis": "z", "origin": [10.5, 5.92, 10.5]},
+      "faces": {
+        "up": {"uv": [10.5, 10.5, 12.5, 12], "texture": "#0"},
+        "down": {"uv": [10.5, 12, 12.5, 10.5], "texture": "#0"}
+      }
+    },
+    {
+      "name": "Pink petals",
+      "from": [4.85, 5.77, 9.25],
+      "to": [7.85, 5.77, 12.25],
+      "rotation": {"angle": 8, "axis": "y", "origin": [6.35, 5.77, 10.75]},
+      "faces": {
+        "up": {"uv": [13.5, 7, 16, 9.5], "texture": "#0"}
+      }
+    }
+  ]
+}

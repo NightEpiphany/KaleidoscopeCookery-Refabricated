@@ -1,6 +1,7 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.datagen.recipe;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
+import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.FoodBiteRegistry;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.PlateRegistry;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagCommon;
 import net.minecraft.core.HolderLookup;
@@ -81,6 +82,16 @@ public class ShapelessRecipeProvider extends ModRecipeProvider {
         this.shapeless(RecipeCategory.FOOD, ModItems.EMPTY_CUP, 1)
                 .requires(Items.FLOWER_POT)
                 .unlockedBy("has_flower_pot", has(Items.FLOWER_POT))
+                .save(consumer);
+
+        this.shapeless(RecipeCategory.FOOD, FoodBiteRegistry.getItem(FoodBiteRegistry.SU_SHAN), 1)
+                .requires(Items.MILK_BUCKET)
+                .requires(Items.HONEY_BOTTLE)
+                .requires(Items.SNOWBALL)
+                .requires(Items.SWEET_BERRIES)
+                .requires(Items.PINK_PETALS)
+                .requires(Items.BOWL)
+                .unlockedBy("has_snowball", has(Items.SNOWBALL))
                 .save(consumer);
 
 //        this.shapeless(RecipeCategory.FOOD, PlateRegistry.getItem(PlateRegistry.BERRY_PLATTER), 1)

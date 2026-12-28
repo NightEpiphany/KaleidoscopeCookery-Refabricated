@@ -239,6 +239,15 @@ public interface ModFoods {
             .nutrition(9).saturationModifier(0.5F)
             .alwaysEdible().build();
 
+    // 酥山
+    FoodProperties SU_SHAN_BLOCK = (new FoodProperties.Builder())
+            .nutrition(3).saturationModifier(0.5F)
+            .alwaysEdible().build();
+
+    FoodProperties SU_SHAN_ITEM = (new FoodProperties.Builder())
+            .nutrition(9).saturationModifier(0.5F)
+            .alwaysEdible().build();
+
     // 东坡肉
     FoodProperties DONGPO_PORK_BLOCK = (new FoodProperties.Builder())
             .nutrition(5).saturationModifier(0.4F)
