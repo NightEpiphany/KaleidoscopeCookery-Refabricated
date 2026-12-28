@@ -2,6 +2,7 @@ package com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.advancements.critereon.ModEventTriggerType;
 import com.github.ysbbbbbb.kaleidoscopecookery.api.blockentity.IPot;
+import com.github.ysbbbbbb.kaleidoscopecookery.api.event.PotShovelHitEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.BaseBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.FlexPotRecipe;
 import com.github.ysbbbbbb.kaleidoscopecookery.crafting.recipe.PotRecipe;
@@ -335,7 +336,9 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
             return;
         }
         RandomSource random = level.random;
-        this.stirFry(level, null);
+        PotShovelHitEvent.Pre preEvent = new PotShovelHitEvent.Pre(level, null, null, this, PotShovelHitEvent.StirType.REDSTONE);
+        preEvent.post();
+        this.stirFry(preEvent.getLevel(), null, null);
         level.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F,
                 1F + (random.nextFloat() - random.nextFloat()) * 0.8F);
     }
@@ -371,10 +374,12 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
 
     @Override
     public void onShovelHit(Level level, LivingEntity user, ItemStack shovel) {
-        this.stirFry(level, user);
+        PotShovelHitEvent.Pre preEvent = new PotShovelHitEvent.Pre(level, user, shovel, this, PotShovelHitEvent.StirType.PLAYER);
+        preEvent.post();
+        this.stirFry(preEvent.getLevel(), preEvent.getExecutor(), preEvent.getShovel());
     }
 
-    private void stirFry(Level level, @Nullable LivingEntity user) {
+    private void stirFry(Level level, @Nullable LivingEntity user, @Nullable ItemStack shovel) {
         if (!level.isClientSide) {
             this.seed = System.currentTimeMillis();
         }
@@ -411,6 +416,7 @@ public class PotBlockEntity extends BaseBlockEntity implements IPot {
         if (!level.isClientSide) {
             this.refresh();
         }
+        new PotShovelHitEvent.Post(level, user, shovel, this).post();
     }
 
     private void applySuspiciousRecipe() {

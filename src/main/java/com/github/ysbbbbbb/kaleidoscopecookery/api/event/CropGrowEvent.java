@@ -5,6 +5,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 
+@SuppressWarnings("unused")
 public abstract class CropGrowEvent extends BlockEvent {
     public CropGrowEvent(LevelAccessor level, BlockPos pos, BlockState state) {
         super(level, pos, state);

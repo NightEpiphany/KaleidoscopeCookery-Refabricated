@@ -5,6 +5,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.HitResult;
 
+@SuppressWarnings("unused")
 public class ProjectileImpactEvent extends CancellableKCEvent {
     private final HitResult ray;
     private final Projectile projectile;
