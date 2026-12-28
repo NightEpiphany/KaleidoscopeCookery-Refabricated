@@ -8,6 +8,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
+@SuppressWarnings("unused")
 public abstract class MillstoneMatchRecipeEvent implements IKCEvent {
     private final Level level;
     private final MillstoneBlockEntity millstone;
