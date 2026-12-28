@@ -113,6 +113,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
     private int finishedBubbleColor = StockpotRecipeSerializer.DEFAULT_FINISHED_BUBBLE_COLOR;
     private boolean flexRecipe = false;
     private @Nullable Identifier automationRecipeId;
+    private boolean needsPowerSync = true;
 
     // 强制刷新到服务器主线程，用于区块序列化存储
     private volatile boolean hasLidCached = false;
@@ -205,6 +206,16 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
     }
 
     public void tick(Level level) {
+        // 旧存档可能保留了无盖时的错误状态。首次服务端 tick 只校准信号
+        if (this.needsPowerSync) {
+            this.needsPowerSync = false;
+            BlockState state = this.getBlockState();
+            boolean powered = level.hasNeighborSignal(this.worldPosition);
+            if (state.getValue(StockpotBlock.POWERED) != powered) {
+                level.setBlock(this.worldPosition, state.setValue(StockpotBlock.POWERED, powered),
+                        Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            }
+        }
         this.syncFinishedState(level);
         // 没放入汤底时，不进行任何 tick
         if (this.status == PUT_SOUP_BASE) {
@@ -361,7 +372,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
             this.hasLidCached = true;
             this.setChanged();
             level.setBlockAndUpdate(worldPosition, blockState.setValue(StockpotBlock.HAS_LID, true));
-            user.playSound(SoundEvents.LANTERN_PLACE, 0.5F, 0.5F);
+            level.playSound(null, this.worldPosition, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.5F, 0.5F);
             ModTrigger.EVENT.trigger(user, ModEventTriggerType.USE_LID_ON_STOCKPOT);
             return true;
         }
@@ -522,9 +533,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
             this.refresh();
             if (soupBase instanceof FluidSoupBase fluidSoupBase) {
                 var sound = FluidVariantAttributes.getEmptySound(FluidVariant.of(fluidSoupBase.getFluid()));
-                if (sound != null) {
-                    level.playSound(null, this.worldPosition, sound, SoundSource.BLOCKS, 1, 1);
-                }
+                level.playSound(null, this.worldPosition, sound, SoundSource.BLOCKS, 1, 1);
             }
             return container;
         }
@@ -578,9 +587,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
         bucket.shrink(1);
         if (soupBase instanceof FluidSoupBase fluidSoupBase) {
             var sound = FluidVariantAttributes.getFillSound(FluidVariant.of(fluidSoupBase.getFluid()));
-            if (sound != null) {
-                level.playSound(null, this.worldPosition, sound, SoundSource.BLOCKS, 1, 1);
-            }
+            level.playSound(null, this.worldPosition, sound, SoundSource.BLOCKS, 1, 1);
         }
         return returnedSoupBase;
     }
@@ -936,6 +943,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
         return result;
     }
 
+    @SuppressWarnings("unused")
     public Ingredient getCarrier(Level level) {
         return this.carrier;
     }
@@ -994,6 +1002,10 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
         return lidItem;
     }
 
+    public ItemStack copyInstalledLid() {
+        return this.lidItem.isEmpty() ? ModItems.STOCKPOT_LID.getDefaultInstance() : this.lidItem.copy();
+    }
+
     public boolean putLidFromDispenser(ServerLevel level, ItemStack stack) {
         BlockState state = level.getBlockState(this.worldPosition);
         if (!stack.is(ModItems.STOCKPOT_LID) || state.getValue(StockpotBlock.HAS_LID) || !this.lidItem.isEmpty()) {
@@ -1023,6 +1035,11 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
 
     public void setLidItem(ItemStack lidItem) {
         this.lidItem = lidItem;
+    }
+
+    public void removeLid() {
+        this.lidItem = ItemStack.EMPTY;
+        this.hasLidCached = false;
     }
 
     public ItemStack getSoupBaseItem() {
