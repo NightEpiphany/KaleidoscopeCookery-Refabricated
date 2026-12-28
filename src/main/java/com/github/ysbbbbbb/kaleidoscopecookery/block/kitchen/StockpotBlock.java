@@ -271,29 +271,20 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
 
     private void updatePoweredState(BlockState state, ServerLevel level, BlockPos pos) {
         boolean powered = level.hasNeighborSignal(pos);
-        boolean blockPowered = state.getValue(POWERED);
-        if (powered == blockPowered || !state.getValue(HAS_LID)) {
+        if (powered == state.getValue(POWERED)) {
             return;
         }
+        // 无盖时也要记录
+        BlockState updated = state.setValue(POWERED, powered);
         if (powered && state.getValue(HAS_LID) && level.getBlockEntity(pos) instanceof StockpotBlockEntity stockpot) {
-            popLidByRedstone(level, stockpot);
+            ItemStack lid = stockpot.copyInstalledLid();
+            stockpot.removeLid();
+            level.setBlockAndUpdate(pos, updated.setValue(HAS_LID, false));
+            stockpot.refresh();
+            BlockDrop.popResource(level, pos, 0.5, lid);
         } else {
-            level.setBlock(pos, state.setValue(POWERED, powered), Block.UPDATE_CLIENTS);
+            level.setBlock(pos, updated, Block.UPDATE_CLIENTS);
         }
-    }
-
-    private void popLidByRedstone(ServerLevel level, StockpotBlockEntity stockpot) {
-        BlockState state = stockpot.getBlockState();
-        if (!state.getValue(StockpotBlock.HAS_LID)) {
-            return;
-        }
-        ItemStack lid = stockpot.copyInstalledLid();
-        stockpot.removeLid();
-        level.setBlockAndUpdate(stockpot.getBlockPos(), state
-                .setValue(StockpotBlock.POWERED, true)
-                .setValue(StockpotBlock.HAS_LID, false));
-        stockpot.refresh();
-        BlockDrop.popResource(level, stockpot.getBlockPos(), 0.5, lid);
     }
 
     @Override

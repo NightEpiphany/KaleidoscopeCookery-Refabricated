@@ -112,6 +112,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
     private int finishedBubbleColor = StockpotRecipeSerializer.DEFAULT_FINISHED_BUBBLE_COLOR;
     private boolean flexRecipe = false;
     private @Nullable Identifier automationRecipeId;
+    private boolean needsPowerSync = true;
 
     // 强制刷新到服务器主线程，用于区块序列化存储
     private volatile boolean hasLidCached = false;
@@ -199,6 +200,16 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
     }
 
     public void tick(Level level) {
+        // 旧存档可能保留了无盖时的错误状态。首次服务端 tick 只校准信号
+        if (this.needsPowerSync) {
+            this.needsPowerSync = false;
+            BlockState state = this.getBlockState();
+            boolean powered = level.hasNeighborSignal(this.worldPosition);
+            if (state.getValue(StockpotBlock.POWERED) != powered) {
+                level.setBlock(this.worldPosition, state.setValue(StockpotBlock.POWERED, powered),
+                        Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            }
+        }
         this.syncFinishedState(level);
         // 没放入汤底时，不进行任何 tick
         if (this.status == PUT_SOUP_BASE) {
