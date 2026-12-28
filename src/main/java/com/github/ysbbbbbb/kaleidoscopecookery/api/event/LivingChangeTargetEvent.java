@@ -43,6 +43,6 @@ public class LivingChangeTargetEvent extends CancellableKCEvent {
 
     public enum LivingTargetType {
         MOB_TARGET,
-        BEHAVIOR_TARGET;
+        BEHAVIOR_TARGET
     }
 }
