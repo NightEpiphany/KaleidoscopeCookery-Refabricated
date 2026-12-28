@@ -22,6 +22,7 @@
     "LlamaSpitMixin",
     "MobBucketItemMixin",
     "MobMixin",
+    "PistonStructureResolverMixin",
     "PowderSnowBlockMixin",
     "ShulkerBoxBlockEntityMixin",
     "ShulkerBulletMixin",
