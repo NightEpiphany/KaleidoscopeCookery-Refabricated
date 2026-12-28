@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "kaleidoscope_cookery:cold_cut_ham_slices"
+        "recipe": "kaleidoscope_cookery:shapeless_remainder/cold_cut_ham_slices"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "kaleidoscope_cookery:cold_cut_ham_slices"
+      "kaleidoscope_cookery:shapeless_remainder/cold_cut_ham_slices"
     ]
   }
 }
