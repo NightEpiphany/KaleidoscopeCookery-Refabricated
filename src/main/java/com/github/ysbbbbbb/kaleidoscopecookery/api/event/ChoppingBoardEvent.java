@@ -14,6 +14,7 @@ import java.util.Objects;
 /**
  * 砧板事件，仅在服务端触发。
  */
+@SuppressWarnings("unused")
 public abstract class ChoppingBoardEvent implements IKCEvent {
     private final ChoppingBoardBlockEntity blockEntity;
 
