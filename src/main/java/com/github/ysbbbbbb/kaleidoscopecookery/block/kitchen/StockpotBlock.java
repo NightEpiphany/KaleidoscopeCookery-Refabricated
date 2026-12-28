@@ -11,6 +11,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModSoundType;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModTrigger;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
+import com.github.ysbbbbbb.kaleidoscopecookery.util.BlockDrop;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -19,6 +20,8 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -174,6 +177,29 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
         }
 
         return super.updateShape(state, direction, neighborState, levelAccessor, pos, neighborPos);
+    }
+
+    @Override
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return;
+        }
+        boolean powered = serverLevel.hasNeighborSignal(pos);
+        if (powered == state.getValue(POWERED)) {
+            return;
+        }
+        // 无盖时也要记录信号，避免持续通电时重新盖上锅盖就弹出。
+        BlockState updated = state.setValue(POWERED, powered);
+        if (powered && state.getValue(HAS_LID) && serverLevel.getBlockEntity(pos) instanceof StockpotBlockEntity stockpot) {
+            ItemStack lid = stockpot.getLidItem().copy();
+            stockpot.setLidItem(ItemStack.EMPTY);
+            serverLevel.setBlockAndUpdate(pos, updated.setValue(HAS_LID, false));
+            stockpot.refresh();
+            serverLevel.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
+            BlockDrop.popResource(serverLevel, pos, 0.5, lid.isEmpty() ? ModItems.STOCKPOT_LID.getDefaultInstance() : lid);
+        } else {
+            serverLevel.setBlock(pos, updated, Block.UPDATE_CLIENTS);
+        }
     }
 
     @Override

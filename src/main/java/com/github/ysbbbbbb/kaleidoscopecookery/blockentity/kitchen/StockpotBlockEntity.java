@@ -98,6 +98,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
     private int currentTick = -1;
     private int takeoutCount = 0;
     private boolean useSyrup = false;
+    private boolean needsPowerSync = true;
     /**
      * 盖子，因为盖子可以当做盾牌，所以会记录很多额外内容，需要专门保存
      */
@@ -133,6 +134,16 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
     }
 
     public void tick(Level level) {
+        // 旧存档的通电状态可能已过期，首次服务端 tick 只校准信号，不弹盖。
+        if (this.needsPowerSync) {
+            this.needsPowerSync = false;
+            BlockState state = this.getBlockState();
+            boolean powered = level.hasNeighborSignal(this.worldPosition);
+            if (state.getValue(StockpotBlock.POWERED) != powered) {
+                level.setBlock(this.worldPosition, state.setValue(StockpotBlock.POWERED, powered),
+                        Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            }
+        }
         // 补齐旧存档和直接修改方块实体数据时的方块渲染状态。
         this.syncFinishedState(level);
         // 没放入汤底时，不进行任何 tick
