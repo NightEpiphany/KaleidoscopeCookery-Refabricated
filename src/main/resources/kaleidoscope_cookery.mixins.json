@@ -24,6 +24,7 @@
     "LootTableRegistryLoadMixin",
     "MobBucketItemMixin",
     "MobMixin",
+    "PistonStructureResolverMixin",
     "PowderSnowBlockMixin",
     "ShulkerBoxBlockEntityMixin",
     "ShulkerBulletMixin",
