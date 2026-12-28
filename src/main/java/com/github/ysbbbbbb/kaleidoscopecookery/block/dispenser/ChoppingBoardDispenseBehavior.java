@@ -30,7 +30,7 @@ public class ChoppingBoardDispenseBehavior implements DispenseBehavior {
             boolean success = this.knife
                     ? board.onCutItem(source.level(), null, stack)
                     : board.onPutItem(source.level(), null, stack);
-            if (this.knife && board.hasItemOnBoard())
+            if (success && this.knife && board.hasItemOnBoard())
                 if (stack.getDamageValue() >= stack.getMaxDamage())
                     stack.shrink(1);
                 else

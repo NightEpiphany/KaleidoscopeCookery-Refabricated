@@ -126,23 +126,28 @@ public class ChoppingBoardBlockEntity extends BaseBlockEntity implements IChoppi
                     1, 2 + level.getRandom().nextFloat() * 0.2f));
             return true;
         } else if (cutterItem.is(TagMod.KITCHEN_KNIFE)) {
-            // 否则，检测是否是刀具，进行切菜逻辑
+            // 客户端只预测交互，进度和效果由服务端在确认未取消后更新。
+            if (!(level instanceof ServerLevel)) {
+                return true;
+            }
+            ChoppingBoardEvent.Pre pre = new ChoppingBoardEvent.Pre(this, user, cutterItem);
+            pre.post();
+            if (pre.isCanceled()) {
+                return false;
+            }
+
             int enchantmentLevel = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
                     .get(ModEnchantments.QUICK_KNIFE)
                     .map(enchantment -> EnchantmentHelper.getItemEnchantmentLevel(enchantment, cutterItem)).orElse(0);
             this.currentCutCount = (int) Math.min(this.maxCutCount,
                     (long) this.currentCutCount + (1L << Math.clamp(enchantmentLevel, 0, 2)));
             this.playParticlesSound();
-            if (level instanceof ServerLevel) {
-                ChoppingBoardEvent.Modify event = new ChoppingBoardEvent.Modify(this, cutterItem, this.results, this.modelId);
-                event.post();
-                this.results = event.getResults();
-                this.modelId = event.getModelId();
-            }
+            ChoppingBoardEvent.Modify event = new ChoppingBoardEvent.Modify(this, cutterItem, this.results, this.modelId);
+            event.post();
+            this.results = event.getResults();
+            this.modelId = event.getModelId();
             this.refresh();
-            if (level instanceof ServerLevel) {
-                new ChoppingBoardEvent.Post(this, user, cutterItem, this.results).post();
-            }
+            new ChoppingBoardEvent.Post(this, user, cutterItem, this.results).post();
             return true;
         } else {
             return false;
