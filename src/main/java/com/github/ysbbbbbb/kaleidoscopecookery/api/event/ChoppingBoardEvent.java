@@ -51,6 +51,33 @@ public abstract class ChoppingBoardEvent implements IKCEvent {
     }
 
     /**
+     * 有效刀切推进进度前触发。调用 setCanceled(true) 可阻止本刀及后续 Modify、Post。
+     */
+    public static final class Pre extends Cut {
+        private final @Nullable LivingEntity user;
+        private boolean canceled;
+
+        public Pre(ChoppingBoardBlockEntity blockEntity, @Nullable LivingEntity user, ItemStack cutterItem) {
+            super(blockEntity, cutterItem);
+            this.user = user;
+        }
+
+        /** 发射器等自动化切割时为 null。 */
+        @Nullable
+        public LivingEntity getUser() {
+            return this.user;
+        }
+
+        public boolean isCanceled() {
+            return this.canceled;
+        }
+
+        public void setCanceled(boolean canceled) {
+            this.canceled = canceled;
+        }
+    }
+
+    /**
      * 每次成功刀切更新进度后、同步砧板前触发，可替换产物列表和模型。
      * 获取产物时返回不可变列表和物品副本，修改后需调用 setResults 写回。
      */
