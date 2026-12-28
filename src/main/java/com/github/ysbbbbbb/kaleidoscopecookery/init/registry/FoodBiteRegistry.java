@@ -39,7 +39,6 @@ public final class FoodBiteRegistry {
     public static Identifier SUSPICIOUS_STIR_FRY;
     public static Identifier SLIME_BALL_MEAL;
     public static Identifier FONDANT_PIE;
-    public static Identifier SU_SHAN;
     public static Identifier DONGPO_PORK;
     public static Identifier FONDANT_SPIDER_EYE;
     public static Identifier CHORUS_FRIED_EGG;
@@ -69,6 +68,7 @@ public final class FoodBiteRegistry {
     public static Identifier FRIED_SPRING_ROLL;
     public static Identifier SPICY_BLOOD_STEW;
     public static Identifier FRUIT_PLATTER;
+    public static Identifier SU_SHAN;
     public static Identifier PAN_SEARED_MONSTER_MEAT;
 
     public static Identifier BRAISED_PORK_RIBS;
@@ -97,10 +97,6 @@ public final class FoodBiteRegistry {
 
         FONDANT_PIE = INSTANCE.registerFoodData("fondant_pie", FoodData
                 .create(4, FONDANT_PIE_BLOCK, FONDANT_PIE_ITEM, ModConsumables.FONDANT_PIE_BLOCK, ModConsumables.FONDANT_PIE_ITEM));
-
-        SU_SHAN = INSTANCE.registerFoodData("su_shan", FoodData
-                .create(3, SU_SHAN_BLOCK, SU_SHAN_ITEM, ModConsumables.SU_SHAN_BLOCK, ModConsumables.SU_SHAN_ITEM)
-                .setSoundType(BlockSoundSets.DECORATED_POT));
 
         DONGPO_PORK = INSTANCE.registerFoodData("dongpo_pork", FoodData
                 .create(3, DONGPO_PORK_BLOCK, DONGPO_PORK_ITEM, ModConsumables.DONGPO_PORK_BLOCK, ModConsumables.DONGPO_PORK_ITEM)
@@ -195,6 +191,10 @@ public final class FoodBiteRegistry {
 
         FRUIT_PLATTER = INSTANCE.registerFoodData("fruit_platter", FoodData
                 .create(4, FRUIT_PLATTER_BLOCK, FRUIT_PLATTER_ITEM, ModConsumables.FRUIT_PLATTER_BLOCK, ModConsumables.FRUIT_PLATTER_ITEM)
+                .setSoundType(BlockSoundSets.DECORATED_POT));
+
+        SU_SHAN = INSTANCE.registerFoodData("su_shan", FoodData
+                .create(3, SU_SHAN_BLOCK, SU_SHAN_ITEM, ModConsumables.SU_SHAN_BLOCK, ModConsumables.SU_SHAN_ITEM)
                 .setSoundType(BlockSoundSets.DECORATED_POT));
 
         // ========================== 1x2 食物 ==========================

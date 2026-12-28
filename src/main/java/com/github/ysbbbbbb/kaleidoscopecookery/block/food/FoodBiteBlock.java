@@ -137,7 +137,9 @@ public class FoodBiteBlock extends FoodBlock {
             if (!level.isClientSide() && effect instanceof ApplyStatusEffectsConsumeEffect(
                     List<MobEffectInstance> effects, float probability
             ) && level.getRandom().nextFloat() < probability) {
-                player.addEffect(new MobEffectInstance(effects.getFirst()));
+                for (MobEffectInstance instance : effects) {
+                    player.addEffect(new MobEffectInstance(instance));
+                }
             }
         }
         level.playSound(null, pos, SoundEvents.GENERIC_EAT.value(), SoundSource.PLAYERS,
