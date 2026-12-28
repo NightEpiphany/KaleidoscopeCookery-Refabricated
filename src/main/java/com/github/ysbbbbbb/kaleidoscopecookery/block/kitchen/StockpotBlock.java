@@ -13,6 +13,8 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -285,6 +287,7 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
             stockpot.removeLid();
             level.setBlockAndUpdate(pos, updated.setValue(HAS_LID, false));
             stockpot.refresh();
+            level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
             BlockDrop.popResource(level, pos, 0.5, lid);
         } else {
             level.setBlock(pos, updated, Block.UPDATE_CLIENTS);
