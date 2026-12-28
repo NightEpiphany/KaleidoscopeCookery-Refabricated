@@ -1,126 +1,304 @@
 {
-  "multipart": [
-    {
-      "apply": {
-        "model": "kaleidoscope_cookery:block/food/su_shan/plate"
-      }
+  "variants": {
+    "bites=0,facing=east,quality=0": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0",
+      "y": 90
     },
-    {
-      "when": {
-        "bites": "0|1|2",
-        "facing": "south"
-      },
-      "apply": {
-        "model": "kaleidoscope_cookery:block/food/su_shan/summit"
-      }
+    "bites=0,facing=east,quality=1": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0",
+      "y": 90
     },
-    {
-      "when": {
-        "bites": "0|1|2",
-        "facing": "west"
-      },
-      "apply": {
-        "model": "kaleidoscope_cookery:block/food/su_shan/summit",
-        "y": 90
-      }
+    "bites=0,facing=east,quality=2": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0",
+      "y": 90
     },
-    {
-      "when": {
-        "bites": "0|1|2",
-        "facing": "north"
-      },
-      "apply": {
-        "model": "kaleidoscope_cookery:block/food/su_shan/summit",
-        "y": 180
-      }
+    "bites=0,facing=east,quality=3": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0",
+      "y": 90
     },
-    {
-      "when": {
-        "bites": "0|1|2",
-        "facing": "east"
-      },
-      "apply": {
-        "model": "kaleidoscope_cookery:block/food/su_shan/summit",
-        "y": 270
-      }
+    "bites=0,facing=east,quality=4": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0",
+      "y": 90
     },
-    {
-      "when": {
-        "bites": "0|1",
-        "facing": "south"
-      },
-      "apply": {
-        "model": "kaleidoscope_cookery:block/food/su_shan/foothills"
-      }
+    "bites=0,facing=north,quality=0": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0"
     },
-    {
-      "when": {
-        "bites": "0|1",
-        "facing": "west"
-      },
-      "apply": {
-        "model": "kaleidoscope_cookery:block/food/su_shan/foothills",
-        "y": 90
-      }
+    "bites=0,facing=north,quality=1": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0"
     },
-    {
-      "when": {
-        "bites": "0|1",
-        "facing": "north"
-      },
-      "apply": {
-        "model": "kaleidoscope_cookery:block/food/su_shan/foothills",
-        "y": 180
-      }
+    "bites=0,facing=north,quality=2": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0"
     },
-    {
-      "when": {
-        "bites": "0|1",
-        "facing": "east"
-      },
-      "apply": {
-        "model": "kaleidoscope_cookery:block/food/su_shan/foothills",
-        "y": 270
-      }
+    "bites=0,facing=north,quality=3": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0"
     },
-    {
-      "when": {
-        "bites": "0",
-        "facing": "south"
-      },
-      "apply": {
-        "model": "kaleidoscope_cookery:block/food/su_shan/foreground"
-      }
+    "bites=0,facing=north,quality=4": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0"
     },
-    {
-      "when": {
-        "bites": "0",
-        "facing": "west"
-      },
-      "apply": {
-        "model": "kaleidoscope_cookery:block/food/su_shan/foreground",
-        "y": 90
-      }
+    "bites=0,facing=south,quality=0": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0",
+      "y": 180
     },
-    {
-      "when": {
-        "bites": "0",
-        "facing": "north"
-      },
-      "apply": {
-        "model": "kaleidoscope_cookery:block/food/su_shan/foreground",
-        "y": 180
-      }
+    "bites=0,facing=south,quality=1": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0",
+      "y": 180
     },
-    {
-      "when": {
-        "bites": "0",
-        "facing": "east"
-      },
-      "apply": {
-        "model": "kaleidoscope_cookery:block/food/su_shan/foreground",
-        "y": 270
-      }
+    "bites=0,facing=south,quality=2": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0",
+      "y": 180
+    },
+    "bites=0,facing=south,quality=3": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0",
+      "y": 180
+    },
+    "bites=0,facing=south,quality=4": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0",
+      "y": 180
+    },
+    "bites=0,facing=west,quality=0": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0",
+      "y": 270
+    },
+    "bites=0,facing=west,quality=1": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0",
+      "y": 270
+    },
+    "bites=0,facing=west,quality=2": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0",
+      "y": 270
+    },
+    "bites=0,facing=west,quality=3": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0",
+      "y": 270
+    },
+    "bites=0,facing=west,quality=4": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_0",
+      "y": 270
+    },
+    "bites=1,facing=east,quality=0": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1",
+      "y": 90
+    },
+    "bites=1,facing=east,quality=1": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1",
+      "y": 90
+    },
+    "bites=1,facing=east,quality=2": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1",
+      "y": 90
+    },
+    "bites=1,facing=east,quality=3": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1",
+      "y": 90
+    },
+    "bites=1,facing=east,quality=4": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1",
+      "y": 90
+    },
+    "bites=1,facing=north,quality=0": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1"
+    },
+    "bites=1,facing=north,quality=1": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1"
+    },
+    "bites=1,facing=north,quality=2": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1"
+    },
+    "bites=1,facing=north,quality=3": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1"
+    },
+    "bites=1,facing=north,quality=4": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1"
+    },
+    "bites=1,facing=south,quality=0": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1",
+      "y": 180
+    },
+    "bites=1,facing=south,quality=1": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1",
+      "y": 180
+    },
+    "bites=1,facing=south,quality=2": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1",
+      "y": 180
+    },
+    "bites=1,facing=south,quality=3": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1",
+      "y": 180
+    },
+    "bites=1,facing=south,quality=4": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1",
+      "y": 180
+    },
+    "bites=1,facing=west,quality=0": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1",
+      "y": 270
+    },
+    "bites=1,facing=west,quality=1": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1",
+      "y": 270
+    },
+    "bites=1,facing=west,quality=2": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1",
+      "y": 270
+    },
+    "bites=1,facing=west,quality=3": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1",
+      "y": 270
+    },
+    "bites=1,facing=west,quality=4": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_1",
+      "y": 270
+    },
+    "bites=2,facing=east,quality=0": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2",
+      "y": 90
+    },
+    "bites=2,facing=east,quality=1": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2",
+      "y": 90
+    },
+    "bites=2,facing=east,quality=2": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2",
+      "y": 90
+    },
+    "bites=2,facing=east,quality=3": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2",
+      "y": 90
+    },
+    "bites=2,facing=east,quality=4": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2",
+      "y": 90
+    },
+    "bites=2,facing=north,quality=0": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2"
+    },
+    "bites=2,facing=north,quality=1": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2"
+    },
+    "bites=2,facing=north,quality=2": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2"
+    },
+    "bites=2,facing=north,quality=3": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2"
+    },
+    "bites=2,facing=north,quality=4": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2"
+    },
+    "bites=2,facing=south,quality=0": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2",
+      "y": 180
+    },
+    "bites=2,facing=south,quality=1": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2",
+      "y": 180
+    },
+    "bites=2,facing=south,quality=2": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2",
+      "y": 180
+    },
+    "bites=2,facing=south,quality=3": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2",
+      "y": 180
+    },
+    "bites=2,facing=south,quality=4": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2",
+      "y": 180
+    },
+    "bites=2,facing=west,quality=0": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2",
+      "y": 270
+    },
+    "bites=2,facing=west,quality=1": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2",
+      "y": 270
+    },
+    "bites=2,facing=west,quality=2": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2",
+      "y": 270
+    },
+    "bites=2,facing=west,quality=3": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2",
+      "y": 270
+    },
+    "bites=2,facing=west,quality=4": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_2",
+      "y": 270
+    },
+    "bites=3,facing=east,quality=0": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3",
+      "y": 90
+    },
+    "bites=3,facing=east,quality=1": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3",
+      "y": 90
+    },
+    "bites=3,facing=east,quality=2": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3",
+      "y": 90
+    },
+    "bites=3,facing=east,quality=3": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3",
+      "y": 90
+    },
+    "bites=3,facing=east,quality=4": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3",
+      "y": 90
+    },
+    "bites=3,facing=north,quality=0": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3"
+    },
+    "bites=3,facing=north,quality=1": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3"
+    },
+    "bites=3,facing=north,quality=2": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3"
+    },
+    "bites=3,facing=north,quality=3": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3"
+    },
+    "bites=3,facing=north,quality=4": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3"
+    },
+    "bites=3,facing=south,quality=0": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3",
+      "y": 180
+    },
+    "bites=3,facing=south,quality=1": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3",
+      "y": 180
+    },
+    "bites=3,facing=south,quality=2": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3",
+      "y": 180
+    },
+    "bites=3,facing=south,quality=3": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3",
+      "y": 180
+    },
+    "bites=3,facing=south,quality=4": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3",
+      "y": 180
+    },
+    "bites=3,facing=west,quality=0": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3",
+      "y": 270
+    },
+    "bites=3,facing=west,quality=1": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3",
+      "y": 270
+    },
+    "bites=3,facing=west,quality=2": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3",
+      "y": 270
+    },
+    "bites=3,facing=west,quality=3": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3",
+      "y": 270
+    },
+    "bites=3,facing=west,quality=4": {
+      "model": "kaleidoscope_cookery:block/food/su_shan/su_shan_3",
+      "y": 270
     }
-  ]
+  }
 }

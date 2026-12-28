@@ -94,68 +94,67 @@ public class ShapelessRecipeProvider extends ModRecipeProvider {
                 .unlockedBy("has_snowball", has(Items.SNOWBALL))
                 .save(consumer);
 
-//        this.shapeless(RecipeCategory.FOOD, PlateRegistry.getItem(PlateRegistry.BERRY_PLATTER), 1)
-//                .requires(Items.SWEET_BERRIES, 4)
-//                .requires(Items.GLOW_BERRIES, 4)
-//                .requires(Items.BOWL)
-//                .unlockedBy("has_berry_platter", has(Items.SWEET_BERRIES))
-//                .save(consumer, modLoc("berry_platter"));
-//
-//        this.shapeless(RecipeCategory.FOOD, FoodBiteRegistry.getItem(FoodBiteRegistry.GOLDEN_SALAD), 1)
-//                .requires(Items.GOLDEN_APPLE, 2)
-//                .requires(Items.GOLDEN_CARROT, 2)
-//                .requires(Items.GLISTERING_MELON_SLICE, 2)
-//                .requires(Items.BOWL)
-//                .unlockedBy("has_golden_apple", has(Items.GOLDEN_APPLE))
-//                .save(consumer, modLoc("golden_salad"));
-//
-//        this.shapeless(RecipeCategory.FOOD, FoodBiteRegistry.getItem(FoodBiteRegistry.NETHER_STYLE_SASHIMI), 1)
-//                .requires(Items.CRIMSON_FUNGUS)
-//                .requires(Items.WARPED_FUNGUS)
-//                .requires(ModItems.SASHIMI, 4)
-//                .requires(Items.BOWL)
-//                .unlockedBy("has_sashimi", has(ModItems.SASHIMI))
-//                .save(consumer, modLoc("nether_style_sashimi"));
-//
-//        this.shapeless(RecipeCategory.FOOD, FoodBiteRegistry.getItem(FoodBiteRegistry.DESERT_STYLE_SASHIMI), 1)
-//                .requires(Items.CACTUS, 2)
-//                .requires(ModItems.SASHIMI, 4)
-//                .requires(Items.BOWL)
-//                .unlockedBy("has_sashimi", has(ModItems.SASHIMI))
-//                .save(consumer, modLoc("desert_style_sashimi"));
-//
-//        this.shapeless(RecipeCategory.FOOD, FoodBiteRegistry.getItem(FoodBiteRegistry.COLD_STYLE_SASHIMI), 1)
-//                .requires(Items.SNOWBALL, 3)
-//                .requires(ModItems.SASHIMI, 4)
-//                .requires(Items.BOWL)
-//                .unlockedBy("has_sashimi", has(ModItems.SASHIMI))
-//                .save(consumer, modLoc("cold_style_sashimi"));
-//
-//        this.shapeless(RecipeCategory.FOOD, FoodBiteRegistry.getItem(FoodBiteRegistry.END_STYLE_SASHIMI), 1)
-//                .requires(Items.CHORUS_FRUIT, 3)
-//                .requires(ModItems.SASHIMI, 4)
-//                .requires(Items.BOWL)
-//                .unlockedBy("has_sashimi", has(ModItems.SASHIMI))
-//                .save(consumer, modLoc("end_style_sashimi"));
-//
-//        this.shapeless(RecipeCategory.FOOD, FoodBiteRegistry.getItem(FoodBiteRegistry.TUNDRA_STYLE_SASHIMI), 1)
-//                .requires(Ingredient.of(), 2)
-//                .requires(ModItems.SASHIMI, 4)
-//                .requires(Items.BOWL)
-//                .unlockedBy("has_sashimi", has(ModItems.SASHIMI))
-//                .save(consumer, modLoc("tundra_style_sashimi"));
-//
-//        this.shapeless(RecipeCategory.FOOD, FoodBiteRegistry.getItem(FoodBiteRegistry.COLD_ROASTED_MEAT), 1)
-//                .requires(Items.COOKED_BEEF, 3)
-//                .requires(Items.BOWL)
-//                .unlockedBy("has_cooked_beef", has(Items.COOKED_BEEF))
-//                .save(consumer, modLoc("cold_roasted_meat"));
-//
-//        this.shapeless(RecipeCategory.FOOD, ModItems.COLD_CUT_HAM_SLICES, 1)
-//                .requires(ModItems.COOKED_PORK_BELLY, 8)
-//                .requires(Items.BOWL)
-//                .unlockedBy("has_cooked_pork_belly", has(ModItems.COOKED_PORK_BELLY))
-//                .save(consumer, modLoc("cold_cut_ham_slices"));
+        this.shapeless(RecipeCategory.FOOD, PlateRegistry.getItem(PlateRegistry.BERRY_PLATTER), 1)
+                .requires(Items.SWEET_BERRIES, 4)
+                .requires(Items.GLOW_BERRIES, 4)
+                .requires(Items.BOWL)
+                .unlockedBy("has_berry_platter", has(Items.SWEET_BERRIES))
+                .save(consumer);
+
+        this.shapeless(RecipeCategory.FOOD, FoodBiteRegistry.getItem(FoodBiteRegistry.GOLDEN_SALAD), 1)
+                .requires(Items.GOLDEN_APPLE, 2)
+                .requires(Items.GOLDEN_CARROT, 2)
+                .requires(Items.GLISTERING_MELON_SLICE, 2)
+                .requires(Items.BOWL)
+                .unlockedBy("has_golden_apple", has(Items.GOLDEN_APPLE))
+                .save(consumer);
+
+        this.shapeless(RecipeCategory.FOOD, FoodBiteRegistry.getItem(FoodBiteRegistry.NETHER_STYLE_SASHIMI), 1)
+                .requires(Items.CRIMSON_FUNGUS)
+                .requires(Items.WARPED_FUNGUS)
+                .requires(ModItems.SASHIMI, 4)
+                .requires(Items.BOWL)
+                .unlockedBy("has_sashimi", has(ModItems.SASHIMI))
+                .save(consumer);
+
+        this.shapeless(RecipeCategory.FOOD, FoodBiteRegistry.getItem(FoodBiteRegistry.DESERT_STYLE_SASHIMI), 1)
+                .requires(Items.CACTUS, 2)
+                .requires(ModItems.SASHIMI, 4)
+                .requires(Items.BOWL)
+                .unlockedBy("has_sashimi", has(ModItems.SASHIMI))
+                .save(consumer);
+
+        this.shapeless(RecipeCategory.FOOD, FoodBiteRegistry.getItem(FoodBiteRegistry.COLD_STYLE_SASHIMI), 1)
+                .requires(Items.SNOWBALL, 3)
+                .requires(ModItems.SASHIMI, 4)
+                .requires(Items.BOWL)
+                .unlockedBy("has_sashimi", has(ModItems.SASHIMI))
+                .save(consumer);
+
+        this.shapeless(RecipeCategory.FOOD, FoodBiteRegistry.getItem(FoodBiteRegistry.END_STYLE_SASHIMI), 1)
+                .requires(Items.CHORUS_FRUIT, 3)
+                .requires(ModItems.SASHIMI, 4)
+                .requires(Items.BOWL)
+                .unlockedBy("has_sashimi", has(ModItems.SASHIMI))
+                .save(consumer);
+
+        this.shapeless(RecipeCategory.FOOD, FoodBiteRegistry.getItem(FoodBiteRegistry.TUNDRA_STYLE_SASHIMI), 1)
+                .requires(ModItems.SASHIMI, 4)
+                .requires(Items.BOWL)
+                .unlockedBy("has_sashimi", has(ModItems.SASHIMI))
+                .save(consumer);
+
+        this.shapeless(RecipeCategory.FOOD, FoodBiteRegistry.getItem(FoodBiteRegistry.COLD_ROASTED_MEAT), 1)
+                .requires(Items.COOKED_BEEF, 3)
+                .requires(Items.BOWL)
+                .unlockedBy("has_cooked_beef", has(Items.COOKED_BEEF))
+                .save(consumer);
+
+        this.shapeless(RecipeCategory.FOOD, ModItems.COLD_CUT_HAM_SLICES, 1)
+                .requires(ModItems.COOKED_PORK_BELLY, 8)
+                .requires(Items.BOWL)
+                .unlockedBy("has_cooked_pork_belly", has(ModItems.COOKED_PORK_BELLY))
+                .save(consumer);
 
         addRiceBowlRecipe(consumer,
                 ModItems.SCRAMBLE_EGG_WITH_TOMATOES,

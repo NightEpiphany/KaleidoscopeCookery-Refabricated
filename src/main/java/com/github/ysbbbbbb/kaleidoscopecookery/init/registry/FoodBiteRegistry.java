@@ -100,8 +100,7 @@ public final class FoodBiteRegistry {
 
         SU_SHAN = INSTANCE.registerFoodData("su_shan", FoodData
                 .create(3, SU_SHAN_BLOCK, SU_SHAN_ITEM, ModConsumables.SU_SHAN_BLOCK, ModConsumables.SU_SHAN_ITEM)
-                .setSoundType(BlockSoundSets.DECORATED_POT)
-                .setAABB(Shapes.or(Block.box(1, 0, 1, 15, 2, 15), Block.box(3, 2, 3, 13, 11, 13))));
+                .setSoundType(BlockSoundSets.DECORATED_POT));
 
         DONGPO_PORK = INSTANCE.registerFoodData("dongpo_pork", FoodData
                 .create(3, DONGPO_PORK_BLOCK, DONGPO_PORK_ITEM, ModConsumables.DONGPO_PORK_BLOCK, ModConsumables.DONGPO_PORK_ITEM)

@@ -6,7 +6,8 @@
     "minecraft:snowball",
     "minecraft:sweet_berries",
     "minecraft:pink_petals",
-    "minecraft:bowl"
+    "minecraft:bowl",
+    "minecraft:ice_ball"
   ],
   "result": {
     "id": "kaleidoscope_cookery:su_shan"

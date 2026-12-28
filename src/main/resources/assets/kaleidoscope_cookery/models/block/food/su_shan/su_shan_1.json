@@ -1,0 +1,173 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"render_type": "minecraft:cutout",
+	"texture_size": [32, 32],
+	"textures": {
+		"0": "kaleidoscope_cookery:block/su_shan",
+		"particle": "kaleidoscope_cookery:block/porcelain_plate"
+	},
+	"elements": [
+		{
+			"name": "Blue rim",
+			"from": [1, 0, 1],
+			"to": [15, 2, 15],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1, 8]},
+			"faces": {
+				"north": {"uv": [1, 14, 15, 16], "texture": "#particle"},
+				"east": {"uv": [1, 14, 15, 16], "texture": "#particle"},
+				"south": {"uv": [1, 14, 15, 16], "texture": "#particle"},
+				"west": {"uv": [1, 14, 15, 16], "texture": "#particle"},
+				"up": {"uv": [15, 15, 1, 1], "texture": "#particle"},
+				"down": {"uv": [15, 15, 1, 1], "texture": "#particle"}
+			}
+		},
+		{
+			"name": "Snow bank",
+			"from": [7, 2, 7],
+			"to": [13, 5, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [10, 3.5, 10]},
+			"faces": {
+				"north": {"uv": [0, 3.5, 3, 5], "texture": "#0"},
+				"east": {"uv": [0, 5.5, 3, 7], "texture": "#0"},
+				"south": {"uv": [3, 3.5, 0, 5], "texture": "#0"},
+				"west": {"uv": [3, 5.5, 0, 7], "texture": "#0"},
+				"up": {"uv": [3, 3, 0, 0], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Cream ridge",
+			"from": [7.55, 5, 7.55],
+			"to": [12.45, 7, 12.45],
+			"rotation": {"angle": -14, "axis": "y", "origin": [10, 6, 10]},
+			"faces": {
+				"north": {"uv": [6, 3, 8.5, 4], "texture": "#0"},
+				"east": {"uv": [6, 4.5, 8.5, 5.5], "texture": "#0"},
+				"south": {"uv": [8.5, 3, 6, 4], "texture": "#0"},
+				"west": {"uv": [8.5, 4.5, 6, 5.5], "texture": "#0"},
+				"up": {"uv": [8.5, 2.5, 6, 0], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Honey summit",
+			"from": [8.25, 7, 8.5],
+			"to": [11.25, 9, 11.5],
+			"rotation": {"angle": 17, "axis": "y", "origin": [9.75, 8, 10]},
+			"faces": {
+				"north": {"uv": [9, 2, 10.5, 3], "texture": "#0"},
+				"east": {"uv": [9, 3.5, 10.5, 4.5], "texture": "#0"},
+				"south": {"uv": [10.5, 2, 9, 3], "texture": "#0"},
+				"west": {"uv": [10.5, 3.5, 9, 4.5], "texture": "#0"},
+				"up": {"uv": [10.5, 1.5, 9, 0], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Folded tip",
+			"from": [8.38, 8.4, 9],
+			"to": [10.38, 10.45, 11],
+			"rotation": {"angle": 0, "axis": "z", "origin": [9.38, 9.425, 10]},
+			"faces": {
+				"north": {"uv": [11, 1.5, 12, 2.5], "texture": "#0"},
+				"east": {"uv": [11, 3, 12, 4], "texture": "#0"},
+				"south": {"uv": [12, 1.5, 11, 2.5], "texture": "#0"},
+				"west": {"uv": [12, 3, 11, 4], "texture": "#0"},
+				"up": {"uv": [12, 1, 11, 0], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Plum blossom",
+			"from": [6, 7.125, 5.655],
+			"to": [10, 7.125, 8.655],
+			"rotation": {"angle": -45, "axis": "x", "origin": [8, 7.125, 7.155]},
+			"faces": {
+				"up": {"uv": [12, 8.5, 10, 7], "texture": "#0"},
+				"down": {"uv": [12, 7, 10, 8.5], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Eastern slope",
+			"from": [3, 2, 7],
+			"to": [7, 4.5, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5, 3.25, 10]},
+			"faces": {
+				"north": {"uv": [3.5, 3.5, 5.5, 5], "texture": "#0"},
+				"south": {"uv": [5.5, 3.5, 3.5, 5], "texture": "#0"},
+				"west": {"uv": [6.5, 5.5, 3.5, 7], "texture": "#0"},
+				"up": {"uv": [5.5, 3, 3.5, 0], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Second peak",
+			"from": [4, 4.5, 8],
+			"to": [7, 6.5, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5.5, 5.5, 10]},
+			"faces": {
+				"north": {"uv": [12.5, 2.5, 14, 3.5], "texture": "#0"},
+				"east": {"uv": [12.5, 4, 14.5, 5], "texture": "#0"},
+				"south": {"uv": [14, 2.5, 12.5, 3.5], "texture": "#0"},
+				"west": {"uv": [14.5, 4, 12.5, 5], "texture": "#0"},
+				"up": {"uv": [14, 2, 12.5, 0], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Snow curl",
+			"from": [4.35, 6, 8.6],
+			"to": [6.35, 7.65, 10.6],
+			"rotation": {"angle": 0, "axis": "z", "origin": [5.35, 6.825, 9.6]},
+			"faces": {
+				"north": {"uv": [11, 0, 12, 1], "texture": "#0"},
+				"east": {"uv": [11, 1.5, 12, 2.5], "texture": "#0"},
+				"south": {"uv": [12, 0, 11, 1], "texture": "#0"},
+				"west": {"uv": [12, 1.5, 11, 2.5], "texture": "#0"},
+				"up": {"uv": [12, 4, 11, 3], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Red berry",
+			"from": [3, 4.4, 11.5],
+			"to": [4.5, 5.9, 13],
+			"rotation": {"angle": 12, "axis": "y", "origin": [3.75, 5.15, 12.25]},
+			"faces": {
+				"north": {"uv": [9.5, 5, 10.5, 6], "texture": "#0"},
+				"east": {"uv": [11, 5, 12, 6], "texture": "#0"},
+				"south": {"uv": [10.5, 5, 9.5, 6], "texture": "#0"},
+				"west": {"uv": [12, 5, 11, 6], "texture": "#0"},
+				"up": {"uv": [13.5, 6.5, 12.5, 5.5], "texture": "#0"},
+				"down": {"uv": [12, 5, 11, 6], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Berry sprig",
+			"from": [2, 6.22, 12],
+			"to": [5, 6.22, 14],
+			"rotation": {"angle": -15, "axis": "z", "origin": [3.5, 6.22, 13]},
+			"faces": {
+				"up": {"uv": [14.5, 11.5, 13, 10.5], "texture": "#0"},
+				"down": {"uv": [14.5, 10.5, 13, 11.5], "texture": "#0"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "Porcelain",
+			"origin": [8, 0, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0]
+		},
+		{
+			"name": "Main summit",
+			"origin": [8, 0, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [1, 2, 3, 4, 5]
+		},
+		{
+			"name": "Foothills",
+			"origin": [8, 0, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [6, 7, 8, 9, 10]
+		}
+	]
+}
