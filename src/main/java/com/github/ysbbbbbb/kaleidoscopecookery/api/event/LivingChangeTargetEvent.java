@@ -3,19 +3,23 @@ package com.github.ysbbbbbb.kaleidoscopecookery.api.event;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.event.CancellableKCEvent;
 import net.minecraft.world.entity.LivingEntity;
 
+@SuppressWarnings("unused")
 public class LivingChangeTargetEvent extends CancellableKCEvent {
     private final LivingEntity entity;
-    private final ILivingTargetType targetType;
+    private final LivingTargetType targetType;
     private final LivingEntity originalTarget;
     private LivingEntity newTarget;
 
 
-    public LivingChangeTargetEvent(LivingEntity entity, LivingEntity originalTarget, ILivingTargetType targetType)
-    {
+    public LivingChangeTargetEvent(LivingEntity entity, LivingEntity originalTarget, LivingTargetType targetType) {
         this.entity = entity;
         this.originalTarget = originalTarget;
         this.newTarget = originalTarget;
         this.targetType = targetType;
+    }
+
+    public LivingEntity getEntity() {
+        return entity;
     }
 
     public LivingEntity getNewTarget()
@@ -28,7 +32,7 @@ public class LivingChangeTargetEvent extends CancellableKCEvent {
         this.newTarget = newTarget;
     }
 
-    public ILivingTargetType getTargetType()
+    public LivingTargetType getTargetType()
     {
         return targetType;
     }
@@ -38,13 +42,8 @@ public class LivingChangeTargetEvent extends CancellableKCEvent {
         return originalTarget;
     }
 
-    public static interface ILivingTargetType { }
-
-    public static enum LivingTargetType implements ILivingTargetType
-    {
-
+    public enum LivingTargetType {
         MOB_TARGET,
-
-        BEHAVIOR_TARGET;
+        BEHAVIOR_TARGET
     }
 }
