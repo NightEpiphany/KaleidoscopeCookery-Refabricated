@@ -48,7 +48,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -524,9 +523,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
             this.refresh();
             if (soupBase instanceof FluidSoupBase fluidSoupBase) {
                 var sound = FluidVariantAttributes.getEmptySound(FluidVariant.of(fluidSoupBase.getFluid()));
-                if (sound != null) {
-                    level.playSound(null, this.worldPosition, sound, SoundSource.BLOCKS, 1, 1);
-                }
+                level.playSound(null, this.worldPosition, sound, SoundSource.BLOCKS, 1, 1);
             }
             return container;
         }
@@ -579,9 +576,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
         bucket.shrink(1);
         if (soupBase instanceof FluidSoupBase fluidSoupBase) {
             var sound = FluidVariantAttributes.getFillSound(FluidVariant.of(fluidSoupBase.getFluid()));
-            if (sound != null) {
-                level.playSound(null, this.worldPosition, sound, SoundSource.BLOCKS, 1, 1);
-            }
+            level.playSound(null, this.worldPosition, sound, SoundSource.BLOCKS, 1, 1);
         }
         return returnedSoupBase;
     }
@@ -927,6 +922,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
         return result;
     }
 
+    @SuppressWarnings("unused")
     public Ingredient getCarrier(Level level) {
         return this.carrier;
     }
@@ -990,7 +986,7 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
         return lidItem;
     }
 
-    private ItemStack copyInstalledLid() {
+    public ItemStack copyInstalledLid() {
         return this.lidItem.isEmpty() ? ModItems.STOCKPOT_LID.getDefaultInstance() : this.lidItem.copy();
     }
 
@@ -1025,6 +1021,11 @@ public class StockpotBlockEntity extends BaseBlockEntity implements IStockpot {
 
     public void setLidItem(ItemStack lidItem) {
         this.lidItem = lidItem;
+    }
+
+    public void removeLid() {
+        this.lidItem = ItemStack.EMPTY;
+        this.hasLidCached = false;
     }
 
     public void setAutomationRecipeId(@Nullable Identifier automationRecipeId) {

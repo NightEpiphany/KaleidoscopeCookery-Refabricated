@@ -8,8 +8,10 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModTrigger;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.RecipeItem;
+import com.github.ysbbbbbb.kaleidoscopecookery.util.BlockDrop;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -35,6 +37,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
@@ -116,10 +119,9 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
         return super.updateShape(state, levelAccessor, scheduledTickAccess, pos, direction, neighborPos, neighborState, randomSource);
     }
 
-    @SuppressWarnings("deprecation")
     @Override
-    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity,
-                                InsideBlockEffectApplier effectApplier, boolean movedByPiston) {
+    protected void entityInside(@NonNull BlockState state, Level level, @NonNull BlockPos pos, @NonNull Entity entity,
+                                @NonNull InsideBlockEffectApplier effectApplier, boolean movedByPiston) {
         if (level.isClientSide() || state.getValue(HAS_LID) || !(entity instanceof ItemEntity itemEntity)
                 || itemEntity.isRemoved() || !(level.getBlockEntity(pos) instanceof StockpotBlockEntity stockpot)) {
             return;
@@ -177,7 +179,7 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
     }
 
     @Override
-    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+    public @NonNull InteractionResult useWithoutItem(@NonNull BlockState state, Level level, @NonNull BlockPos pos, @NonNull Player player, @NonNull BlockHitResult hitResult) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (!(blockEntity instanceof IStockpot stockpot)) {
             return InteractionResult.PASS;
@@ -254,6 +256,47 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
     }
 
     @Override
+    protected void neighborChanged(
+            @NonNull BlockState state,
+            @NonNull Level level,
+            @NonNull BlockPos pos,
+            @NonNull Block block,
+            @Nullable Orientation orientation,
+            boolean movedByPiston
+    ) {
+        if (level instanceof ServerLevel serverLevel) {
+            this.updatePoweredState(state, serverLevel, pos);
+        }
+    }
+
+    private void updatePoweredState(BlockState state, ServerLevel level, BlockPos pos) {
+        boolean powered = level.hasNeighborSignal(pos);
+        boolean blockPowered = state.getValue(POWERED);
+        if (powered == blockPowered || !state.getValue(HAS_LID)) {
+            return;
+        }
+        if (powered && state.getValue(HAS_LID) && level.getBlockEntity(pos) instanceof StockpotBlockEntity stockpot) {
+            popLidByRedstone(level, stockpot);
+        } else {
+            level.setBlock(pos, state.setValue(POWERED, powered), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    private void popLidByRedstone(ServerLevel level, StockpotBlockEntity stockpot) {
+        BlockState state = stockpot.getBlockState();
+        if (!state.getValue(StockpotBlock.HAS_LID)) {
+            return;
+        }
+        ItemStack lid = stockpot.copyInstalledLid();
+        stockpot.removeLid();
+        level.setBlockAndUpdate(stockpot.getBlockPos(), state
+                .setValue(StockpotBlock.POWERED, true)
+                .setValue(StockpotBlock.HAS_LID, false));
+        stockpot.refresh();
+        BlockDrop.popResource(level, stockpot.getBlockPos(), 0.5, lid);
+    }
+
+    @Override
     public @NotNull FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
@@ -264,12 +307,12 @@ public class StockpotBlock extends HorizontalDirectionalBlock implements EntityB
     }
 
     @Override
-    public boolean hasAnalogOutputSignal(BlockState state) {
+    public boolean hasAnalogOutputSignal(@NonNull BlockState state) {
         return true;
     }
 
     @Override
-    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+    protected int getAnalogOutputSignal(@NonNull BlockState state, Level level, @NonNull BlockPos pos, @NonNull Direction direction) {
         if (!(level.getBlockEntity(pos) instanceof StockpotBlockEntity stockpot)) {
             return 0;
         }
