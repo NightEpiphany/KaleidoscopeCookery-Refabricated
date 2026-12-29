@@ -7,6 +7,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.util.ItemUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -34,7 +35,7 @@ public class KitchenwareRacksBlockEntity extends BaseBlockEntity implements IKit
             } else {
                 itemRight = ItemStack.EMPTY;
             }
-            user.playSound(SoundEvents.ITEM_FRAME_REMOVE_ITEM, 1.0F, 1.0F);
+            user.level().playSound(null, worldPosition, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
             this.refresh();
             return true;
         }
@@ -45,7 +46,7 @@ public class KitchenwareRacksBlockEntity extends BaseBlockEntity implements IKit
             } else {
                 itemRight = ItemUtils.separate(stack, user, 1);
             }
-            user.playSound(SoundEvents.ITEM_FRAME_ADD_ITEM, 1.0F, 1.0F);
+            user.level().playSound(null, worldPosition, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
             this.refresh();
             return true;
         }
