@@ -336,6 +336,7 @@ public class SteamerBlockEntity extends BaseBlockEntity implements ISteamer {
         }
 
         if (added) {
+            level.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
             this.refresh();
         }
         //只有成功放入才返回 true

@@ -88,7 +88,7 @@ public class OilPotBlock extends HorizontalDirectionalBlock implements SimpleWat
             ItemStack oilStack = new ItemStack(ModItems.OIL, needOilCount);
             player.setItemInHand(hand, oilStack);
             oilPot.setOilCount(currentOilCount - needOilCount);
-            SoundEvents.LANTERN.hitSound().ifPresent(sound -> player.playSound(sound, 1.0F, player.getRandom().nextFloat() * 0.2F + 0.8F));
+            SoundEvents.LANTERN.hitSound().ifPresent(sound -> level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, player.getRandom().nextFloat() * 0.2F + 0.8F));
             return InteractionResult.SUCCESS;
         }
 
@@ -102,7 +102,7 @@ public class OilPotBlock extends HorizontalDirectionalBlock implements SimpleWat
             int addOilCount = Math.min(needOilCount, mainHandItem.getCount());
             oilPot.setOilCount(currentOilCount + addOilCount);
             mainHandItem.consume(addOilCount, player);
-            SoundEvents.LANTERN.hitSound().ifPresent(sound -> player.playSound(sound, 1.0F, player.getRandom().nextFloat() * 0.2F + 0.4F));
+            SoundEvents.LANTERN.hitSound().ifPresent(sound -> level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, player.getRandom().nextFloat() * 0.2F + 0.4F));
             return InteractionResult.SUCCESS;
         }
 
