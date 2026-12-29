@@ -17,6 +17,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.ItemStackWithSlot;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
@@ -176,7 +177,7 @@ public class BambooTrayBlockEntity extends BaseBlockEntity implements WorldlyCon
             return false;
         }
         held.consume(moved, user);
-        user.playSound(SoundEvents.ITEM_FRAME_ADD_ITEM, 1.0F, 1.0F);
+        level.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
         this.refresh();
         return true;
     }
@@ -199,7 +200,7 @@ public class BambooTrayBlockEntity extends BaseBlockEntity implements WorldlyCon
             resetProcessing(slot);
         }
         ItemUtils.getItemToLivingEntity(user, extracted);
-        user.playSound(SoundEvents.ITEM_FRAME_REMOVE_ITEM, 1.0F, 1.0F);
+        level.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
         this.refresh();
         return true;
     }
