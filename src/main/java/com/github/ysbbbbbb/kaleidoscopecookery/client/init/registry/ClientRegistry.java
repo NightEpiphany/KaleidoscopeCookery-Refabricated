@@ -7,7 +7,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.KitchenS
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.SteamerOverlay;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.TeapotOverlayEvent;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.TrashCanOverlay;
-import com.github.ysbbbbbb.kaleidoscopecookery.client.gui.overlay.RecipeBinderOverlay;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.RecipeBinderOverlay;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ModClientTooltip;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ModEntitiesRender;
 import com.github.ysbbbbbb.kaleidoscopecookery.client.init.ModParticleFactoryRegistry;

@@ -2,6 +2,7 @@ package com.github.ysbbbbbb.kaleidoscopecookery.block.crop;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -55,11 +56,17 @@ public class BaseCropBlock extends CropBlock {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (blockState.getValue(AGE) >= this.getMaxAge()) {
-            Block.popResource(level, blockPos, this.result.get().getDefaultInstance());
+            if (level instanceof ServerLevel serverLevel) {
+                Block.popResource(serverLevel, blockPos, this.getHarvestDrop(serverLevel));
+            }
             this.onUseBreakCrop(level, blockPos);
             return InteractionResult.SUCCESS;
         }
         return super.useItemOn(itemStack, blockState, level, blockPos, player, interactionHand, blockHitResult);
+    }
+
+    protected ItemStack getHarvestDrop(ServerLevel level) {
+        return this.result.get().getDefaultInstance();
     }
 
     protected void onUseBreakCrop(Level level, BlockPos pos) {

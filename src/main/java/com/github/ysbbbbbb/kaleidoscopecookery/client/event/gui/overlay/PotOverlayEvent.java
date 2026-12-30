@@ -27,6 +27,10 @@ import net.minecraft.world.phys.HitResult;
 
 @Environment(EnvType.CLIENT)
 public class PotOverlayEvent {
+
+    private PotOverlayEvent() {
+    }
+
     public static void register() {
         HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS, Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "pot_overlay"), PotOverlayEvent::render);
     }

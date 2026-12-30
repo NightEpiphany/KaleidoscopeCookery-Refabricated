@@ -1,7 +1,10 @@
 {
 	"format_version": "26.3",
 	"texture_size": [32, 32],
-	"textures": {"0": "kaleidoscope_cookery:block/ice_crystal_salmon_hotpot", "particle": "kaleidoscope_cookery:block/porcelain_plate"},
+	"textures": {
+		"0": "kaleidoscope_cookery:block/ice_crystal_salmon_hotpot",
+		"particle": "kaleidoscope_cookery:block/porcelain_plate"
+	},
 	"elements": [
 		{
 			"name": "Porcelain rim",
