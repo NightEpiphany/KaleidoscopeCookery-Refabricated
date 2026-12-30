@@ -19,6 +19,7 @@ import net.minecraft.world.phys.HitResult;
 
 @Environment(EnvType.CLIENT)
 public final class SteamerOverlay {
+
     private SteamerOverlay() {
     }
 
