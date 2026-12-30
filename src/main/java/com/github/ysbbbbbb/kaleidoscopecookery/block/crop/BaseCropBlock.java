@@ -4,10 +4,10 @@ import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -63,11 +63,17 @@ public class BaseCropBlock extends CropBlock {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (state.getValue(AGE) >= this.getMaxAge()) {
-            Block.popResource(level, pos, this.result.get().getDefaultInstance());
+            if (level instanceof ServerLevel serverLevel) {
+                Block.popResource(serverLevel, pos, this.getHarvestDrop(serverLevel));
+            }
             this.onUseBreakCrop(level, pos);
             return ItemInteractionResult.SUCCESS;
         }
         return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
+    }
+
+    protected ItemStack getHarvestDrop(ServerLevel level) {
+        return this.result.get().getDefaultInstance();
     }
 
     protected void onUseBreakCrop(Level level, BlockPos pos) {
