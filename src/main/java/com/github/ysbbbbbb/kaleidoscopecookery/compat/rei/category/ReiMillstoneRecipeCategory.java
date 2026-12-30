@@ -24,7 +24,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import org.jetbrains.annotations.Nullable;
 
@@ -122,7 +121,10 @@ public class ReiMillstoneRecipeCategory implements DisplayCategory<ReiMillstoneR
                 ));
 
         public MillstoneRecipeDisplay(RecipeHolder<MillstoneRecipe> holder) {
-            this(holder.id().identifier(), Collections.singletonList(EntryIngredients.ofIngredient(holder.value().ingredient())), ReiUtil.ofItemStacks(holder.value().results().toArray(ItemStack[]::new)));
+            this(holder.id().identifier(), Collections.singletonList(EntryIngredients.ofIngredient(holder.value().ingredient())),
+                    holder.value().results().stream()
+                            .map(output -> ReiUtil.ofItemStack(output.stack().create()))
+                            .toList());
         }
 
         public MillstoneRecipeDisplay(Identifier location, List<EntryIngredient> inputs, List<EntryIngredient> outputs) {

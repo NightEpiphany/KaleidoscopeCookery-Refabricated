@@ -1,6 +1,6 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.mixin.client;
 
-import com.github.ysbbbbbb.kaleidoscopecookery.client.gui.overlay.RecipeBinderOverlay;
+import com.github.ysbbbbbb.kaleidoscopecookery.client.event.gui.overlay.RecipeBinderOverlay;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
