@@ -9,6 +9,18 @@
           "children": [
             {
               "type": "minecraft:item",
+              "name": "kaleidoscope_cookery:green_chili",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "kaleidoscope_cookery:chili_crop",
+                "state": {
+                  "age": "7",
+                  "chili_type": "green"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
               "name": "kaleidoscope_cookery:red_chili",
               "condition": {
                 "type": "minecraft:match_block",
@@ -41,27 +53,6 @@
               "probability": 0.5714286
             },
             "type": "minecraft:apply_bonus"
-          }
-        }
-      ],
-      "rolls": 1,
-      "condition": {
-        "type": "minecraft:match_block",
-        "blocks": "kaleidoscope_cookery:chili_crop",
-        "state": {
-          "age": "7"
-        }
-      }
-    },
-    {
-      "bonus_rolls": 0,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "kaleidoscope_cookery:green_chili",
-          "condition": {
-            "chance": 0.2,
-            "type": "minecraft:random_chance"
           }
         }
       ],

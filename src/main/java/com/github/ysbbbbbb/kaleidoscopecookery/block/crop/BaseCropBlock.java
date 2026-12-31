@@ -57,21 +57,39 @@ public class BaseCropBlock extends CropBlock {
         }
         if (blockState.getValue(AGE) >= this.getMaxAge()) {
             if (level instanceof ServerLevel serverLevel) {
+                Block.popResource(serverLevel, blockPos, this.getHarvestDrop(serverLevel, blockState));
+                // Deprecated
                 Block.popResource(serverLevel, blockPos, this.getHarvestDrop(serverLevel));
             }
+            this.onUseBreakCrop(level, blockPos, blockState);
+            // Deprecated
             this.onUseBreakCrop(level, blockPos);
             return InteractionResult.SUCCESS;
         }
         return super.useItemOn(itemStack, blockState, level, blockPos, player, interactionHand, blockHitResult);
     }
 
+    @SuppressWarnings("all")
+    @Deprecated(forRemoval = true, since = "1.8.0.3")
     protected ItemStack getHarvestDrop(ServerLevel level) {
+        return ItemStack.EMPTY;
+    }
+
+    @SuppressWarnings("all")
+    @Deprecated(forRemoval = true, since = "1.8.0.3")
+    protected void onUseBreakCrop(Level level, BlockPos pos) {
+    }
+
+    protected ItemStack getHarvestDrop(ServerLevel level, BlockState state) {
         return this.result.get().getDefaultInstance();
     }
 
-    protected void onUseBreakCrop(Level level, BlockPos pos) {
+    protected BlockState getStateAfterHarvest(BlockState state) {
         // 默认右键收割后为第五阶段
-        int ageAfterUse = 5;
+        return this.getStateForAge(5);
+    }
+
+    protected void onUseBreakCrop(Level level, BlockPos pos, BlockState state) {
         level.playSound(null,
                 pos.getX() + 0.5,
                 pos.getY() + 0.5,
@@ -79,7 +97,7 @@ public class BaseCropBlock extends CropBlock {
                 SoundEvents.CROP_BREAK,
                 SoundSource.BLOCKS,
                 1.0F, 1.0F);
-        level.setBlock(pos, this.getStateForAge(ageAfterUse), Block.UPDATE_CLIENTS);
+        level.setBlock(pos, this.getStateAfterHarvest(state), Block.UPDATE_CLIENTS);
     }
 
     @Override

@@ -1,6 +1,7 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.datagen.lootable;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.crop.ChiliCropBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.crop.RiceCropBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.misc.ChiliRistraBlock;
@@ -119,11 +120,7 @@ public class BlockLootTables extends BlockLootSubProvider {
         this.add(ModBlocks.TOMATO_CROP, createCropDrops(ModBlocks.TOMATO_CROP, ModItems.TOMATO,
                 ModItems.TOMATO_SEED, createCropBuilder(ModBlocks.TOMATO_CROP)));
 
-        var chiliBuilder = createCropBuilder(ModBlocks.CHILI_CROP);
-        LootPoolEntryContainer.Builder<?> greenChili = LootItem.lootTableItem(ModItems.GREEN_CHILI)
-                .when(LootItemRandomChanceCondition.randomChance(0.2F));
-        this.add(ModBlocks.CHILI_CROP, createCropDrops(ModBlocks.CHILI_CROP, ModItems.RED_CHILI, ModItems.CHILI_SEED, chiliBuilder)
-                .withPool(LootPool.lootPool().when(chiliBuilder).add(greenChili)));
+        this.add(ModBlocks.CHILI_CROP, createChiliCropDrops());
 
         var lettuceBuilder = createCropBuilder(ModBlocks.LETTUCE_CROP);
         LootPoolEntryContainer.Builder<?> caterpillar = LootItem.lootTableItem(ModItems.CATERPILLAR)
@@ -187,6 +184,20 @@ public class BlockLootTables extends BlockLootSubProvider {
         builder.add(AlternativesEntry.alternatives(shearedLoot.when(condition), normalLoot));
 
         return LootTable.lootTable().withPool(builder.when(ExplosionCondition.survivesExplosion()));
+    }
+
+    private LootTable.Builder createChiliCropDrops() {
+        var ripe = createCropBuilder(ModBlocks.CHILI_CROP);
+        var ripeGreen = MatchBlock.blockMatches(this.blocks, ModBlocks.CHILI_CROP, StatePropertiesPredicate.Builder.properties()
+                .hasProperty(CropBlock.AGE, CropBlock.MAX_AGE)
+                .hasProperty(ChiliCropBlock.CHILI_TYPE, ChiliCropBlock.ChiliType.GREEN));
+        return this.applyExplosionDecay(ModBlocks.CHILI_CROP, LootTable.lootTable()
+                .withPool(LootPool.lootPool().add(AlternativesEntry.alternatives(
+                        LootItem.lootTableItem(ModItems.GREEN_CHILI).when(ripeGreen),
+                        LootItem.lootTableItem(ModItems.RED_CHILI).when(ripe),
+                        LootItem.lootTableItem(ModItems.CHILI_SEED))))
+                .withPool(LootPool.lootPool().when(ripe).add(LootItem.lootTableItem(ModItems.CHILI_SEED)
+                        .apply(ApplyBonusCount.addBonusBinomialDistributionCount(this.enchantment.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3)))));
     }
 
     private LootItemCondition.Builder createCropBuilder(Block cropBlock) {

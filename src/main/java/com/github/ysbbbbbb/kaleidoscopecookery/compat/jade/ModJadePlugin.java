@@ -1,8 +1,9 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.jade;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
-import com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.*;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.crop.ChiliCropBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.decoration.RecipeBlock;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.FruitBasketBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.decoration.TableBlockEntity;
 import com.github.ysbbbbbb.kaleidoscopecookery.blockentity.kitchen.*;
@@ -29,6 +30,7 @@ public class ModJadePlugin implements IWailaPlugin {
     public static final Identifier STEAMER = Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "steamer");
     public static final Identifier TEAPOT = Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "teapot");
     public static final Identifier BAMBOO_TRAY = Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "bamboo_tray");
+    public static final Identifier CHILI_TYPE = Identifier.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "chili_type");
 
     @Override
     public void register(IWailaCommonRegistration registration) {
@@ -58,5 +60,6 @@ public class ModJadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(BambooTrayComponentProvider.INSTANCE, BambooTrayBlock.class);
         registration.registerBlockComponent(MillstoneComponentProvider.INSTANCE, MillstoneBlock.class);
         registration.registerBlockComponent(RecipeBlockComponentProvider.INSTANCE, RecipeBlock.class);
+        registration.registerBlockComponent(ChiliCropComponentProvider.INSTANCE, ChiliCropBlock.class);
     }
 }
