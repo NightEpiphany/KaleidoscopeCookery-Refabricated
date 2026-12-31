@@ -18,11 +18,23 @@
     "age=5": {
       "model": "kaleidoscope_cookery:block/crop/chili/stage5"
     },
-    "age=6": {
-      "model": "kaleidoscope_cookery:block/crop/chili/stage6"
+    "age=6,chili_type=red": {
+      "model": "kaleidoscope_cookery:block/crop/chili/stage6_red"
     },
-    "age=7": {
-      "model": "kaleidoscope_cookery:block/crop/chili/stage7"
+    "age=6,chili_type=green": {
+      "model": "kaleidoscope_cookery:block/crop/chili/stage6_green"
+    },
+    "age=6,chili_type=undefined": {
+      "model": "kaleidoscope_cookery:block/crop/chili/stage6_undefined"
+    },
+    "age=7,chili_type=red": {
+      "model": "kaleidoscope_cookery:block/crop/chili/stage7_red"
+    },
+    "age=7,chili_type=green": {
+      "model": "kaleidoscope_cookery:block/crop/chili/stage7_green"
+    },
+    "age=7,chili_type=undefined": {
+      "model": "kaleidoscope_cookery:block/crop/chili/stage7_undefined"
     }
   }
 }
