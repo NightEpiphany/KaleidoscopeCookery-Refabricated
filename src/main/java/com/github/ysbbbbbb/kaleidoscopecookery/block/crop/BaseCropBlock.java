@@ -58,26 +58,13 @@ public class BaseCropBlock extends CropBlock {
         if (blockState.getValue(AGE) >= this.getMaxAge()) {
             if (level instanceof ServerLevel serverLevel) {
                 Block.popResource(serverLevel, blockPos, this.getHarvestDrop(serverLevel, blockState));
-                // Deprecated
-                Block.popResource(serverLevel, blockPos, this.getHarvestDrop(serverLevel));
             }
+
             this.onUseBreakCrop(level, blockPos, blockState);
-            // Deprecated
-            this.onUseBreakCrop(level, blockPos);
+
             return InteractionResult.SUCCESS;
         }
         return super.useItemOn(itemStack, blockState, level, blockPos, player, interactionHand, blockHitResult);
-    }
-
-    @SuppressWarnings("all")
-    @Deprecated(forRemoval = true, since = "1.8.0.3")
-    protected ItemStack getHarvestDrop(ServerLevel level) {
-        return ItemStack.EMPTY;
-    }
-
-    @SuppressWarnings("all")
-    @Deprecated(forRemoval = true, since = "1.8.0.3")
-    protected void onUseBreakCrop(Level level, BlockPos pos) {
     }
 
     protected ItemStack getHarvestDrop(ServerLevel level, BlockState state) {
