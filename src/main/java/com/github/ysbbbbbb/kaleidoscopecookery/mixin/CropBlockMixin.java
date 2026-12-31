@@ -1,5 +1,6 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.mixin;
 
+import com.github.ysbbbbbb.kaleidoscopecookery.block.crop.ChiliCropBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.CropHooks;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -26,6 +27,13 @@ public class CropBlockMixin {
                 blockState,
                 instance.nextInt((int)(25.0F / f) + 1) == 0)
                 ? 0 : 1;
+    }
+
+    @WrapOperation(method = "randomTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/CropBlock;getStateForAge(I)Lnet/minecraft/world/level/block/state/BlockState;"))
+    private BlockState kaleidoscopeCookery$keepChiliType(CropBlock crop, int age, Operation<BlockState> original,
+                                                       BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        BlockState grownState = original.call(crop, age);
+        return crop instanceof ChiliCropBlock chili ? chili.withGrownType(state, grownState, random) : grownState;
     }
 
     @Inject(method = "randomTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"))

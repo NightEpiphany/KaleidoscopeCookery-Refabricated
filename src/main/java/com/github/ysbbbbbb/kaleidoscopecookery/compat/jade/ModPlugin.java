@@ -1,6 +1,7 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.compat.jade;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.crop.ChiliCropBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.kitchen.*;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.decoration.RecipeBlock;
@@ -31,6 +32,7 @@ public class ModPlugin implements IWailaPlugin {
     public static final ResourceLocation TEAPOT = ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "teapot");
     public static final ResourceLocation FOOD_BITE_BLOCK = ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "food_bite_block");
     public static final ResourceLocation BAMBOO_TRAY = ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "bamboo_tray");
+    public static final ResourceLocation CHILI_TYPE = ResourceLocation.fromNamespaceAndPath(KaleidoscopeCookery.MOD_ID, "chili_type");
 
     @Override
     public void register(IWailaCommonRegistration registration) {
@@ -61,5 +63,6 @@ public class ModPlugin implements IWailaPlugin {
         registration.registerBlockComponent(MillstoneComponentProvider.INSTANCE, MillstoneBlock.class);
         registration.registerBlockComponent(RecipeBlockComponentProvider.INSTANCE, RecipeBlock.class);
         registration.registerBlockComponent(FoodBiteBlockComponentProvider.INSTANCE, FoodBiteBlock.class);
+        registration.registerBlockComponent(ChiliCropComponentProvider.INSTANCE, ChiliCropBlock.class);
     }
 }
