@@ -19,6 +19,20 @@
                   "block": "kaleidoscope_cookery:chili_crop",
                   "condition": "minecraft:block_state_property",
                   "properties": {
+                    "age": "7",
+                    "chili_type": "green"
+                  }
+                }
+              ],
+              "name": "kaleidoscope_cookery:green_chili"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "kaleidoscope_cookery:chili_crop",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
                     "age": "7"
                   }
                 }
@@ -60,31 +74,6 @@
             }
           ],
           "name": "kaleidoscope_cookery:chili_seed"
-        }
-      ],
-      "rolls": 1.0
-    },
-    {
-      "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "block": "kaleidoscope_cookery:chili_crop",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "age": "7"
-          }
-        }
-      ],
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "conditions": [
-            {
-              "chance": 0.2,
-              "condition": "minecraft:random_chance"
-            }
-          ],
-          "name": "kaleidoscope_cookery:green_chili"
         }
       ],
       "rolls": 1.0
