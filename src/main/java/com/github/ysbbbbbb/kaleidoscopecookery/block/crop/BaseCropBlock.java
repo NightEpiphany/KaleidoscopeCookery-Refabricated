@@ -67,6 +67,17 @@ public class BaseCropBlock extends CropBlock {
         return super.useItemOn(itemStack, blockState, level, blockPos, player, interactionHand, blockHitResult);
     }
 
+    @SuppressWarnings("all")
+    @Deprecated(forRemoval = true, since = "1.8.0.3")
+    protected ItemStack getHarvestDrop(ServerLevel level) {
+        return ItemStack.EMPTY;
+    }
+
+    @SuppressWarnings("all")
+    @Deprecated(forRemoval = true, since = "1.8.0.3")
+    protected void onUseBreakCrop(Level level, BlockPos pos) {
+    }
+
     protected ItemStack getHarvestDrop(ServerLevel level, BlockState state) {
         return this.result.get().getDefaultInstance();
     }
