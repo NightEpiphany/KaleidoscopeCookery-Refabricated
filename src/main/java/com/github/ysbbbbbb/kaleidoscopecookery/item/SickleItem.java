@@ -1,6 +1,7 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.item;
 
 import com.github.ysbbbbbb.kaleidoscopecookery.api.event.SickleHarvestEvent;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.crop.ChiliCropBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.crop.RiceCropBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.crop.TeaTreeBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
@@ -149,6 +150,9 @@ public class SickleItem extends SwordItem {
                 BooleanProperty waterlogged = BlockStateProperties.WATERLOGGED;
                 if (stateForAge.hasProperty(waterlogged)) {
                     stateForAge = stateForAge.setValue(waterlogged, blockState.getValue(waterlogged));
+                }
+                if (stateForAge.hasProperty(ChiliCropBlock.CHILI_TYPE)) {
+                    stateForAge = stateForAge.setValue(ChiliCropBlock.CHILI_TYPE, blockState.getValue(ChiliCropBlock.CHILI_TYPE));
                 }
                 level.setBlock(newPos, stateForAge, Block.UPDATE_ALL);
                 level.levelEvent(null, LevelEvent.PARTICLES_DESTROY_BLOCK, newPos, Block.getId(blockState));

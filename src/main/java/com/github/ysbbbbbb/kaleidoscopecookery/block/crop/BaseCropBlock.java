@@ -1,8 +1,10 @@
 package com.github.ysbbbbbb.kaleidoscopecookery.block.crop;
 
+import com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -28,6 +30,7 @@ import java.util.function.Supplier;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
@@ -59,18 +62,43 @@ public class BaseCropBlock extends CropBlock {
     }
 
     @Override
-    public @NotNull InteractionResult use(BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
+    public @NotNull InteractionResult use(@NonNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
+        if (player.getItemInHand(hand).is(ModItems.SICKLE)) {
+            return InteractionResult.PASS;
+        }
         if (state.getValue(AGE) >= this.getMaxAge()) {
-            Block.popResource(level, pos, this.result.get().getDefaultInstance());
-            this.onUseBreakCrop(level, pos);
+            if (level instanceof ServerLevel serverLevel) {
+                Block.popResource(serverLevel, pos, this.getHarvestDrop(serverLevel, state));
+            }
+
+            this.onUseBreakCrop(level, pos, state);
+
             return InteractionResult.SUCCESS;
         }
         return super.use(state, level, pos, player, hand, hitResult);
     }
 
+    @SuppressWarnings("all")
+    @Deprecated(forRemoval = true, since = "1.8.0.3")
+    protected ItemStack getHarvestDrop(ServerLevel level) {
+        return ItemStack.EMPTY;
+    }
+
+    @SuppressWarnings("all")
+    @Deprecated(forRemoval = true, since = "1.8.0.3")
     protected void onUseBreakCrop(Level level, BlockPos pos) {
+    }
+
+    protected ItemStack getHarvestDrop(ServerLevel level, BlockState state) {
+        return this.result.get().getDefaultInstance();
+    }
+
+    protected BlockState getStateAfterHarvest(BlockState state) {
         // 默认右键收割后为第五阶段
-        int ageAfterUse = 5;
+        return this.getStateForAge(5);
+    }
+
+    protected void onUseBreakCrop(Level level, BlockPos pos, BlockState state) {
         level.playSound(null,
                 pos.getX() + 0.5,
                 pos.getY() + 0.5,
@@ -78,7 +106,7 @@ public class BaseCropBlock extends CropBlock {
                 SoundEvents.CROP_BREAK,
                 SoundSource.BLOCKS,
                 1.0F, 1.0F);
-        level.setBlock(pos, this.getStateForAge(ageAfterUse), Block.UPDATE_CLIENTS);
+        level.setBlock(pos, this.getStateAfterHarvest(state), Block.UPDATE_CLIENTS);
     }
 
     @Override
